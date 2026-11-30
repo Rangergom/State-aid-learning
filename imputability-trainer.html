@@ -1,0 +1,1419 @@
+<title>Imputability Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one 760px column, app-style. Top bar, tab strip, views. Lessons take over the screen with a fixed answer bar. */
+:root{
+  --bg:#EEF3F4; --surface:#FFFFFF; --surface-2:#F6F9FA; --ink:#12232B; --muted:#566A72; --line:#D3DEE2;
+  --accent:#0E5A70; --accent-ink:#FFFFFF; --accent-soft:#D9EAEF;
+  --gold:#B87A0A; --gold-soft:#F7ECD6;
+  --ok:#1C7A4C; --ok-soft:#DDF1E5; --bad:#B0372D; --bad-soft:#F8E0DC;
+  --shadow:0 1px 0 rgba(18,35,43,.06), 0 6px 18px -10px rgba(18,35,43,.25);
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C161A; --surface:#14232A; --surface-2:#182A32; --ink:#E4EDF0; --muted:#94A8AF; --line:#25383F;
+  --accent:#55B6D2; --accent-ink:#04212A; --accent-soft:#163742;
+  --gold:#E3A63A; --gold-soft:#3A2E14;
+  --ok:#4DC48B; --ok-soft:#10301F; --bad:#F2796C; --bad-soft:#3B1B17;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 20px -12px rgba(0,0,0,.6);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C161A; --surface:#14232A; --surface-2:#182A32; --ink:#E4EDF0; --muted:#94A8AF; --line:#25383F;
+  --accent:#55B6D2; --accent-ink:#04212A; --accent-soft:#163742;
+  --gold:#E3A63A; --gold-soft:#3A2E14;
+  --ok:#4DC48B; --ok-soft:#10301F; --bad:#F2796C; --bad-soft:#3B1B17;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 8px 20px -12px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+button{font:inherit; color:inherit; cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+h1,h2,h3{font-family:var(--f-display); line-height:1.15; text-wrap:balance; margin:0}
+.wrap{max-width:760px; margin:0 auto; padding-block:14px 80px}
+
+/* top bar */
+.top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-block:6px 12px}
+.brand{display:flex; align-items:center; gap:10px; margin-right:auto; min-width:0}
+.mark{width:34px; height:34px; border-radius:9px; background:var(--accent); color:var(--accent-ink); display:grid; place-items:center;
+  font-family:var(--f-mono); font-weight:600; font-size:15px; flex:none}
+.brand h1{font-size:1.2rem; font-weight:800; letter-spacing:-.01em}
+.brand small{display:block; color:var(--muted); font-size:.78rem; font-family:var(--f-body); font-weight:500}
+.stat{display:flex; align-items:center; gap:6px; font-weight:700; font-variant-numeric:tabular-nums; padding:6px 10px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
+.stat svg{width:18px; height:18px}
+.stat.flame{color:var(--gold)}
+.stat .lbl{font-weight:500; color:var(--muted); font-size:.8rem}
+
+/* tabs */
+.tabs{display:flex; gap:4px; overflow-x:auto; padding:4px; background:var(--surface); border-radius:12px; box-shadow:var(--shadow); margin-bottom:18px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto; border:0; background:transparent; padding:8px 12px; border-radius:9px; font-weight:600; color:var(--muted); white-space:nowrap; font-size:.92rem}
+.tab[aria-current="page"]{background:var(--accent); color:var(--accent-ink)}
+.tab .count{display:inline-block; min-width:20px; padding:0 6px; margin-left:4px; border-radius:999px; background:var(--gold); color:var(--surface); font-size:.75rem; font-variant-numeric:tabular-nums}
+
+/* generic */
+.card{background:var(--surface); border-radius:14px; box-shadow:var(--shadow); padding:18px}
+.stack{display:flex; flex-direction:column; gap:14px}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.72rem; text-transform:uppercase; letter-spacing:.09em; font-weight:700; color:var(--muted)}
+.btn{border:0; border-radius:11px; padding:11px 18px; font-weight:700; background:var(--accent); color:var(--accent-ink); box-shadow:0 3px 0 color-mix(in srgb, var(--accent) 60%, #000)}
+.btn:active{transform:translateY(2px); box-shadow:0 1px 0 color-mix(in srgb, var(--accent) 60%, #000)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none}
+.btn.ghost{background:var(--surface-2); color:var(--ink); box-shadow:0 2px 0 var(--line); border:1px solid var(--line)}
+.btn.small{padding:7px 12px; font-size:.88rem}
+.btn.okb{background:var(--ok); box-shadow:0 3px 0 color-mix(in srgb, var(--ok) 60%, #000); color:var(--surface)}
+.btn.badb{background:var(--bad); box-shadow:0 3px 0 color-mix(in srgb, var(--bad) 60%, #000); color:var(--surface)}
+.chip{display:inline-flex; align-items:center; gap:4px; font-family:var(--f-mono); font-size:.76rem; padding:3px 8px; border-radius:6px;
+  background:var(--accent-soft); color:var(--ink); text-decoration:none; border:1px solid color-mix(in srgb, var(--accent) 25%, transparent)}
+.chip:hover{border-color:var(--accent)}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden}
+.bar > i{display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .4s}
+.bar.gold > i{background:var(--gold)}
+
+/* home */
+.hero{display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center}
+.hero h2{font-size:1.45rem; font-weight:800}
+.ring{width:84px; height:84px}
+.ring text{font-family:var(--f-display); font-weight:800; fill:var(--ink)}
+.units{display:flex; flex-direction:column; gap:10px}
+.unit{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; padding:14px 16px}
+.unit .num{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-mono); font-weight:600; background:var(--surface-2); border:2px solid var(--line)}
+.unit.next .num{border-color:var(--accent); color:var(--accent)}
+.unit.mastered .num{background:var(--ok); border-color:var(--ok); color:var(--surface)}
+.unit h3{font-size:1.05rem; font-weight:700}
+.unit .meta{font-size:.84rem; color:var(--muted)}
+.unit .bar{margin-top:6px; max-width:260px}
+.unit .acts{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.tag{font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; padding:2px 7px; border-radius:5px; background:var(--gold-soft); color:var(--gold); margin-left:6px; vertical-align:2px}
+.tiles{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+.tile{text-align:left; border:0; padding:16px; display:flex; flex-direction:column; gap:4px}
+.tile b{font-family:var(--f-display); font-size:1.05rem}
+.tile span{color:var(--muted); font-size:.88rem}
+details.why summary{cursor:pointer; font-weight:700}
+details.why ul{padding-left:18px; margin:10px 0 0}
+details.why li{margin-bottom:6px}
+
+/* lesson */
+.lesson{position:fixed; inset:0; background:var(--bg); z-index:20; display:flex; flex-direction:column; overflow:hidden}
+.lhead{display:flex; align-items:center; gap:12px; padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px, env(safe-area-inset-right,0px)) 10px max(16px, env(safe-area-inset-left,0px)); max-width:792px; width:100%; margin:0 auto}
+.lhead .bar{flex:1; height:12px}
+.x{border:0; background:transparent; width:36px; height:36px; border-radius:8px; font-size:22px; line-height:1; color:var(--muted)}
+.combo{font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; min-width:52px; text-align:right; font-family:var(--f-display)}
+.lbody{flex:1; overflow-y:auto; padding:8px max(16px, env(safe-area-inset-right,0px)) 24px max(16px, env(safe-area-inset-left,0px))}
+.lbody .inner{max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:16px}
+.kind{display:flex; align-items:center; gap:8px}
+.q{font-size:1.22rem; font-weight:600; line-height:1.4}
+.opts{display:flex; flex-direction:column; gap:10px}
+.opt{text-align:left; border:2px solid var(--line); border-bottom-width:4px; background:var(--surface); border-radius:12px; padding:12px 14px; display:flex; gap:12px; align-items:flex-start}
+.opt .k{font-family:var(--f-mono); font-size:.8rem; border:1px solid var(--line); border-radius:6px; padding:1px 7px; color:var(--muted); flex:none; margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft)}
+.opt.right{border-color:var(--ok); background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad); background:var(--bad-soft)}
+.tf{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.tf .opt{justify-content:center; font-weight:700; font-size:1.05rem; padding:16px}
+.stmt{font-size:1.15rem; padding:16px 18px; border-left:4px solid var(--accent); background:var(--surface); border-radius:4px 12px 12px 4px; box-shadow:var(--shadow)}
+.cloze{font-size:1.12rem; line-height:2.3; background:var(--surface); padding:16px 18px; border-radius:12px; box-shadow:var(--shadow)}
+.slot{display:inline-block; min-width:96px; border:0; border-bottom:2px dashed var(--muted); background:transparent; padding:0 8px; margin:0 2px; font-weight:700; line-height:1.6; border-radius:6px 6px 0 0}
+.slot.filled{border-bottom-style:solid; border-color:var(--accent); background:var(--accent-soft)}
+.bank{display:flex; flex-wrap:wrap; gap:8px}
+.word{border:2px solid var(--line); border-bottom-width:4px; background:var(--surface); border-radius:10px; padding:7px 12px; font-weight:600}
+.word[disabled]{opacity:.25}
+.ord{display:flex; flex-direction:column; gap:8px}
+.ord .word{text-align:left; width:100%}
+.answerline{min-height:56px; border:2px dashed var(--line); border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:8px}
+.answerline .word{border-color:var(--accent)}
+.answerline .pos{font-family:var(--f-mono); color:var(--accent); margin-right:8px}
+.match{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.match .col{display:flex; flex-direction:column; gap:8px}
+.match .word{text-align:left; font-weight:500; font-size:.92rem; min-height:56px}
+.match .word.sel{border-color:var(--accent); background:var(--accent-soft)}
+.match .word.done{border-color:var(--ok); background:var(--ok-soft); opacity:.65}
+.match .word.miss{border-color:var(--bad); background:var(--bad-soft)}
+.lfoot{border-top:1px solid var(--line); background:var(--surface); padding:14px max(16px, env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+.lfoot.ok{background:var(--ok-soft); border-color:var(--ok)}
+.lfoot.bad{background:var(--bad-soft); border-color:var(--bad)}
+.lfoot .inner{max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:10px}
+.lfoot .acts{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap}
+.lfoot .acts .btn{min-width:140px}
+.fb-title{font-family:var(--f-display); font-weight:800; font-size:1.25rem}
+.lfoot.ok .fb-title{color:var(--ok)} .lfoot.bad .fb-title{color:var(--bad)}
+.fb-text{max-height:34vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px}
+.flag{font-size:.88rem; font-weight:600; padding:6px 10px; border-radius:8px; background:var(--gold-soft); color:var(--ink)}
+.done-screen{text-align:center; align-items:center}
+.bigstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%}
+.bigstats div{background:var(--surface); border-radius:12px; padding:14px 8px; box-shadow:var(--shadow)}
+.bigstats b{display:block; font-family:var(--f-display); font-size:1.6rem; font-variant-numeric:tabular-nums}
+.bigstats span{font-size:.8rem; color:var(--muted)}
+
+/* lab */
+.fact{display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:12px; background:var(--surface); border:2px solid var(--line)}
+.fact.right{border-color:var(--ok)} .fact.wrong{border-color:var(--bad)}
+.seg{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+.seg button{border:2px solid var(--line); background:var(--surface-2); border-radius:9px; padding:7px 4px; font-size:.84rem; font-weight:600}
+.seg button[aria-pressed="true"][data-b="for"]{border-color:var(--ok); background:var(--ok-soft)}
+.seg button[aria-pressed="true"][data-b="against"]{border-color:var(--bad); background:var(--bad-soft)}
+.seg button[aria-pressed="true"][data-b="neutral"]{border-color:var(--muted); background:var(--line)}
+.expl{font-size:.92rem; padding:10px 12px; border-radius:9px; background:var(--surface-2); display:flex; flex-direction:column; gap:6px}
+.fiction{font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold)}
+
+/* explain */
+textarea{width:100%; min-height:170px; border-radius:12px; border:2px solid var(--line); background:var(--surface); color:var(--ink); padding:12px 14px; font:inherit; resize:vertical}
+textarea:focus{outline:none; border-color:var(--accent)}
+.kp{display:flex; gap:10px; align-items:flex-start; padding:6px 0}
+.kp input{margin-top:5px; width:18px; height:18px; accent-color:var(--ok)}
+.score{font-family:var(--f-display); font-weight:800; font-size:2rem; font-variant-numeric:tabular-nums}
+
+/* notes */
+.notes h3{font-size:1.15rem; margin-bottom:8px}
+.notes p, .notes li{max-width:68ch}
+.notes ul{padding-left:20px}
+.notes li{margin-bottom:6px}
+.mnemo{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:12px 0}
+.mnemo div{background:var(--surface-2); border-radius:10px; padding:10px; border:1px solid var(--line)}
+.mnemo b{font-family:var(--f-display); font-size:1.5rem; color:var(--accent); display:block; line-height:1}
+.mnemo span{font-size:.8rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:.9rem}
+th,td{text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+
+/* progress */
+.statgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.statgrid div{background:var(--surface); border-radius:12px; padding:14px; box-shadow:var(--shadow)}
+.statgrid b{display:block; font-family:var(--f-display); font-size:1.5rem; font-variant-numeric:tabular-nums}
+.statgrid span{font-size:.8rem; color:var(--muted)}
+.boxes{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; align-items:end; height:120px}
+.boxes div{display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end}
+.boxes i{display:block; width:100%; background:var(--accent); border-radius:5px 5px 0 0; min-height:2px}
+.boxes span{font-size:.72rem; color:var(--muted); font-family:var(--f-mono)}
+.boxes em{font-style:normal; font-size:.75rem; font-variant-numeric:tabular-nums}
+.sync{font-size:.8rem; color:var(--muted); text-align:center; margin-top:24px}
+.toast{position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:10px; font-weight:600; z-index:40}
+
+@media (max-width:560px){
+  .tiles{grid-template-columns:1fr}
+  .unit{grid-template-columns:auto 1fr}
+  .unit .acts{grid-column:1 / -1; justify-content:stretch}
+  .unit .acts .btn{flex:1}
+  .statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mnemo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .match .word{font-size:.84rem}
+  .hero{grid-template-columns:1fr}
+  .hero > div:last-child{display:none}
+  .seg button{font-size:.78rem}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease-out}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   SOURCES
+   ============================================================ */
+const EL = id => "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + id;
+const SRC = {
+  NOA:{s:"ESA NoA", full:"ESA Guidelines on the notion of State aid (Decision 3/17/COL); the Commission Notice (2016/C 262/01) uses the same paragraph numbering", u:EL("E2017C0003")},
+  STAR:{s:"Stardust Marine C-482/99", u:EL("61999CJ0482")},
+  KOOY:{s:"Van der Kooy 67/85", u:EL("61985CJ0067")},
+  PEARLE:{s:"Pearle C-345/02", u:EL("62002CJ0345")},
+  DOUX:{s:"Doux Élevage C-677/11", u:EL("62011CJ0677")},
+  VDC:{s:"Vent De Colère C-262/12", u:EL("62012CJ0262")},
+  COMMERZ:{s:"Commerz Nederland C-242/13", u:EL("62013CJ0242")},
+  ENEA:{s:"ENEA C-329/15", u:EL("62015CJ0329")},
+  SACE:{s:"SACE C-472/15 P", u:EL("62015CJ0472")},
+  FONDUL:{s:"Fondul Proprietatea C-150/16", u:EL("62016CJ0150")},
+  MILANO:{s:"Comune di Milano C-160/19 P", u:EL("62019CJ0160")},
+  TERCAS:{s:"Tercas C-425/19 P", u:EL("62019CJ0425")},
+  TERCASGC:{s:"Tercas (GC) T-98/16", u:EL("62016TJ0098")},
+  DB:{s:"Deutsche Bahn T-351/02", u:EL("62002TJ0351")},
+  SYN:{s:"Synnøve Finden E-1/16", u:"https://eftacourt.int/download/1-16-judgment/?wpdmdl=1112"},
+  PREUSSEN:{s:"PreussenElektra C-379/98", u:EL("61998CJ0379")},
+};
+
+/* ============================================================
+   CONTENT: units, primers and cards
+   cite: [[sourceKey, pinpoint], ...]
+   ============================================================ */
+const UNITS = [
+{ id:"found", title:"Foundations", sub:"Where imputability sits in Article 61(1) EEA",
+  primer:`<p>Article 61(1) EEA (Article 107(1) TFEU) catches aid "granted by EC Member States, EFTA States or through State resources in any form whatsoever". That phrase holds <b>two separate and cumulative conditions</b>: the advantage must be granted directly or indirectly through <b>State resources</b>, and the measure must be <b>imputable to the State</b>. They are often examined together because both concern the public origin of the measure <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶38</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.PEARLE.u}">Pearle ¶35</a></p>
+  <p><b>The test:</b> whether the public authorities must be regarded as having been involved, in one way or another, in adopting the measure <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">Stardust ¶52</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.VDC.u}">Vent De Colère ¶17</a></p>
+  <ul>
+   <li><b>Granted by a public authority</b>: imputable by definition, even if the authority is legally autonomous. The same applies where an authority designates a private or public body to administer the measure. EEA law cannot let the rules be circumvented through autonomous institutions <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶39</a></li>
+   <li><b>Laid down in legislation</b>: attributable to the State <a class="chip" target="_blank" rel="noopener" href="${SRC.VDC.u}">Vent De Colère ¶18</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.ENEA.u}">ENEA ¶22</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.SYN.u}">Synnøve Finden ¶41</a></li>
+   <li><b>Steinike &amp; Weinlig</b>: no distinction between aid granted directly by the State and aid granted by public or private bodies established or appointed by it <a class="chip" target="_blank" rel="noopener" href="${SRC.KOOY.u}">Van der Kooy ¶35</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.PEARLE.u}">Pearle ¶34</a></li>
+   <li><b>Separate from State resources</b>: a statutory purchase obligation is imputable (it is in a law) but may involve no State resources <a class="chip" target="_blank" rel="noopener" href="${SRC.ENEA.u}">ENEA ¶22, ¶30</a></li>
+   <li><b>Harder cases</b> are measures taken by public undertakings, private bodies, or under EEA-law obligations. The rest of the units deal with those.</li>
+  </ul>`,
+  cards:[
+  {id:"f1", type:"mc", q:"The 'State origin' of a measure under Article 61(1) EEA breaks down into which two conditions?",
+   opts:["Imputability to the State, and a transfer of State resources","Selectivity and economic advantage","Imputability and effect on trade","State ownership and State control"], a:0,
+   why:"The advantage must be granted directly or indirectly through State resources, and the measure must be imputable to the State. They are two separate and cumulative conditions, often examined together because both concern the measure's public origin.",
+   cite:[["NOA","38"],["PEARLE","35"]]},
+  {id:"f2", type:"tf", q:"Because imputability and State resources both concern 'State origin', proving one of them proves the other.", a:false,
+   why:"They are separate and cumulative. A purchase obligation imposed by statute is imputable to the State but may involve no State resources (ENEA). Conversely, a public undertaking's resources may be State resources while a particular measure is not shown to be imputable (Stardust Marine).",
+   cite:[["NOA","38"],["ENEA","22, 30"]]},
+  {id:"f3", type:"mc", q:"What is the core imputability question, as framed in Stardust Marine?",
+   opts:["Whether the public authorities must be regarded as having been involved, in one way or another, in adopting the measure","Whether the State owns more than 50% of the entity that adopted the measure","Whether the State issued a binding instruction to adopt the measure","Whether the measure is financed from the State budget"], a:0,
+   why:"Stardust ¶52 asks whether the authorities were involved 'in one way or another'. Ownership alone is not the test, and no binding instruction is required.",
+   cite:[["STAR","52"],["VDC","17"]]},
+  {id:"f4", type:"tf", q:"An advantage granted by an independent regulator that enjoys legal autonomy from the government is not imputable to the State.", a:false,
+   why:"Where a public authority grants an advantage, the measure is imputable by definition, even if that authority enjoys legal autonomy from other public authorities.",
+   cite:[["NOA","39"]]},
+  {id:"f5", type:"cloze", text:"EEA law cannot permit the rules on State aid to be circumvented through the creation of [autonomous] institutions charged with [allocating] aid.",
+   extra:["commercial","repaying","foreign"],
+   why:"This is the anti-circumvention rationale behind treating measures of autonomous authorities and designated bodies as imputable.",
+   cite:[["NOA","39"]]},
+  {id:"f6", type:"tf", q:"If a public authority designates a private body to administer an aid measure, the measure remains imputable to the State.", a:true,
+   why:"Designating a private or public body to administer a measure does not break imputability. That is the Steinike & Weinlig line: aid granted through bodies established or appointed by the State is treated like aid granted by the State.",
+   cite:[["NOA","39"],["KOOY","35"]]},
+  {id:"f7", type:"mc", q:"A statute obliges electricity suppliers to buy cogeneration power at set quotas, funded from the suppliers' own resources. What about imputability?",
+   opts:["Imputable, because the obligation is imposed by law; State resources must still be examined separately","Not imputable, because private companies pay","Imputable only if the suppliers are State-owned","Not imputable, because the State budget is not involved"], a:0,
+   why:"In ENEA the obligation was imposed by the Law on energy and was therefore attributable to the State (¶22). The case failed on State resources: the suppliers paid from their own resources (¶30), and majority State ownership of some suppliers did not show that the State directed their resources (¶31–32).",
+   cite:[["ENEA","22"],["ENEA","30–32"]]},
+  {id:"f8", type:"tf", q:"In Synnøve Finden (E-1/16), the EFTA Court treated the special distribution subsidy as attributable to the State because it was provided for by national legislation.", a:true,
+   why:"The EFTA Court noted it was not disputed that the measure was attributable to the State, as the subsidy was provided for by national legislation. The live issue was State resources.",
+   cite:[["SYN","41"]]},
+  {id:"f9", type:"mc", q:"What does the Steinike & Weinlig principle (restated in Van der Kooy and Pearle) say?",
+   opts:["No distinction is drawn between aid granted directly by the State and aid granted by public or private bodies it established or appointed","Aid granted by private bodies is never State aid","Only bodies governed by public law can grant State aid","Aid granted through bodies set up by the State is presumed compatible"], a:0,
+   why:"There is no need to distinguish between aid granted directly by the State and aid granted by public or private bodies established or appointed by the State to administer it.",
+   cite:[["KOOY","35"],["PEARLE","34"]]},
+  {id:"f10", type:"match", q:"Match each concept with what it asks.",
+   pairs:[["Imputability","Were public authorities involved in adopting the measure?"],["State resources","Is it financed by resources under public control?"],["Separate and cumulative","Both must be met; one does not prove the other"],["Measure laid down in a statute","Imputable by its very source"]],
+   why:"Keep imputability (who decided) apart from State resources (whose money). Legislation settles the first but not the second.",
+   cite:[["NOA","38"],["VDC","16–18"]]},
+  ]},
+
+{ id:"stardust", title:"Stardust Marine", sub:"Public undertakings: control is not enough",
+  primer:`<p><b>Facts.</b> Altus and SBT, subsidiaries of the State-controlled bank Crédit Lyonnais, gave financial support to Stardust Marine, a yacht-charter company. The Commission inferred imputability simply from the fact that the subsidiaries were indirectly controlled by the State <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶50</a></p>
+  <p><b>Holding.</b></p>
+  <ul>
+   <li>Inferring imputability from the mere fact that a public undertaking took the measure "cannot be accepted" <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶51</a></li>
+   <li>Even if the State can control the undertaking and exercise a dominant influence, <b>actual exercise of control in the particular case cannot be automatically presumed</b>. The undertaking may act with more or less independence. The question is whether the authorities were <b>involved, in one way or another</b>, in adopting the measure <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶52</a></li>
+   <li>But it <b>cannot be demanded</b> that a precise inquiry show the authorities specifically incited the measure. Close relations create a real risk of non-transparent aid, and third parties can rarely prove instructions <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶53–54</a></li>
+   <li>So imputability may be inferred from a <b>set of indicators</b> arising from the circumstances of the case and the context of the measure <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶55–56</a></li>
+   <li>Company-law form cannot by itself exclude imputability, though legal form remains one indicator among others <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶57</a></li>
+   <li>Relying on the organic criterion of control as the <b>sole</b> criterion was an error <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">¶58</a></li>
+  </ul>
+  <p>ESA's guidelines restate this in <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶40–42</a>.</p>`,
+  cards:[
+  {id:"s1", type:"mc", q:"In Stardust Marine, what was wrong with the Commission's reasoning on imputability?",
+   opts:["It inferred imputability from the mere fact that Altus and SBT were indirectly State-controlled","It required proof of a written instruction from the French minister","It ignored that Crédit Lyonnais was a private bank","It assessed imputability under Article 106 instead of Article 107"], a:0,
+   why:"The Commission used the organic criterion of State control as its sole criterion. The Court held that interpretation erroneous.",
+   cite:[["STAR","50–51"],["STAR","58"]]},
+  {id:"s2", type:"tf", q:"Once the State is shown to be able to control a public undertaking, actual exercise of that control in the particular case can be presumed.", a:false,
+   why:"Even if the State can control a public undertaking and exercise a dominant influence, actual exercise of that control in a particular case cannot be automatically presumed.",
+   cite:[["STAR","52"]]},
+  {id:"s3", type:"tf", q:"To impute a public undertaking's measure, ESA must show that the authorities specifically incited the undertaking to take it.", a:false,
+   why:"It cannot be demanded that a precise inquiry show specific incitement. Imputability can be inferred from indicators.",
+   cite:[["STAR","53"],["NOA","41"]]},
+  {id:"s4", type:"mc", q:"Why did the Court refuse to require proof of specific incitement?",
+   opts:["Close State–undertaking relations create a real risk of non-transparent aid, and third parties can rarely prove instructions","Because public undertakings never act autonomously","Because the burden of proof lies on the Member State","Because Article 107 covers only legislative measures"], a:0,
+   why:"Two reasons: the risk of aid being granted through public undertakings in a non-transparent way (¶53), and the difficulty for a third party to prove instructions given the privileged relations (¶54).",
+   cite:[["STAR","53–54"]]},
+  {id:"s5", type:"cloze", text:"Imputability of an aid measure taken by a public undertaking may be inferred from a set of [indicators] arising from the circumstances of the case and the [context] in which that measure was taken.",
+   extra:["instructions","budget","presumptions"],
+   why:"This is the operative formula, repeated in later case law (Commerz ¶32, Tercas ¶60) and in NoA ¶42.",
+   cite:[["STAR","55"],["NOA","42"]]},
+  {id:"s6", type:"tf", q:"A public undertaking organised as an ordinary limited company is, for that reason alone, outside the reach of imputability.", a:false,
+   why:"The mere fact that a public undertaking is a capital company under ordinary law cannot exclude imputability. Control and the real possibility of dominant influence make it impossible to exclude imputability from the outset.",
+   cite:[["STAR","57"],["MILANO","49"]]},
+  {id:"s7", type:"order", q:"Put the Stardust Marine reasoning in order.",
+   items:["Mere State control of a public undertaking is not enough","Actual exercise of control cannot be presumed; the undertaking may have some autonomy","But proof of specific incitement cannot be demanded","Because of the risk of non-transparent aid and the evidential difficulty for third parties","So imputability may be inferred from a set of indicators"],
+   why:"¶51 → ¶52 → ¶53 → ¶53–54 → ¶55. The Court rejects both extremes: no automatic imputability from control, and no requirement of a smoking gun.",
+   cite:[["STAR","51–55"]]},
+  {id:"s8", type:"mc", q:"Who granted the financial support to Stardust?",
+   opts:["Altus and SBT, subsidiaries of Crédit Lyonnais","The French Treasury directly","The Banque de France","A regional development agency"], a:0,
+   why:"Altus and SBT were indirectly controlled by the State through Crédit Lyonnais. That indirect control was the Commission's only basis for imputability.",
+   cite:[["STAR","50"]]},
+  {id:"s9", type:"tf", q:"Under Stardust Marine, the legal form of a public undertaking is irrelevant to imputability.", a:false,
+   why:"Legal form cannot on its own exclude imputability, but it remains relevant 'as one indicator, amongst others'.",
+   cite:[["STAR","57"]]},
+  {id:"s10", type:"mc", q:"Which statement best captures the balance struck in Stardust Marine?",
+   opts:["Control is not imputability, but imputability can be inferred from circumstantial indicators","Control equals imputability for wholly owned undertakings","Imputability requires a formal State decision","Imputability is presumed unless the State proves autonomy"], a:0,
+   why:"The Court rejects automatic imputability from control and also rejects a requirement of proof of instructions. The middle path is inference from a set of indicators.",
+   cite:[["STAR","52–55"]]},
+  ]},
+
+{ id:"indic", title:"The indicators", sub:"RODIN-LSA, and what each one looks like",
+  primer:`<p>ESA's list of indicators <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶43</a>, drawn from <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">Stardust ¶55–57</a>. Mnemonic: <b>RODIN-LSA</b>. Think of Rodin's <i>Thinker</i> asking "who really thought up this measure?"</p>
+  <div class="mnemo">
+   <div><b>R</b><span>(a) could not act without taking account of public authorities' <b>R</b>equirements (Van der Kooy)</span></div>
+   <div><b>O</b><span>(b) <b>O</b>rganic links to the State</span></div>
+   <div><b>D</b><span>(c) had to take account of government <b>D</b>irectives (Italian CIPE cases)</span></div>
+   <div><b>I</b><span>(d) <b>I</b>ntegration into the structures of public administration</span></div>
+   <div><b>N</b><span>(e) <b>N</b>ature of activities: on the market, in normal competition with private operators?</span></div>
+   <div><b>L</b><span>(f) <b>L</b>egal status: public law or company law (company form never excludes on its own)</span></div>
+   <div><b>S</b><span>(g) intensity of <b>S</b>upervision over management</span></div>
+   <div><b>A</b><span>(h) <b>A</b>ny other indicator: compass of the measure, its content, its conditions</span></div>
+  </div>
+  <ul>
+   <li><b>Van der Kooy</b>: the State held 50% of Gasunie and appointed half the supervisory board that set tariffs; the minister could approve, and so block, any tariff; Gasunie twice changed the tariff after the Commission's representations to the government. Taken as a whole, Gasunie could not fix the tariff without taking account of the authorities' requirements <a class="chip" target="_blank" rel="noopener" href="${SRC.KOOY.u}">¶36–37</a></li>
+   <li><b>Both directions count.</b> Indicators of involvement, of the unlikelihood of non-involvement, and of the <i>absence</i> of involvement are all relevant <a class="chip" target="_blank" rel="noopener" href="${SRC.COMMERZ.u}">Commerz ¶33</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.MILANO.u}">Comune di Milano ¶48</a></li>
+   <li><b>SACE</b>: imputability does not require the public interest to diverge from the undertaking's own interest. Imputability and the market economy operator test are distinct: the State can require an MEO-compliant operation, which stays imputable (though then there is no advantage). Nor must ESA show the undertaking would have acted differently on its own <a class="chip" target="_blank" rel="noopener" href="${SRC.SACE.u}">SACE ¶25, ¶29</a></li>
+  </ul>`,
+  cards:[
+  {id:"i1", type:"match", q:"Match each indicator with an example (part 1: R O D I).",
+   pairs:[["(a) Requirements of the authorities","The minister must approve the tariff"],["(b) Organic links","The municipal council appoints the board"],["(c) Directives","A government circular tells State-owned firms to favour local suppliers"],["(d) Integration","The entity is run as a department of the municipal administration"]],
+   why:"These are the first four indicators in NoA ¶43, rooted in Van der Kooy (requirements), the Italian CIPE cases (directives) and Stardust ¶56 (integration).",
+   cite:[["NOA","43"],["STAR","55–56"]]},
+  {id:"i2", type:"match", q:"Match each indicator with an example (part 2: N L S A).",
+   pairs:[["(e) Nature of activities","Competes on the market with private operators"],["(f) Legal status","Governed by public law rather than company law"],["(g) Supervision","Authorities can veto management decisions"],["(h) Any other indicator","The minister announces the measure as part of national policy"]],
+   why:"Indicator (e) usually points away from imputability; (f) can point either way; (g) and (h) usually point towards it.",
+   cite:[["NOA","43"],["STAR","56"]]},
+  {id:"i3", type:"mc", q:"Van der Kooy: which combination led the Court to impute Gasunie's tariff to the Netherlands?",
+   opts:["The State held 50% of the shares, appointed half the supervisory board that set tariffs, and the minister could approve, and so block, tariffs","Gasunie was a public-law body integrated into the ministry","The tariff was set by statute","The State had guaranteed Gasunie's debts"], a:0,
+   why:"Taken as a whole, these factors showed that Gasunie did not enjoy full autonomy and could not fix the tariff without taking account of the authorities' requirements. Gasunie was a private-law company, and the tariff was agreed in a private-law contract to which the State was not a party. Imputability followed anyway.",
+   cite:[["KOOY","33–38"]]},
+  {id:"i4", type:"tf", q:"If a public undertaking's commercial interest coincides with the public interest, its measure cannot be imputed to the State.", a:false,
+   why:"SACE rejected the idea that imputability presupposes a divergence between the public interest and the undertaking's interest. Imputability is not excluded where the undertaking pursues, wholly or partly, commercial interests.",
+   cite:[["SACE","29"]]},
+  {id:"i5", type:"tf", q:"A measure can be imputable to the State even though it satisfies the market economy operator test.", a:true,
+   why:"Imputability and the MEO test are different criteria. The State may require a public undertaking to carry out a commercial operation that complies with the MEO test, and it remains imputable. Since there would then be no advantage, it would still not be aid.",
+   cite:[["SACE","29"]]},
+  {id:"i6", type:"mc", q:"Which fact points AWAY from imputability?",
+   opts:["The undertaking operates on the market in normal conditions of competition with private operators","The board is appointed by the ministry","The measure had to be approved by the minister","The undertaking must follow a government directive"], a:0,
+   why:"Indicator (e). Market activity in normal competitive conditions suggests autonomy. It is relevant but not decisive.",
+   cite:[["NOA","43(e)"],["STAR","56"]]},
+  {id:"i7", type:"tf", q:"Evidence showing that the authorities were NOT involved is irrelevant; only indicators pointing towards involvement count.", a:false,
+   why:"Any indication of involvement, of the unlikelihood of non-involvement, or of the absence of involvement is relevant.",
+   cite:[["COMMERZ","33"],["MILANO","48"]]},
+  {id:"i8", type:"mc", q:"In the Italian cases C-303/88 (ENI-Lanerossi) and C-305/89 (Alfa Romeo), what reinforced the organic links?",
+   opts:["The undertakings had to take account of directives issued by the interministerial committee (CIPE)","The undertakings were listed on the stock exchange","The aid was approved by Parliament","The undertakings received EU funds"], a:0,
+   why:"Stardust ¶55 recalls that, apart from organic factors, those undertakings had to take account of CIPE directives. That is the origin of indicator (c).",
+   cite:[["STAR","55"]]},
+  {id:"i9", type:"cloze", text:"RODIN-LSA: Requirements, [Organic] links, Directives, [Integration], Nature of activities, Legal status, [Supervision], Any other indicator.",
+   extra:["Ownership","Instruction","Subsidy"],
+   why:"Note that 'ownership' and 'instruction' are not on the list. Ownership is part of the organic links, and an instruction is not required.",
+   cite:[["NOA","43"]]},
+  {id:"i10", type:"mc", q:"Indicator (h) covers the 'unlikelihood of their not being involved', judged in the light of what?",
+   opts:["The compass of the measure, its content or the conditions it contains","The size of the beneficiary","How long the State has been a shareholder","Whether the measure was notified"], a:0,
+   why:"A very large, unusual or policy-laden measure can make non-involvement of the authorities unlikely.",
+   cite:[["STAR","56"],["NOA","43(h)"]]},
+  {id:"i11", type:"tf", q:"To establish imputability, ESA must show the public undertaking would have behaved differently had it acted autonomously.", a:false,
+   why:"In SACE the Court confirmed that, for imputability, it need not be shown that the undertaking's conduct would have been different had it acted autonomously.",
+   cite:[["SACE","25"]]},
+  ]},
+
+{ id:"proof", title:"Proof: hard cases", sub:"Commerz, Comune di Milano, Tercas", adv:true,
+  primer:`<p><b>Commerz Nederland</b>: the sole director of Havenbedrijf Rotterdam, wholly owned by the municipality, gave guarantees improperly, kept them secret and disregarded the statutes; the municipality would have opposed them.</p>
+  <ul>
+   <li>State resources were common ground; the issue was imputability <a class="chip" target="_blank" rel="noopener" href="${SRC.COMMERZ.u}">¶30</a></li>
+   <li>Organisational links tend to show involvement or the unlikelihood of non-involvement <a class="chip" target="_blank" rel="noopener" href="${SRC.COMMERZ.u}">¶35</a></li>
+   <li>Improper conduct by a director does not, of itself, exclude involvement; otherwise the effectiveness of the rules would be considerably weakened <a class="chip" target="_blank" rel="noopener" href="${SRC.COMMERZ.u}">¶36</a></li>
+   <li>Secrecy and probable opposition are relevant and tend to show non-involvement; the national court weighs all evidence. Those circumstances cannot in themselves exclude imputability <a class="chip" target="_blank" rel="noopener" href="${SRC.COMMERZ.u}">¶37–39</a></li>
+  </ul>
+  <p><b>Comune di Milano</b>: SEA (84.56% City of Milan) recapitalised SEA Handling. The indicators were trade union agreements, SEA management's dependency on the City, blank resignation letters from directors, the airports' importance in City policy, and the exceptional nature of the injections <a class="chip" target="_blank" rel="noopener" href="${SRC.MILANO.u}">¶11</a></p>
+  <ul>
+   <li>The 26 March 2002 trade union agreement, signed by the City, was key evidence of involvement <a class="chip" target="_blank" rel="noopener" href="${SRC.MILANO.u}">¶53</a></li>
+   <li>There were positive indicators, so the Court found it unnecessary to rule on whether the Commission could rely <i>exclusively</i> on the unlikelihood of non-involvement <a class="chip" target="_blank" rel="noopener" href="${SRC.MILANO.u}">¶52, ¶56</a></li>
+  </ul>
+  <p><b>Tercas</b>: FITD, a private consortium of Italian banks with a statutory deposit-guarantee role, made a voluntary intervention for Tercas. The General Court annulled for lack of proof of imputability and State resources, and the Court of Justice dismissed the Commission's appeal.</p>
+  <ul>
+   <li>It is for the Commission (here: ESA) to show imputability on a set of indicators <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">¶69</a></li>
+   <li>No higher standard of proof applies just because the entity is private, but the <b>appropriate evidence differs</b> objectively from the public-undertaking case <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">¶69–72</a></li>
+   <li>The Bank of Italy only checked compliance with the regulatory framework for prudential purposes; it had no power to influence the content <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">¶75</a>. Its invitation to reach a "balanced agreement" was not an instruction <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">¶76</a>. Its representatives attended FITD meetings only as non-voting observers <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCASGC.u}">GC ¶109, ¶122</a></li>
+   <li>"Emanation of the State" (Farrell, direct effect) is not a test for imputability <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">¶77</a></li>
+   <li>A voluntary intervention with a different purpose is not the fulfilment of the FITD's public mandate <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">¶82</a></li>
+  </ul>`,
+  cards:[
+  {id:"p1", type:"mc", q:"Havenbedrijf Rotterdam's sole director gave guarantees in secret, in breach of the statutes, and the municipality would have opposed them. What did the Court hold?",
+   opts:["Those facts are relevant, but they cannot in themselves exclude imputability; all the evidence must be weighed","Ultra vires acts are never imputable to the State","The guarantees were imputable simply because the port was wholly municipally owned","Imputability did not matter because no State resources were involved"], a:0,
+   why:"The national court must examine whether, in the light of all the relevant evidence, those factors establish or exclude the municipality's involvement. In themselves they could not exclude imputability.",
+   cite:[["COMMERZ","36–39"]]},
+  {id:"p2", type:"tf", q:"In Commerz Nederland, the organisational links between the port company and the municipality tended to show involvement, or the unlikelihood of non-involvement.", a:true,
+   why:"The Court accepted that the organisational links tended in principle to show involvement or the unlikelihood of non-involvement.",
+   cite:[["COMMERZ","35"]]},
+  {id:"p3", type:"mc", q:"Why does a director's improper conduct not, of itself, exclude imputability (Commerz)?",
+   opts:["The effectiveness of the State aid rules would be considerably weakened otherwise","Because directors of public undertakings are civil servants","Because the municipality later ratified the guarantees","Because secrecy is presumed in public undertakings"], a:0,
+   why:"If disregarding the statutes were enough to escape the rules, the rules could easily be circumvented.",
+   cite:[["COMMERZ","36"]]},
+  {id:"p4", type:"mc", q:"Which item was 'key evidence' of the City of Milan's involvement in SEA's capital injections into SEA Handling?",
+   opts:["The trade union agreement of 26 March 2002, signed by the City","A ministerial decree ordering the injections","Minutes of the Italian Parliament","An EU structural funds application"], a:0,
+   why:"The agreement created a clear and precise obligation on SEA to cover SEA Handling's losses for at least five years. By signing it, the City approved that obligation and its implementation, including as majority shareholder.",
+   cite:[["MILANO","53"]]},
+  {id:"p5", type:"mc", q:"In Comune di Milano, what did the Court of Justice decide about relying exclusively on the 'unlikelihood of non-involvement'?",
+   opts:["It found it unnecessary to rule, because the General Court had relied on positive indicators of actual involvement","It held that this can never suffice","It held that this always suffices for public undertakings","It held that it reverses the burden of proof"], a:0,
+   why:"The point was left open. The General Court had found positive indicators first, and only on that basis also relied on the unlikelihood of non-involvement for later measures. In practice, look for positive indicators.",
+   cite:[["MILANO","52"],["MILANO","56"]]},
+  {id:"p6", type:"tf", q:"Blank resignation letters signed by SEA's directors and lodged with the City of Milan were among the Commission's indicators of imputability.", a:true,
+   why:"They were one of five indicators, showing the dependency of SEA's management on the City.",
+   cite:[["MILANO","11"]]},
+  {id:"p7", type:"mc", q:"Why was the Bank of Italy's authorisation of the FITD intervention not enough to impute it to Italy?",
+   opts:["The Bank of Italy only checked compliance with the regulatory framework for prudential purposes and had no power to influence the content","The Bank of Italy is part of the ESCB, not the State","The authorisation came after the intervention","The FITD's resources were private"], a:0,
+   why:"Approval that is limited to legality or prudential compliance does not show that the authority could shape the measure.",
+   cite:[["TERCAS","75"]]},
+  {id:"p8", type:"tf", q:"Because the FITD had a public mandate to reimburse depositors, its voluntary intervention to support Tercas was the fulfilment of that public mandate.", a:false,
+   why:"A voluntary intervention has a different purpose from repaying deposits under the Deposit Guarantee Directive, so it does not fulfil a public mandate.",
+   cite:[["TERCAS","82"]]},
+  {id:"p9", type:"tf", q:"If an entity is an 'emanation of the State' under the direct-effect case law (Farrell), its measures are for that reason imputable to the State.", a:false,
+   why:"That concept was developed so that individuals can rely on directives against such bodies. It was not developed to classify measures as State aid, and it does not apply to imputability.",
+   cite:[["TERCAS","77"]]},
+  {id:"p10", type:"mc", q:"In Tercas, did the Court of Justice accept a stricter standard of proof for aid granted by private entities?",
+   opts:["No, but the appropriate evidence differs objectively when the granting entity is private rather than a public undertaking","Yes, a criminal-law standard applies","No, and private and public entities are treated identically in every respect","Yes, imputability of private-entity measures is presumed to be excluded"], a:0,
+   why:"The General Court did not raise the standard of proof solely because the FITD was private. It took note of the objective differences: without organic links, the Commission needs evidence of actual influence or control.",
+   cite:[["TERCAS","69–72"]]},
+  {id:"p11", type:"tf", q:"In Tercas, the supervisory authority's invitation to the parties to reach a 'balanced agreement' was treated as an instruction to intervene.", a:false,
+   why:"The invitation was not intended to give instructions and had no impact on the FITD's decision.",
+   cite:[["TERCAS","76"]]},
+  {id:"p12", type:"mc", q:"Who bears the burden of showing imputability in an ESA decision?",
+   opts:["ESA, on the basis of a set of indicators","The EEA State, which must prove non-involvement","The beneficiary","The complainant"], a:0,
+   why:"It is for the Commission (in the EEA EFTA pillar, ESA) to demonstrate imputability on the basis of a set of indicators.",
+   cite:[["TERCAS","69"]]},
+  ]},
+
+{ id:"levy", title:"Levies and intermediaries", sub:"Pearle, Doux Élevage, Steinike",
+  primer:`<p><b>Pearle</b>: a public-law trade body (the Hoofdbedrijfschap Ambachten) levied its members to fund an opticians' advertising campaign.</p>
+  <ul>
+   <li>The initiative came from NUVO, a private association of opticians. The public body served merely as a <b>vehicle</b> for levying and allocating resources collected for a purely commercial purpose determined by the trade, unrelated to any policy of the authorities <a class="chip" target="_blank" rel="noopener" href="${SRC.PEARLE.u}">¶37</a></li>
+   <li>Contrast <b>Steinike &amp; Weinlig</b>: that fund was financed partly by direct State subsidies, contribution rates were set by law, and it implemented State policy. Likewise the French DEFI committee implemented actions decided by the government <a class="chip" target="_blank" rel="noopener" href="${SRC.PEARLE.u}">¶38</a></li>
+  </ul>
+  <p><b>Doux Élevage</b>: an inter-trade organisation's contributions were made compulsory for all traders by ministerial extension.</p>
+  <ul>
+   <li>Inter-trade organisations are private-law associations outside the State administration <a class="chip" target="_blank" rel="noopener" href="${SRC.DOUX.u}">¶33</a></li>
+   <li>Authorities could check only validity and lawfulness; they could not direct the funds <a class="chip" target="_blank" rel="noopener" href="${SRC.DOUX.u}">¶38</a></li>
+   <li>The initiative lay with the organisation, and the State was "simply acting as a vehicle" to make the contributions compulsory <a class="chip" target="_blank" rel="noopener" href="${SRC.DOUX.u}">¶40</a></li>
+   <li>The State's powers to recognise the organisation and to extend agreements do not make its activities imputable <a class="chip" target="_blank" rel="noopener" href="${SRC.DOUX.u}">¶41</a></li>
+  </ul>
+  <p><b>Questions to ask</b> of any levy scheme: Whose initiative? Whose policy does it serve? Who sets the rate and the use of funds? Can the authorities direct the money, or only check legality? Do the funds pass through a public budget or a body with public prerogatives?</p>`,
+  cards:[
+  {id:"l1", type:"mc", q:"In Pearle, whose initiative was the opticians' advertising campaign?",
+   opts:["NUVO, a private association of opticians","The Dutch Ministry of Economic Affairs","The Hoofdbedrijfschap Ambachten, acting on government policy","The Commission"], a:0,
+   why:"The initiative came from the private trade association, not from the public body. That was central to the outcome.",
+   cite:[["PEARLE","37"]]},
+  {id:"l2", type:"cloze", text:"In Pearle, the public body served merely as a [vehicle] for levying and allocating resources collected for a purely [commercial] purpose previously determined by the trade.",
+   extra:["regulator","public","social"],
+   why:"The purpose had nothing to do with a policy determined by the Netherlands authorities.",
+   cite:[["PEARLE","37"]]},
+  {id:"l3", type:"mc", q:"How did the Court distinguish Steinike & Weinlig from Pearle?",
+   opts:["In Steinike the fund was partly financed by direct State subsidies, contribution rates were set by law, and it implemented State policy","In Steinike the beneficiaries were foreign undertakings","In Steinike the levy was voluntary","In Steinike no public body was involved"], a:0,
+   why:"Look at who sets the rates, whether there is State money, and whose policy is being implemented.",
+   cite:[["PEARLE","38"]]},
+  {id:"l4", type:"tf", q:"In Doux Élevage, the State's power to extend an inter-trade agreement to all traders made the organisation's activities imputable to the State.", a:false,
+   why:"Neither the power to recognise the organisation nor the power to extend agreements allowed the conclusion that its activities were imputable to the State.",
+   cite:[["DOUX","41"]]},
+  {id:"l5", type:"tf", q:"In Doux Élevage, public control over the contributions was limited to checking their validity and lawfulness.", a:true,
+   why:"The authorities could not direct or influence the administration of the funds.",
+   cite:[["DOUX","38"]]},
+  {id:"l6", type:"cloze", text:"In Doux Élevage, the State was simply acting as a '[vehicle]' in order to make the contributions introduced by the inter-trade organisations [compulsory].",
+   extra:["guarantor","voluntary","taxable"],
+   why:"The objectives pursued were those set by the organisations themselves, not by the State.",
+   cite:[["DOUX","40"]]},
+  {id:"l7", type:"match", q:"Match each case with its key point.",
+   pairs:[["Pearle","Private initiative; the public body was a mere vehicle"],["Doux Élevage","Recognition and extension powers do not make it imputable"],["Steinike & Weinlig","A fund implementing State policy, with contributions set by law"],["Vent De Colère","Offset mechanism established by law, so attributable to the State"]],
+   why:"Pearle and Doux point away from imputability; Steinike and Vent De Colère point towards it.",
+   cite:[["PEARLE","37–38"],["DOUX","41"],["VDC","18"]]},
+  {id:"l8", type:"mc", q:"Which feature would push a levy-funded scheme TOWARDS imputability?",
+   opts:["The levy rate and the use of the funds are fixed by law to pursue a policy set by the authorities","The initiative came from a trade association","The authorities only check legality","The funds never pass through a public budget"], a:0,
+   why:"This is the Steinike pattern. The other three options are the Pearle and Doux pattern, which point away.",
+   cite:[["PEARLE","38"],["DOUX","38–40"]]},
+  {id:"l9", type:"tf", q:"The inter-trade organisations in Doux Élevage were private-law associations forming no part of the State administration.", a:true,
+   why:"The Court said there was 'no doubt' about that. Their contributions also remained private throughout.",
+   cite:[["DOUX","32–33"]]},
+  ]},
+
+{ id:"eealaw", title:"EEA-law obligations", sub:"No discretion, no imputability; joint measures",
+  primer:`<ul>
+   <li>A measure is <b>not imputable</b> where the EEA State is obliged to implement it under EEA law <b>without any discretion</b>. The measure then stems from EEA law <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶44</a></li>
+   <li>It <b>is imputable</b> where EEA law simply allows a measure and the State has discretion (i) whether to adopt it, or (ii) over its characteristics that matter for State aid purposes <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶45</a></li>
+   <li>Measures adopted <b>jointly</b> by several EEA States are imputable to all of them <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶46</a></li>
+   <li><b>Deutsche Bahn</b>: Directive 92/81 imposed a clear and precise obligation not to levy excise duty on commercial aviation fuel. Germany was only implementing it, so the exemption was not imputable to Germany and "in actual fact stems from an act of the Community legislature" <a class="chip" target="_blank" rel="noopener" href="${SRC.DB.u}">¶102</a>. Under Directive 2003/96, Article 14 allowed States to limit or waive the exemption, which is discretion, so State aid control applies <a class="chip" target="_blank" rel="noopener" href="${SRC.DB.u}">¶113</a></li>
+  </ul>`,
+  cards:[
+  {id:"e1", type:"tf", q:"A measure that an EEA State must adopt under EEA law, without any discretion, is not imputable to that State.", a:true,
+   why:"It stems from the EEA-law obligation, not from the State.",
+   cite:[["NOA","44"],["DB","102"]]},
+  {id:"e2", type:"mc", q:"Deutsche Bahn (T-351/02): why was the German kerosene tax exemption not imputable?",
+   opts:["Directive 92/81 imposed a clear and precise obligation to exempt commercial aviation fuel, and Germany was only implementing it","The exemption was too small to matter","Deutsche Bahn was not a competitor of the airlines","The exemption was granted by the Länder, not the Federal State"], a:0,
+   why:"The provision was an implementation of a clear and precise Community obligation, so it was not imputable to the German State.",
+   cite:[["DB","102"]]},
+  {id:"e3", type:"mc", q:"A Directive allows, but does not require, EEA States to exempt a product from a tax. The State chooses to exempt it. Is that imputable?",
+   opts:["Yes, because the State had discretion whether to adopt the measure","No, because the measure stems from EEA law","Only if the Directive mentions State aid","Only if the exemption exceeds the de minimis ceiling"], a:0,
+   why:"Discretion whether to adopt the measure makes it imputable.",
+   cite:[["NOA","45"]]},
+  {id:"e4", type:"tf", q:"Even where EEA law requires a measure, the State's discretion over its State-aid-relevant characteristics (for example the beneficiaries or the amount) makes the measure imputable.", a:true,
+   why:"This is the second limb of NoA ¶45: discretion 'in establishing the characteristics of the concrete measure which are relevant from a State aid perspective'.",
+   cite:[["NOA","45"]]},
+  {id:"e5", type:"mc", q:"Norway and Iceland jointly set up and fund a support scheme. To whom is it imputable?",
+   opts:["To both EEA States concerned","To neither, as it is an international measure","Only to the State that pays more","To the EEA Joint Committee"], a:0,
+   why:"Measures adopted jointly by several EEA States are imputable to all the EEA States concerned.",
+   cite:[["NOA","46"]]},
+  {id:"e6", type:"mc", q:"Deutsche Bahn: why were exemptions under Article 14 of Directive 2003/96 treated differently from those under Directive 92/81?",
+   opts:["States could limit the exemption or waive it, which is a margin of discretion, so State aid control applies","Directive 2003/96 never entered into force","Article 14 applied only to rail","The Council had declared them compatible"], a:0,
+   why:"That margin of discretion explains why the directive itself provided for State aid monitoring.",
+   cite:[["DB","113"]]},
+  {id:"e7", type:"order", q:"Order the questions for a measure linked to an EEA-law act.",
+   items:["Does EEA law require the State to adopt this measure?","If so, did the State have any discretion on whether to adopt it?","Did the State have discretion over characteristics that matter for State aid?","No discretion at all: not imputable. Any such discretion: imputable."],
+   why:"This follows NoA ¶44–45: start with the obligation, then test both kinds of discretion.",
+   cite:[["NOA","44–45"]]},
+  ]},
+
+{ id:"traps", title:"Traps and distinctions", sub:"Mixed review of the classic mistakes", adv:true,
+  primer:`<ul>
+   <li><b>Imputability is not ownership.</b> 100% ownership alone does not establish imputability <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">Stardust ¶51–52</a></li>
+   <li><b>Imputability is not State resources.</b> A law makes a measure imputable, yet resources may be private <a class="chip" target="_blank" rel="noopener" href="${SRC.ENEA.u}">ENEA ¶22, ¶30–32</a>. A public undertaking's resources can be State resources where the State can direct their use <a class="chip" target="_blank" rel="noopener" href="${SRC.ENEA.u}">ENEA ¶31</a>, yet a given measure may not be imputable <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">Stardust ¶52, ¶58</a></li>
+   <li><b>Imputability is not the MEO test.</b> An MEO-compliant operation imposed by the State is imputable, but it confers no advantage <a class="chip" target="_blank" rel="noopener" href="${SRC.SACE.u}">SACE ¶29</a></li>
+   <li><b>Imputability is not "emanation of the State"</b> <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCAS.u}">Tercas ¶77</a></li>
+   <li><b>Imputability is not legal form.</b> Company form is relevant but not decisive <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">Stardust ¶57</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.FONDUL.u}">Fondul Proprietatea ¶20</a></li>
+   <li><b>"The State" includes municipalities.</b> In Commerz and Comune di Milano, measures were assessed for imputability through municipal involvement <a class="chip" target="_blank" rel="noopener" href="${SRC.COMMERZ.u}">Commerz ¶39</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.MILANO.u}">Comune di Milano ¶11</a></li>
+  </ul>`,
+  cards:[
+  {id:"t1", type:"tf", q:"Majority State ownership of a company subject to a statutory purchase obligation shows that the State directs the use of that company's resources.", a:false,
+   why:"The mere fact that the State held the majority of the capital did not show the State exercised a dominant influence enabling it to direct the use of the undertakings' resources.",
+   cite:[["ENEA","32"]]},
+  {id:"t2", type:"mc", q:"Which pair of concepts did SACE (C-472/15 P) hold to be distinct?",
+   opts:["Imputability and the market economy operator test","Imputability and selectivity","State resources and effect on trade","Advantage and distortion of competition"], a:0,
+   why:"An operation that might satisfy the MEO test, imposed by the authorities, remains imputable to the State.",
+   cite:[["SACE","29"]]},
+  {id:"t3", type:"tf", q:"In SACE, the Court accepted that a measure pursuing the public undertaking's own commercial interest must be presumed to be autonomous, and so not imputable.", a:false,
+   why:"Imputability is not excluded where the undertaking pursues commercial interests in whole or in part, and coinciding interests do not by themselves indicate involvement or non-involvement.",
+   cite:[["SACE","26"],["SACE","29"]]},
+  {id:"t4", type:"mc", q:"What do PreussenElektra, Vent De Colère and ENEA have in common?",
+   opts:["Each involved a mechanism laid down by legislation, and the decisive question was State resources","All three were decided on imputability alone","None involved legislation","All three found State aid"], a:0,
+   why:"Legislation answers imputability (Vent De Colère ¶18; ENEA ¶22). The dispute in each case was whether State resources were involved: yes in Vent De Colère, no in PreussenElektra and ENEA.",
+   cite:[["VDC","18–22"],["ENEA","22, 30"],["PREUSSEN","59–61"]]},
+  {id:"t5", type:"tf", q:"In Commerz Nederland, it was common ground that the guarantees involved State resources; the dispute was about imputability.", a:true,
+   why:"The guarantees carried a real economic risk for a company wholly owned by the municipality. The questions referred were about imputability.",
+   cite:[["COMMERZ","30–31"]]},
+  {id:"t6", type:"mc", q:"A wholly municipally owned company grants a loan. ESA's file shows only that the municipality owns 100% of the shares. Is that enough?",
+   opts:["No. Ownership and control alone do not establish imputability; ESA needs further indicators from the circumstances and context","Yes, 100% ownership is conclusive","Yes, if the loan is large","No, because municipalities cannot grant State aid"], a:0,
+   why:"This is the Stardust trap. Look for organic links that reach the decision, approvals, council resolutions, the policy context, the measure's compass and conditions, and so on.",
+   cite:[["STAR","51–52"],["NOA","41"]]},
+  {id:"t7", type:"tf", q:"Measures in which a municipality is involved can be imputable to 'the State' for the purposes of Article 61(1) EEA.", a:true,
+   why:"In Comune di Milano the Commission imputed SEA's measures to the Italian State through the City of Milan's involvement, and the Court upheld that. Commerz concerned imputability to the municipality of Rotterdam.",
+   cite:[["MILANO","11"],["COMMERZ","39"]]},
+  {id:"t8", type:"mc", q:"Which of these is NOT one of the Stardust / NoA ¶43 indicators?",
+   opts:["The beneficiary's market share","Integration into the structures of public administration","Intensity of supervision over management","Legal status of the undertaking"], a:0,
+   why:"The beneficiary's position matters for selectivity, distortion of competition and effect on trade, not for imputability.",
+   cite:[["NOA","43"]]},
+  {id:"t9", type:"tf", q:"Where the State can direct a public undertaking's resources, those resources may be State resources even if a specific measure taken with them is not shown to be imputable.", a:true,
+   why:"Resources of public undertakings may be State resources where the State can direct their use (ENEA ¶31, citing Stardust ¶38). Imputability of the particular measure is a separate question (Stardust ¶52, ¶58).",
+   cite:[["ENEA","31"],["STAR","52"]]},
+  ]},
+];
+
+/* ============================================================
+   CASE LAB (fictional scenarios built on real case patterns)
+   b: for | against | neutral
+   ============================================================ */
+const LABS = [
+{ id:"nordvik", title:"The municipal power company's loan", pattern:"Stardust Marine · Comune di Milano",
+  intro:"Nordvik Energi AS sells electricity across the region. It lends NOK 40 million to a local salmon processor at 1% interest, well below market rates.",
+  facts:[
+   {t:"Nordvik municipality owns 100% of the shares.", b:"for", why:"An organic link. It is not enough on its own (Stardust ¶51), but it is a relevant indicator.", cite:[["STAR","51"],["NOA","43(b)"]]},
+   {t:"The municipal council appoints the whole board, and the mayor chairs it.", b:"for", why:"Organic links that reach the decision-making body, and a channel of supervision over management.", cite:[["NOA","43(b), (g)"]]},
+   {t:"The council approved this loan by resolution, as part of its 'Keep Jobs in Nordvik' plan.", b:"for", why:"A positive indicator of actual involvement, and the measure's content and context show it serves municipal policy. Compare the City of Milan signing the trade union agreement.", cite:[["NOA","43(h)"],["MILANO","53"]]},
+   {t:"Nordvik Energi is a limited liability company under the Companies Act.", b:"against", why:"Company-law form points to autonomy, but it cannot by itself exclude imputability.", cite:[["STAR","57"],["MILANO","49"]]},
+   {t:"It competes with private electricity suppliers.", b:"against", why:"Activity on the market in normal competitive conditions points towards autonomy.", cite:[["NOA","43(e)"]]},
+   {t:"The borrower is the region's largest employer.", b:"neutral", why:"Who benefits goes to advantage and selectivity, not to whether the authorities were involved in adopting the measure.", cite:[]},
+  ],
+  verdicts:["Imputable to the State","Not imputable, because the company is an autonomous AS","Not imputable, because ESA has no instruction from the municipality"], a:0,
+  vwhy:"Organic links plus a council resolution approving this very loan show involvement. The counter-indicators are relevant but cannot outweigh direct evidence, and no specific instruction is needed.",
+  vcite:[["STAR","53, 55–57"],["MILANO","53"]]},
+
+{ id:"kystby", title:"The harbour guarantees", pattern:"Commerz Nederland",
+  intro:"Kystby Havn AS, the municipal port company, guarantees EUR 30 million of bank loans to a shipyard that later collapses. When the bank calls the guarantees, the port company argues they were unlawful State aid.",
+  facts:[
+   {t:"The municipality owns all the shares and appoints the supervisory board.", b:"for", why:"Organisational links tend to show involvement or the unlikelihood of non-involvement.", cite:[["COMMERZ","35"]]},
+   {t:"The managing director signed the guarantees alone, in breach of the articles of association.", b:"neutral", why:"Relevant, but improper conduct does not, of itself, exclude involvement. Otherwise the rules would be easy to circumvent.", cite:[["COMMERZ","36"]]},
+   {t:"The director deliberately concealed the guarantees from the board and the municipality.", b:"against", why:"Deliberate secrecy tends to show the municipality was not involved.", cite:[["COMMERZ","37"]]},
+   {t:"Council records suggest the municipality would have refused the guarantees if asked.", b:"against", why:"Probable opposition by the authority is relevant evidence of non-involvement.", cite:[["COMMERZ","37, 39"]]},
+   {t:"The guarantees exposed the port company to a real economic risk.", b:"neutral", why:"That goes to State resources (common ground in Commerz), not to imputability.", cite:[["COMMERZ","30"]]},
+  ],
+  verdicts:["Imputable, because the port company is wholly municipally owned","Not imputable, because the director acted ultra vires","Neither follows automatically: weigh all the evidence. Secrecy and likely opposition are relevant but cannot by themselves exclude imputability"], a:2,
+  vwhy:"Commerz leaves the overall assessment to the decision-maker. These circumstances are relevant evidence, but they could not in themselves exclude imputability.",
+  vcite:[["COMMERZ","38–39"]]},
+
+{ id:"seafood", title:"The seafood marketing levy", pattern:"Pearle · Doux Élevage",
+  intro:"The private Seafood Exporters' Association wants a generic 'Taste of the North' campaign abroad. At its request, the Ministry makes a levy of 0.1% of export value compulsory for all exporters, members or not.",
+  facts:[
+   {t:"The Association proposed the campaign and designed the levy.", b:"against", why:"Private initiative.", cite:[["PEARLE","37"],["DOUX","40"]]},
+   {t:"A ministerial regulation extends the levy to all exporters.", b:"neutral", why:"Extension makes the levy compulsory, but the power to extend does not by itself make the scheme imputable. The State acts as a 'vehicle'.", cite:[["DOUX","40–41"]]},
+   {t:"The Ministry checks only that the levy decision is lawful; it cannot steer how the money is spent.", b:"against", why:"Control limited to validity and lawfulness.", cite:[["DOUX","38"]]},
+   {t:"Proceeds go straight to the Association's account, and non-payers are pursued in the ordinary civil courts.", b:"against", why:"The funds stay private and the body has no State prerogatives. Mainly a State resources point, but it also shows there is no public steering.", cite:[["DOUX","32"]]},
+   {t:"The campaign promotes members' products for purely commercial ends.", b:"against", why:"A purpose determined by the trade, unrelated to a policy set by the authorities.", cite:[["PEARLE","37"]]},
+  ],
+  verdicts:["Imputable, because the levy is imposed by ministerial regulation","Not imputable (and no State resources): the State is a mere vehicle for a private scheme","Imputable only as regards non-members"], a:1,
+  vwhy:"This is the Pearle and Doux Élevage pattern. Contrast Steinike & Weinlig, where the contribution rates were set by law, the fund also received State subsidies, and it served State policy.",
+  vcite:[["PEARLE","37–38"],["DOUX","36–41"]]},
+
+{ id:"bankco", title:"The bank rescue", pattern:"Tercas",
+  intro:"BankCo is failing. The Interbank Rescue Consortium (IRC), a private-law consortium of banks that also reimburses depositors under the Deposit Guarantee Directive, makes a voluntary capital contribution to save it.",
+  facts:[
+   {t:"IRC is a private consortium whose board is elected by its member banks.", b:"against", why:"No organisational links to the State.", cite:[["TERCAS","83"]]},
+   {t:"The rescue is voluntary and falls outside IRC's statutory depositor-reimbursement task.", b:"against", why:"A voluntary intervention with a different purpose does not fulfil a public mandate.", cite:[["TERCAS","82"]]},
+   {t:"The central bank authorised the rescue after a prudential review.", b:"neutral", why:"Approval limited to checking compliance with the regulatory framework does not show any power to influence the content.", cite:[["TERCAS","75"]]},
+   {t:"Central bank staff attend IRC board meetings as non-voting observers.", b:"neutral", why:"Passive presence, with no vote or advisory role, does not show influence over the decision.", cite:[["TERCASGC","109, 122"]]},
+   {t:"The central bank invited IRC and the acquirer to reach a 'balanced agreement'.", b:"neutral", why:"An invitation is not an instruction, and it had no impact on the decision to intervene.", cite:[["TERCAS","76"]]},
+  ],
+  verdicts:["Imputable, because the central bank was involved at every stage","Not imputable on this evidence: no proof of actual public influence over a private entity's voluntary decision","Imputable, because IRC is an 'emanation of the State'"], a:1,
+  vwhy:"For a private entity, ESA needs evidence that the measure was adopted under actual public influence or control. 'Emanation of the State' is not the test.",
+  vcite:[["TERCAS","69–77"]]},
+
+{ id:"fuel", title:"The aviation fuel exemptions", pattern:"Deutsche Bahn · NoA ¶44–45",
+  intro:"An EEA Directive requires States to exempt fuel used in commercial aviation from excise duty. It also lets States choose to exempt fuel used for private pleasure flying. State X does both.",
+  facts:[
+   {t:"The Directive requires the commercial aviation exemption in clear, precise terms.", b:"against", why:"A clear and precise obligation without discretion: implementing it is not imputable.", cite:[["DB","102"],["NOA","44"]]},
+   {t:"State X's law copies the mandatory exemption word for word.", b:"against", why:"Pure implementation; no choice relevant to State aid was made.", cite:[["NOA","44"]]},
+   {t:"The Directive only permits, and does not require, the pleasure-flying exemption.", b:"for", why:"Discretion whether to adopt the measure makes it imputable.", cite:[["NOA","45"]]},
+   {t:"State X limited the optional exemption to aircraft registered in State X.", b:"for", why:"Discretion over a characteristic that matters for State aid, here the beneficiaries, makes it imputable.", cite:[["NOA","45"]]},
+  ],
+  verdicts:["Both exemptions are imputable to State X","Neither is imputable, as both come from the Directive","The mandatory exemption is not imputable; the optional one is"], a:2,
+  vwhy:"Split the measure. The part EEA law requires without discretion is not imputable; the part the State chose, and shaped, is.",
+  vcite:[["NOA","44–45"],["DB","102, 113"]]},
+
+{ id:"valdal", title:"The growers' gas tariff", pattern:"Van der Kooy",
+  intro:"Valdal Gas AS supplies natural gas. It grants greenhouse growers a preferential tariff, agreed in a contract with the growers' association.",
+  facts:[
+   {t:"The State holds 50% of the shares.", b:"for", why:"An organic link.", cite:[["KOOY","36"]]},
+   {t:"The State appoints half of the supervisory board, which sets the tariffs.", b:"for", why:"An organic link reaching the very body that decides the measure.", cite:[["KOOY","36"]]},
+   {t:"The Minister must approve all tariffs and so can block any tariff.", b:"for", why:"Valdal Gas could not set the tariff without taking account of the authorities' requirements.", cite:[["KOOY","36–37"],["NOA","43(a)"]]},
+   {t:"Twice, Valdal Gas changed the tariff after the government passed on ESA's concerns.", b:"for", why:"Conduct showing the company acts under the control and on the instructions of the authorities.", cite:[["KOOY","36–37"]]},
+   {t:"The tariff is set in a private-law contract to which the State is not a party.", b:"neutral", why:"Form does not decide the matter. In Van der Kooy the tariff came from such an agreement and was still the result of State action.", cite:[["KOOY","33, 38"]]},
+   {t:"Valdal Gas is a company under private law.", b:"against", why:"Relevant, but not sufficient to exclude imputability.", cite:[["STAR","57"]]},
+  ],
+  verdicts:["Imputable to the State","Not imputable, because it is a private-law contract","Not imputable, because the State owns only 50%"], a:0,
+  vwhy:"Taken as a whole, Valdal Gas does not enjoy full autonomy in setting tariffs. The tariff results from State action.",
+  vcite:[["KOOY","36–38"]]},
+
+{ id:"chp", title:"The CHP purchase quota", pattern:"ENEA · Vent De Colère",
+  intro:"An Act of Parliament obliges every electricity supplier to buy 15% of its supply from combined heat and power plants. Suppliers pay the extra cost from their own revenues; there is no levy and no compensation fund.",
+  facts:[
+   {t:"The obligation is laid down in an Act of Parliament.", b:"for", why:"A measure established by law is attributable to the State.", cite:[["ENEA","22"],["VDC","18"],["SYN","41"]]},
+   {t:"Suppliers bear the cost from their own resources.", b:"neutral", why:"Relevant to State resources, not to imputability.", cite:[["ENEA","30"]]},
+   {t:"Most suppliers are majority State-owned.", b:"neutral", why:"The law already makes the measure imputable. For State resources, majority ownership does not show that the State directs the suppliers' resources.", cite:[["ENEA","31–32"]]},
+   {t:"The energy regulator fines suppliers that miss the quota.", b:"for", why:"Public enforcement confirms that the obligation is the State's own measure.", cite:[["ENEA","9, 22"]]},
+  ],
+  verdicts:["Imputable, but State resources must be assessed separately and are likely absent","Not imputable, because private money pays for it","Imputable, and therefore State aid"], a:0,
+  vwhy:"Imputability is satisfied by the statute. Classification as aid still fails if no State resources are involved, as in ENEA and PreussenElektra.",
+  vcite:[["ENEA","22, 30–32"]]},
+];
+
+/* ============================================================
+   EXPLAIN IT (free recall)
+   ============================================================ */
+const EXPLAINS = [
+{ id:"x1", title:"Control is not enough, but no smoking gun is needed",
+  q:"Explain why State ownership or control of a public undertaking is not by itself enough to impute its measures to the State, and why ESA nevertheless does not need to prove a specific instruction.",
+  model:"Following Stardust Marine (C-482/99), even if the State can control a public undertaking and exercise a dominant influence over it, actual exercise of that control in a particular case cannot be presumed. The undertaking may act with some autonomy (¶51–52). The question is whether the authorities were involved, in one way or another, in adopting the measure. ESA need not show, on a precise inquiry, that the authorities specifically incited the measure (¶53). Relations between the State and public undertakings are close, which creates a real risk of non-transparent aid, and third parties will rarely be able to prove instructions (¶53–54). Imputability may therefore be inferred from a set of indicators arising from the circumstances and the context of the measure (¶55; NoA ¶41–42).",
+  points:["Ownership or control alone is insufficient (Stardust ¶51)","Actual exercise of control cannot be presumed (¶52)","The test is involvement 'in one way or another' (¶52)","No need to prove specific incitement or instructions (¶53)","Reason: close relations create a risk of non-transparent aid (¶53)","Reason: evidential difficulty for third parties (¶54)","Inference from a set of indicators, circumstances and context (¶55)"]},
+{ id:"x2", title:"Name the indicators",
+  q:"List as many of the imputability indicators in NoA ¶43 as you can, each with a one-line example.",
+  model:"(a) The body could not take the decision without taking account of the authorities' requirements, e.g. the minister must approve the tariff (Van der Kooy). (b) Organic links, e.g. the State appoints the board. (c) It had to take account of government directives (the CIPE cases). (d) Integration into the structures of public administration. (e) The nature of its activities and whether it operates on the market in normal competition with private operators. (f) Legal status: public law or company law, although company form alone never excludes imputability. (g) The intensity of supervision over management. (h) Any other indicator of involvement, or of the unlikelihood of non-involvement, given the compass of the measure, its content or its conditions.",
+  points:["(a) Requirements of the public authorities","(b) Organic links","(c) Directives from governmental bodies","(d) Integration into public administration","(e) Nature of activities / market in normal competition","(f) Legal status (company form not sufficient to exclude)","(g) Degree of supervision over management","(h) Any other indicator: compass, content, conditions"]},
+{ id:"x3", title:"Levies: Pearle v Steinike",
+  q:"A trade body governed by public law collects a compulsory levy from its members to fund a promotional campaign. Using Pearle, Doux Élevage and Steinike & Weinlig, explain what would make this imputable to the State and what would not.",
+  model:"Against imputability: the initiative comes from the trade, and the public body is merely a vehicle for levying and allocating resources for a purely commercial purpose determined by the trade, unrelated to any policy of the authorities (Pearle ¶37; Doux Élevage ¶40). Public control limited to validity and lawfulness, with no power to direct the funds, points the same way (Doux ¶38), and the State's power to recognise the body or extend the levy does not by itself make it imputable (Doux ¶41). Towards imputability: the fund is partly financed by State subsidies, the contribution rate and basis are set by law, and the fund serves as a vehicle for a policy determined by the State, as in Steinike & Weinlig and the French DEFI committee (Pearle ¶38).",
+  points:["Whose initiative: trade or State (Pearle ¶37; Doux ¶40)","Purpose: purely commercial vs. State policy (Pearle ¶37–38)","Public body or State as a mere 'vehicle' (Pearle ¶37; Doux ¶40)","Control limited to legality, no power to direct the funds (Doux ¶38)","Extension or recognition power alone is not enough (Doux ¶41)","Steinike: rates set by law, State subsidies, State policy (Pearle ¶38)"]},
+{ id:"x4", title:"EEA-law obligations",
+  q:"When is a measure that implements EEA law not imputable to the EEA State? Illustrate with Deutsche Bahn.",
+  model:"A measure is not imputable where the State is obliged to implement it under EEA law without any discretion; it then stems from EEA law (NoA ¶44). In Deutsche Bahn (T-351/02) the kerosene exemption implemented a clear and precise obligation in Directive 92/81, so it was not imputable to Germany (¶102). The measure is imputable where EEA law merely allows it and the State has discretion whether to adopt it, or over the characteristics that matter for State aid purposes (NoA ¶45). That is why exemptions under Article 14 of Directive 2003/96, which States could limit or waive, remained subject to State aid control (¶113). Measures adopted jointly by several EEA States are imputable to all of them (NoA ¶46).",
+  points:["Obligation without any discretion means not imputable (NoA ¶44)","Deutsche Bahn: clear and precise obligation in Directive 92/81 (¶102)","Discretion whether to adopt means imputable (NoA ¶45(i))","Discretion over aid-relevant characteristics means imputable (NoA ¶45(ii))","Directive 2003/96 Art. 14 discretion, so State aid control (¶113)"]},
+{ id:"x5", title:"Private entities after Tercas",
+  q:"Aid is granted by a private-law entity. What does Tercas (C-425/19 P) teach about proving imputability?",
+  model:"ESA must establish imputability on a set of indicators (¶69). No higher standard of proof applies merely because the entity is private, but the appropriate evidence differs objectively. Without organic links, ESA must show the measure was adopted under the actual influence or control of the authorities (¶67, ¶70–72). Approval by a supervisor limited to checking legality or prudential compliance does not show power to influence the content (¶75). An invitation to the parties is not an instruction (¶76). 'Emanation of the State' (Farrell) is irrelevant to imputability (¶77). The scope of any public mandate matters: a voluntary intervention with a different purpose is not the fulfilment of that mandate (¶82). The evidence is assessed as a whole and in context (¶80–84).",
+  points:["ESA bears the burden, on a set of indicators (¶69)","Appropriate evidence differs for private entities (¶70–72)","Need evidence of actual influence or control (¶67)","Approval limited to legality or prudential compliance is insufficient (¶75)","An invitation or encouragement is not an instruction (¶76)","'Emanation of the State' is irrelevant (¶77)","Acts outside the public mandate do not fulfil it (¶82)"]},
+{ id:"x6", title:"The rogue director",
+  q:"A municipal company's director grants guarantees secretly, in breach of the articles, and the municipality would have objected. Explain how this affects imputability.",
+  model:"Under Commerz Nederland (C-242/13), any indication of involvement, of the unlikelihood of non-involvement, or of the absence of involvement is relevant (¶33). Organisational links between the company and the municipality tend to show involvement (¶35). The director's improper conduct does not, of itself, exclude involvement, otherwise the effectiveness of the rules would be considerably weakened (¶36). Deliberate secrecy and the probable opposition of the municipality tend to show non-involvement and must be weighed with all the other evidence (¶37–38). They cannot in themselves exclude imputability (¶39).",
+  points:["Evidence pointing either way is relevant (¶33)","Organisational links tend to show involvement (¶35)","Improper conduct alone does not exclude it: effectiveness (¶36)","Secrecy and likely opposition are relevant to non-involvement (¶37)","Overall assessment of all the evidence (¶38)","Cannot in themselves exclude imputability (¶39)"]},
+{ id:"x7", title:"Draft the recital",
+  q:"Draft a short imputability assessment (4 to 6 sentences, as in an ESA decision). Facts: Nordvik Energi AS is 100% owned by Nordvik municipality, whose council appoints the board. By council resolution, the municipality approved a below-market loan by Nordvik Energi to a local processor as part of its jobs plan. Nordvik Energi competes with private suppliers.",
+  model:"The mere fact that a measure is taken by a public undertaking is not sufficient to establish imputability, but it need not be shown that the authorities specifically incited it. Imputability may be inferred from a set of indicators (Stardust Marine ¶51–55; NoA ¶40–43). Nordvik Energi is wholly owned by the municipality, whose council appoints its entire board (organic links, NoA ¶43(b)). The council approved the loan by resolution as part of its jobs plan, which shows actual involvement and places the measure within municipal policy (NoA ¶43(h); compare Comune di Milano ¶53). Nordvik Energi's form as a limited company and its activity on a competitive market cannot outweigh this, since company form cannot by itself exclude imputability (Stardust ¶57). The Authority therefore concludes that the loan is imputable to the State.",
+  points:["States the test: control alone is insufficient (Stardust ¶51–52)","No need for specific incitement; set of indicators (¶53–55)","Organic links: ownership and board appointment","Positive indicator: council resolution approving the loan","Policy context: compass and content of the measure (NoA ¶43(h))","Weighs the counter-indicators (company form, market activity)","Clear conclusion: imputable to the State"]},
+{ id:"x8", title:"Two conditions, not one",
+  q:"Explain why imputability and State resources are separate conditions, with one example where only imputability is met and one where only State resources are.",
+  model:"They are two separate and cumulative conditions (NoA ¶38; Pearle ¶35). Only imputability: a purchase obligation laid down in statute is attributable to the State, but if suppliers pay from their own resources with no levy or fund, there are no State resources (ENEA ¶22, ¶30; PreussenElektra). Only State resources: a public undertaking's resources may be State resources where the State can direct their use (ENEA ¶31; Stardust ¶38), yet a specific measure may not be shown to be imputable, for example where ESA has nothing beyond ownership (Stardust ¶51–52, ¶58). Majority ownership also does not by itself show that the State directs the resources (ENEA ¶32).",
+  points:["Separate and cumulative (NoA ¶38)","Statute imposes the obligation, so imputable (ENEA ¶22)","No levy or fund: no State resources (ENEA ¶30; PreussenElektra)","Public undertaking resources can be State resources (ENEA ¶31)","But a given measure may still not be imputable (Stardust ¶52, ¶58)","Majority ownership does not show direction of resources (ENEA ¶32)"]},
+];
+
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const DAY = 86400000;
+const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
+const LS_KEY = "imputability-trainer-v1";
+const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, updatedAt:0};
+const ALL_CARDS = UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id})));
+const CARD = Object.fromEntries(ALL_CARDS.map(c => [c.id, c]));
+
+function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
+function loadLocal(){ try{ const s = localStorage.getItem(LS_KEY); return s ? Object.assign(fresh(), JSON.parse(s)) : null; }catch(e){ return null; } }
+function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+let S = loadLocal() || fresh();
+let dbRef = null, saveTimer = null, saving = false, pendingSave = false, syncMode = "local";
+let sampleFn = null;
+
+function setSync(m){ syncMode = m; const el = document.getElementById("sync"); if(el) el.textContent = syncText(); }
+function syncText(){ return syncMode === "cloud" ? "Progress is saved to your Claude account (private to you)." : "Progress is saved in this browser."; }
+function touch(){ S.updatedAt = Date.now(); saveLocal(); queueSave(); }
+function queueSave(){ if(!dbRef) return; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 1500); }
+async function flush(){
+  if(!dbRef) return;
+  if(saving){ pendingSave = true; return; }
+  saving = true;
+  try{ await dbRef.set(JSON.parse(JSON.stringify(S))); setSync("cloud"); }
+  catch(e){ if(e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")){ dbRef = null; setSync("local"); } }
+  saving = false;
+  if(pendingSave){ pendingSave = false; flush(); }
+}
+function withTimeout(p, ms){ return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({code:"timeout"}), ms))]); }
+async function initRemote(){
+  const c = window.claude;
+  if(!c || typeof c.use !== "function") return;
+  c.use("sample").then(s => { sampleFn = s || null; if(view === "explain") render(); }).catch(() => {});
+  try{
+    const [db, user] = await Promise.all([c.use("db"), c.use("user")]);
+    if(!db || !user) return;
+    const id = await user.id();
+    if(!id) return;
+    const ref = db.doc("data/users/" + id + "/progress");
+    const snap = await withTimeout(ref.get(), 10000);
+    dbRef = ref;
+    if(snap.exists){
+      const r = JSON.parse(JSON.stringify(snap.data()));
+      if((r.updatedAt || 0) > (S.updatedAt || 0)){ S = Object.assign(fresh(), r); saveLocal(); if(view !== "lesson") render(); }
+      else if((S.updatedAt || 0) > (r.updatedAt || 0)) queueSave();
+    } else if(S.updatedAt) queueSave();
+    setSync("cloud");
+  }catch(e){ setSync("local"); }
+}
+
+/* ---------- day / xp / streak ---------- */
+function dayKey(t = Date.now()){ const d = new Date(t); return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
+function liveStreak(){ return (S.lastDay === dayKey() || S.lastDay === dayKey(Date.now() - DAY)) ? S.streak : 0; }
+function todayXp(){ return S.todayDay === dayKey() ? S.todayXp : 0; }
+function addXp(n){
+  const t = dayKey();
+  if(S.todayDay !== t){ S.todayDay = t; S.todayXp = 0; }
+  if(S.lastDay !== t){ S.streak = (S.lastDay === dayKey(Date.now() - DAY)) ? S.streak + 1 : 1; S.lastDay = t; }
+  S.xp += n; S.todayXp += n;
+}
+
+/* ---------- spaced repetition (Leitner boxes) ---------- */
+function rec(id){ return S.cards[id]; }
+function gradeCard(card, ok, sure){
+  const r = S.cards[card.id] || {box:0, due:0, seen:0, right:0, wrong:0};
+  const now = Date.now();
+  r.seen++; r.last = now;
+  if(ok){
+    r.right++;
+    if(sure){ r.box = Math.min(r.box + 1, 6); r.due = now + INTERVALS[r.box] * DAY; }
+    else { r.box = Math.max(r.box, 1); r.due = now + Math.max(1, Math.round(INTERVALS[r.box] / 2)) * DAY; }
+  } else {
+    r.wrong++; r.box = 1; r.due = now + 10 * 60 * 1000;
+    if(sure){ r.confErr = (r.confErr || 0) + 1; S.confErrors = (S.confErrors || 0) + 1; }
+  }
+  S.cards[card.id] = r;
+}
+function dueCards(){ const now = Date.now(); return ALL_CARDS.filter(c => { const r = rec(c.id); return r && r.due <= now; }); }
+function unitMastery(u){ const tot = u.cards.length * 5; const got = u.cards.reduce((a, c) => a + Math.min((rec(c.id) || {box:0}).box, 5), 0); return Math.round(100 * got / tot); }
+function unitSeen(u){ return u.cards.filter(c => rec(c.id)).length; }
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function interleave(cards){
+  const by = {}; cards.forEach(c => (by[c.unit] = by[c.unit] || []).push(c));
+  const lists = Object.values(by).map(shuffle); const out = [];
+  while(lists.some(l => l.length)) for(const l of lists) if(l.length) out.push(l.shift());
+  return out;
+}
+function pickUnit(u, n = 8){
+  const now = Date.now();
+  const unseen = u.cards.filter(c => !rec(c.id));
+  const due = u.cards.filter(c => rec(c.id) && rec(c.id).due <= now).sort((a, b) => rec(a.id).box - rec(b.id).box);
+  const rest = u.cards.filter(c => rec(c.id) && rec(c.id).due > now).sort((a, b) => rec(a.id).box - rec(b.id).box || rec(a.id).due - rec(b.id).due);
+  const pick = [...due.slice(0, 3), ...unseen, ...due.slice(3), ...rest].slice(0, n);
+  return pick;
+}
+function weakest(n = 10){
+  return interleave(ALL_CARDS.filter(c => rec(c.id)).sort((a, b) => (rec(a.id).box - rec(b.id).box) || (rec(b.id).wrong - rec(a.id).wrong)).slice(0, n));
+}
+
+/* ============================================================
+   DOM HELPERS
+   ============================================================ */
+function h(tag, props, ...kids){
+  const el = document.createElement(tag);
+  if(props) for(const [k, v] of Object.entries(props)){
+    if(v == null || v === false) continue;
+    if(k === "class") el.className = v;
+    else if(k === "html") el.innerHTML = v;
+    else if(k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for(const k of kids.flat(Infinity)){ if(k == null || k === false) continue; el.append(k instanceof Node ? k : document.createTextNode(String(k))); }
+  return el;
+}
+function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? " ¶" + p : "")))); }
+const ICON = {
+  flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2C17.6 10.7 19 13 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.5 9.5 8 12 2z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+};
+function toast(msg){ const t = h("div", {class:"toast", role:"status"}, msg); document.body.append(t); setTimeout(() => t.remove(), 2200); }
+
+/* ============================================================
+   VIEWS
+   ============================================================ */
+let view = "home";
+let noteUnit = null;
+let L = null;       // active lesson
+let LAB = null;     // active lab
+let EXP = null;     // active explain
+const app = document.getElementById("app");
+
+function render(){
+  document.querySelector(".lesson")?.remove();
+  if(view === "lesson"){ renderLesson(); return; }
+  app.replaceChildren(topBar(), tabs(), viewBody(), h("p", {class:"sync", id:"sync"}, syncText()));
+}
+function go(v){ view = v; LAB = null; EXP = null; render(); window.scrollTo(0, 0); }
+
+function topBar(){
+  const s = liveStreak();
+  return h("header", {class:"top"},
+    h("div", {class:"brand"}, h("div", {class:"mark", "aria-hidden":"true"}, "¶"), h("div", null, h("h1", null, "Imputability Trainer"), h("small", null, "Article 61(1) EEA: is the measure the State's?"))),
+    h("div", {class:"stat flame", title:"Day streak", html:ICON.flame + `<span>${s}</span><span class="lbl">day${s === 1 ? "" : "s"}</span>`}),
+    h("div", {class:"stat", title:"XP today", style:"color:var(--accent)", html:ICON.bolt + `<span>${todayXp()}</span><span class="lbl">/ ${S.goal} XP</span>`})
+  );
+}
+function tabs(){
+  const due = dueCards().length;
+  const T = [["home","Learn"],["review","Review"],["lab","Case Lab"],["explain","Explain it"],["notes","Notes"],["progress","Progress"]];
+  return h("nav", {class:"tabs", "aria-label":"Sections"}, T.map(([k, l]) =>
+    h("button", {class:"tab", "aria-current": view === k ? "page" : null, onclick:() => go(k)}, l, k === "review" && due ? h("span", {class:"count"}, due) : null)));
+}
+function viewBody(){
+  return ({home:homeView, review:reviewView, lab:labView, explain:explainView, notes:notesView, progress:progressView}[view] || homeView)();
+}
+
+/* ---------- home ---------- */
+function ring(val, max){
+  const pct = Math.min(1, val / max), r = 34, c = 2 * Math.PI * r;
+  return h("div", {html:`<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="${val} of ${max} XP today"><circle cx="42" cy="42" r="${r}" fill="none" style="stroke:var(--line)" stroke-width="8"/><circle cx="42" cy="42" r="${r}" fill="none" style="stroke:var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="18">${Math.round(pct * 100)}%</text></svg>`});
+}
+function homeView(){
+  const due = dueCards().length;
+  const next = UNITS.find(u => unitMastery(u) < 60) || UNITS[0];
+  const hero = h("section", {class:"card hero"},
+    h("div", {class:"stack", style:"gap:8px"},
+      h("div", {class:"eyebrow"}, due ? "Due for review" : "Next up"),
+      h("h2", null, due ? `${due} card${due === 1 ? "" : "s"} ready to review` : next.title),
+      h("p", {class:"muted", style:"margin:0"}, due ? "Reviewing just as you're about to forget is what makes it stick. Do these first." : next.sub),
+      h("div", {class:"row"},
+        due ? h("button", {class:"btn", onclick:() => startLesson(interleave(dueCards()).slice(0, 12), "Daily review")}, "Start review")
+            : h("button", {class:"btn", onclick:() => startLesson(pickUnit(next), next.title)}, unitSeen(next) ? "Continue" : "Start"),
+        h("button", {class:"btn ghost", onclick:() => { noteUnit = next.id; go("notes"); }}, "Read the notes"))),
+    ring(todayXp(), S.goal));
+
+  const units = h("section", {class:"units", "aria-label":"Units"}, UNITS.map((u, i) => {
+    const m = unitMastery(u);
+    return h("div", {class:"card unit" + (u === next ? " next" : "") + (m >= 80 ? " mastered" : "")},
+      h("div", {class:"num"}, String(i + 1).padStart(2, "0")),
+      h("div", {style:"min-width:0"},
+        h("h3", null, u.title, u.adv ? h("span", {class:"tag"}, "Advanced") : null),
+        h("div", {class:"meta"}, u.sub),
+        h("div", {class:"meta"}, `${unitSeen(u)}/${u.cards.length} seen · ${m}% mastered`),
+        h("div", {class:"bar"}, h("i", {style:`width:${m}%`}))),
+      h("div", {class:"acts"},
+        h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise"),
+        h("button", {class:"btn small ghost", onclick:() => { noteUnit = u.id; go("notes"); }}, "Notes")));
+  }));
+
+  const tiles = h("section", {class:"tiles"},
+    h("button", {class:"card tile", onclick:() => go("lab")}, h("b", null, "Case Lab"), h("span", null, "Sort the facts of a fictional EEA case, then give your verdict.")),
+    h("button", {class:"card tile", onclick:() => go("explain")}, h("b", null, "Explain it"), h("span", null, "Write it in your own words, recital-style. Claude or you grade it against the key points.")));
+
+  const why = h("details", {class:"card why"},
+    h("summary", null, "Why this works (and why re-reading didn't)"),
+    h("ul", null,
+      h("li", null, h("b", null, "Retrieval practice. "), "Every screen asks you to produce or pick an answer. Testing yourself beats re-reading and highlighting, which Dunlosky et al. (2013) rated low-utility."),
+      h("li", null, h("b", null, "Spaced repetition. "), "Each card sits in a box (1, 3, 7, 14, 30, 60 days). Right answers move it to a longer gap; misses bring it back the same day. Distributed practice is the other high-utility technique in Dunlosky et al."),
+      h("li", null, h("b", null, "Interleaving. "), "Reviews mix units, so you learn to tell which rule applies, not just recall the rule you were last looking at."),
+      h("li", null, h("b", null, "Confidence check. "), "Tell it when you're guessing. Confident mistakes come back fastest, and errors made with high confidence tend to be corrected well once you see the answer."),
+      h("li", null, h("b", null, "Explanation and application. "), "Feedback always says why and cites the pinpoint paragraph. Case Lab and Explain it make you apply the rules to facts and put them in your own words.")));
+  return h("main", {class:"stack"}, hero, units, tiles, why);
+}
+
+/* ---------- review ---------- */
+function reviewView(){
+  const due = dueCards();
+  const seen = ALL_CARDS.filter(c => rec(c.id)).length;
+  const now = Date.now();
+  const upcoming = ALL_CARDS.filter(c => rec(c.id) && rec(c.id).due > now).sort((a, b) => rec(a.id).due - rec(b.id).due)[0];
+  return h("main", {class:"stack"},
+    h("section", {class:"card stack"},
+      h("div", {class:"eyebrow"}, "Spaced review"),
+      h("h2", null, due.length ? `${due.length} card${due.length === 1 ? "" : "s"} due` : "Nothing due right now"),
+      h("p", {class:"muted", style:"margin:0"}, due.length ? "Mixed from all units. Up to 12 per session." :
+        seen ? `Next card comes due ${upcoming ? relTime(rec(upcoming.id).due) : "soon"}. You can still drill your weakest cards.` : "Start a unit on the Learn tab. Cards enter review once you've seen them."),
+      h("div", {class:"row"},
+        due.length ? h("button", {class:"btn", onclick:() => startLesson(interleave(due).slice(0, 12), "Daily review")}, "Start review") : null,
+        seen ? h("button", {class:"btn ghost", onclick:() => startLesson(weakest(10), "Weakest cards")}, "Drill weakest 10") : null,
+        h("button", {class:"btn ghost", onclick:() => startLesson(interleave(shuffle(ALL_CARDS)).slice(0, 15), "Mixed challenge")}, "Mixed challenge (15)"))));
+}
+function relTime(t){ const d = t - Date.now(); if(d < 3600000) return "within the hour"; if(d < DAY) return "in " + Math.round(d / 3600000) + " h"; return "in " + Math.round(d / DAY) + " day" + (Math.round(d / DAY) === 1 ? "" : "s"); }
+
+/* ============================================================
+   LESSON ENGINE
+   ============================================================ */
+function startLesson(cards, title){
+  if(!cards.length){ toast("No cards to show."); return; }
+  L = {title, queue:cards.map(c => c.id), pos:0, total:cards.length, correct:0, wrong:0, xp:0, combo:0, bestCombo:0, requeued:new Set(), t0:Date.now(), state:"ask", ui:null, finished:false};
+  view = "lesson"; render();
+}
+function quitLesson(){ L = null; view = "home"; render(); }
+
+function renderLesson(){
+  const wrap = h("div", {class:"lesson", role:"dialog", "aria-label":L.title});
+  if(L.finished){ wrap.append(lessonHead(true), h("div", {class:"lbody"}, h("div", {class:"inner"}, doneScreen()))); document.body.append(wrap); return; }
+  const card = CARD[L.queue[L.pos]];
+  L.ui = buildExercise(card);
+  wrap.append(lessonHead(false), h("div", {class:"lbody"}, h("div", {class:"inner pop"}, L.ui.el)), footer(card));
+  document.body.append(wrap);
+  wrap.querySelector(".lbody").scrollTop = 0;
+}
+function lessonHead(done){
+  const pct = done ? 100 : Math.round(100 * L.pos / L.queue.length);
+  return h("div", {class:"lhead"},
+    h("button", {class:"x", "aria-label":"Close lesson", onclick:quitLesson}, "×"),
+    h("div", {class:"bar gold", role:"progressbar", "aria-valuenow":pct, "aria-valuemin":0, "aria-valuemax":100}, h("i", {style:`width:${pct}%`})),
+    h("div", {class:"combo", title:"Streak of correct answers"}, L.combo >= 2 ? "×" + L.combo : ""));
+}
+const KIND = {mc:"Choose the answer", tf:"True or false?", cloze:"Fill the gaps", match:"Match the pairs", order:"Put in order"};
+
+function footer(card){
+  const f = h("div", {class:"lfoot"});
+  const inner = h("div", {class:"inner"});
+  f.append(inner);
+  if(card.type === "match"){
+    inner.append(h("div", {class:"acts"}, h("span", {class:"muted", style:"margin-right:auto;align-self:center"}, "Tap a term, then its match."), h("button", {class:"btn ghost", onclick:() => { L.state = "ask"; skip(card); }}, "Skip")));
+    L.ui.onDone = ok => check(card, ok, true);
+    return f;
+  }
+  const sure = h("button", {class:"btn", disabled:true, onclick:() => check(card, null, true)}, "Check");
+  const guess = h("button", {class:"btn ghost", disabled:true, title:"Use when you're unsure. The card will come back sooner.", onclick:() => check(card, null, false)}, "I'm guessing");
+  L.ui.onReady = ready => { sure.disabled = !ready; guess.disabled = !ready; };
+  inner.append(h("div", {class:"acts"}, guess, sure));
+  return f;
+}
+function skip(card){ check(card, false, false); }
+
+function check(card, okArg, sure){
+  if(L.state !== "ask") return;
+  L.state = "feedback";
+  const ok = okArg === null ? L.ui.evaluate() : okArg;
+  L.ui.reveal && L.ui.reveal();
+  gradeCard(card, ok, sure);
+  let gained = 0;
+  if(ok){ L.correct++; L.combo++; L.bestCombo = Math.max(L.bestCombo, L.combo); gained = 10 + (L.combo >= 3 ? 2 : 0); }
+  else { L.wrong++; L.combo = 0; if(!L.requeued.has(card.id)){ L.requeued.add(card.id); L.queue.push(card.id); } }
+  if(gained){ L.xp += gained; addXp(gained); }
+  touch();
+  const foot = document.querySelector(".lfoot");
+  foot.className = "lfoot " + (ok ? "ok" : "bad");
+  const inner = foot.querySelector(".inner");
+  const notes = [];
+  if(!ok && sure && okArg === null) notes.push(h("div", {class:"flag"}, "Confident mistake. These are the most useful ones to catch. It will come back shortly."));
+  if(ok && !sure) notes.push(h("div", {class:"flag"}, "Right, but you were guessing, so it will come back sooner."));
+  if(!ok && L.ui.answerText) notes.push(h("div", null, h("b", null, "Answer: "), L.ui.answerText()));
+  const cont = h("button", {class:"btn " + (ok ? "okb" : "badb"), onclick:next}, "Continue");
+  inner.replaceChildren(
+    h("div", {class:"fb-title", role:"status"}, ok ? (gained > 10 ? `Correct, +${gained} XP (combo)` : "Correct") : "Not quite"),
+    h("div", {class:"fb-text"}, notes, h("div", null, card.why), chips(card.cite)),
+    h("div", {class:"acts"}, cont));
+  cont.focus();
+}
+function next(){
+  L.pos++;
+  L.state = "ask";
+  if(L.pos >= L.queue.length){
+    L.finished = true;
+    const bonus = 5; L.xp += bonus; addXp(bonus); S.lessons = (S.lessons || 0) + 1; touch();
+  }
+  render();
+}
+function doneScreen(){
+  const acc = Math.round(100 * L.correct / Math.max(1, L.correct + L.wrong));
+  const mins = Math.max(1, Math.round((Date.now() - L.t0) / 60000));
+  const goalMet = todayXp() >= S.goal;
+  return h("div", {class:"stack done-screen"},
+    h("div", {class:"eyebrow"}, L.title),
+    h("h2", {style:"font-size:2rem"}, acc >= 90 ? "Excellent work" : acc >= 70 ? "Solid session" : "Good practice"),
+    h("p", {class:"muted", style:"margin:0;max-width:52ch"}, acc >= 70 ? "The cards you got right are now scheduled further out. Come back when they're due." : "Misses are scheduled to come back soon. That's how they stick: try again later today or tomorrow."),
+    h("div", {class:"bigstats"},
+      h("div", null, h("b", null, acc + "%"), h("span", null, "accuracy")),
+      h("div", null, h("b", null, "+" + L.xp), h("span", null, "XP")),
+      h("div", null, h("b", null, "×" + L.bestCombo), h("span", null, "best combo"))),
+    goalMet ? h("div", {class:"flag"}, `Daily goal reached. Streak: ${liveStreak()} day${liveStreak() === 1 ? "" : "s"}.`) : h("p", {class:"muted", style:"margin:0"}, `${S.goal - todayXp()} XP to today's goal · about ${mins} min this session`),
+    h("div", {class:"row", style:"justify-content:center"},
+      h("button", {class:"btn", onclick:quitLesson}, "Done"),
+      h("button", {class:"btn ghost", onclick:() => { L = null; view = "review"; render(); }}, "More review")));
+}
+
+/* ---------- exercise builders ---------- */
+function buildExercise(card){
+  const head = h("div", {class:"kind"}, h("span", {class:"eyebrow"}, KIND[card.type]), h("span", {class:"chip", style:"pointer-events:none"}, UNITS.find(u => u.id === card.unit).title));
+  const b = ({mc:exMC, tf:exTF, cloze:exCloze, match:exMatch, order:exOrder})[card.type](card);
+  b.el = h("div", {class:"stack"}, head, b.el);
+  return b;
+}
+function exMC(card){
+  const order = shuffle(card.opts.map((_, i) => i));
+  let sel = null; const ui = {};
+  const btns = order.map((oi, k) => h("button", {class:"opt", "aria-pressed":"false", onclick:() => pick(k)}, h("span", {class:"k"}, k + 1), h("span", null, card.opts[oi])));
+  function pick(k){ if(L.state !== "ask") return; sel = k; btns.forEach((b, i) => b.setAttribute("aria-pressed", i === k)); ui.onReady && ui.onReady(true); }
+  ui.key = e => { const n = parseInt(e.key, 10); if(n >= 1 && n <= btns.length) pick(n - 1); };
+  ui.evaluate = () => order[sel] === card.a;
+  ui.reveal = () => btns.forEach((b, i) => { if(order[i] === card.a) b.classList.add("right"); else if(i === sel) b.classList.add("wrong"); });
+  ui.answerText = () => card.opts[card.a];
+  ui.el = h("div", {class:"stack"}, h("div", {class:"q"}, card.q), h("div", {class:"opts"}, btns));
+  return ui;
+}
+function exTF(card){
+  let sel = null; const ui = {};
+  const vals = [true, false];
+  const btns = vals.map((v, k) => h("button", {class:"opt", "aria-pressed":"false", onclick:() => pick(k)}, h("span", {class:"k"}, k + 1), v ? "True" : "False"));
+  function pick(k){ if(L.state !== "ask") return; sel = k; btns.forEach((b, i) => b.setAttribute("aria-pressed", i === k)); ui.onReady && ui.onReady(true); }
+  ui.key = e => { if(e.key === "1" || e.key.toLowerCase() === "t") pick(0); if(e.key === "2" || e.key.toLowerCase() === "f") pick(1); };
+  ui.evaluate = () => vals[sel] === card.a;
+  ui.reveal = () => btns.forEach((b, i) => { if(vals[i] === card.a) b.classList.add("right"); else if(i === sel) b.classList.add("wrong"); });
+  ui.answerText = () => "The statement is " + (card.a ? "true." : "false.");
+  ui.el = h("div", {class:"stack"}, h("div", {class:"stmt"}, card.q), h("div", {class:"tf"}, btns));
+  return ui;
+}
+function exCloze(card){
+  const parts = card.text.split(/\[([^\]]+)\]/);
+  const answers = parts.filter((_, i) => i % 2 === 1);
+  const filled = answers.map(() => null);
+  const ui = {};
+  const bankWords = shuffle([...answers, ...(card.extra || [])]);
+  const tiles = bankWords.map((w, i) => h("button", {class:"word", onclick:() => place(i)}, w));
+  const slots = [];
+  const sentence = h("div", {class:"cloze"}, parts.map((p, i) => {
+    if(i % 2 === 0) return p;
+    const si = slots.length;
+    const s = h("button", {class:"slot", "aria-label":"Blank " + (si + 1), onclick:() => unplace(si)}, " ");
+    slots.push(s); return s;
+  }));
+  function place(ti){
+    if(L.state !== "ask") return;
+    const si = filled.indexOf(null); if(si < 0) return;
+    filled[si] = ti; tiles[ti].disabled = true;
+    slots[si].textContent = bankWords[ti]; slots[si].classList.add("filled");
+    ui.onReady && ui.onReady(!filled.includes(null));
+  }
+  function unplace(si){
+    if(L.state !== "ask" || filled[si] === null) return;
+    tiles[filled[si]].disabled = false; filled[si] = null;
+    slots[si].textContent = " "; slots[si].classList.remove("filled");
+    ui.onReady && ui.onReady(false);
+  }
+  ui.evaluate = () => filled.every((ti, i) => bankWords[ti].toLowerCase() === answers[i].toLowerCase());
+  ui.reveal = () => slots.forEach((s, i) => { const ok = bankWords[filled[i]].toLowerCase() === answers[i].toLowerCase(); s.style.background = ok ? "var(--ok-soft)" : "var(--bad-soft)"; s.style.borderColor = ok ? "var(--ok)" : "var(--bad)"; });
+  ui.answerText = () => parts.map((p, i) => i % 2 ? p.toUpperCase() : p).join("");
+  ui.el = h("div", {class:"stack"}, sentence, h("div", {class:"bank"}, tiles));
+  return ui;
+}
+function exOrder(card){
+  const ui = {}; const bankIdx = shuffle(card.items.map((_, i) => i)); const chosen = [];
+  const bank = h("div", {class:"ord"}); const line = h("div", {class:"answerline", "aria-label":"Your order"});
+  function draw(){
+    bank.replaceChildren(...bankIdx.filter(i => !chosen.includes(i)).map(i => h("button", {class:"word", onclick:() => { if(L.state !== "ask") return; chosen.push(i); draw(); }}, card.items[i])));
+    line.replaceChildren(...(chosen.length ? chosen.map((i, k) => h("button", {class:"word", onclick:() => { if(L.state !== "ask") return; chosen.splice(k, 1); draw(); }}, h("span", {class:"pos"}, k + 1), card.items[i])) : [h("span", {class:"muted", style:"padding:8px"}, "Tap the steps below in order. Tap a placed step to remove it.")]));
+    ui.onReady && ui.onReady(chosen.length === card.items.length);
+  }
+  ui.evaluate = () => chosen.every((v, k) => v === k);
+  ui.reveal = () => [...line.children].forEach((b, k) => { b.style.borderColor = chosen[k] === k ? "var(--ok)" : "var(--bad)"; });
+  ui.answerText = () => card.items.map((t, i) => (i + 1) + ". " + t).join("  ");
+  ui.el = h("div", {class:"stack"}, h("div", {class:"q"}, card.q), line, bank);
+  draw();
+  return ui;
+}
+function exMatch(card){
+  const ui = {}; let mistakes = 0, done = 0, selL = null, selR = null;
+  const left = shuffle(card.pairs.map((_, i) => i)), right = shuffle(card.pairs.map((_, i) => i));
+  const lb = left.map(i => h("button", {class:"word", onclick:() => tap("L", i, lb[left.indexOf(i)])}, card.pairs[i][0]));
+  const rb = right.map(i => h("button", {class:"word", onclick:() => tap("R", i, rb[right.indexOf(i)])}, card.pairs[i][1]));
+  function tap(side, i, btn){
+    if(L.state !== "ask" || btn.classList.contains("done")) return;
+    const group = side === "L" ? lb : rb;
+    group.forEach(b => b.classList.remove("sel")); btn.classList.add("sel");
+    if(side === "L") selL = i; else selR = i;
+    if(selL !== null && selR !== null){
+      const a = lb[left.indexOf(selL)], b = rb[right.indexOf(selR)];
+      if(selL === selR){ [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("done"); x.disabled = true; }); done++; }
+      else { mistakes++; [a, b].forEach(x => { x.classList.remove("sel"); x.classList.add("miss"); setTimeout(() => x.classList.remove("miss"), 600); }); }
+      selL = selR = null;
+      if(done === card.pairs.length) setTimeout(() => ui.onDone && ui.onDone(mistakes === 0), 250);
+    }
+  }
+  ui.evaluate = () => mistakes === 0;
+  ui.answerText = () => card.pairs.map(p => p[0] + " → " + p[1]).join(" · ");
+  ui.el = h("div", {class:"stack"}, h("div", {class:"q"}, card.q), h("div", {class:"match"}, h("div", {class:"col"}, lb), h("div", {class:"col"}, rb)));
+  return ui;
+}
+
+document.addEventListener("keydown", e => {
+  if(view !== "lesson" || !L || L.finished || e.target.tagName === "TEXTAREA") return;
+  if(e.key === "Escape"){ quitLesson(); return; }
+  if(L.state === "ask"){
+    if(L.ui && L.ui.key) L.ui.key(e);
+    if(e.key === "Enter"){ const b = document.querySelector(".lfoot .btn:not(.ghost)"); if(b && !b.disabled){ e.preventDefault(); b.click(); } }
+  } else if(L.state === "feedback" && e.key === "Enter"){ e.preventDefault(); next(); }
+});
+
+/* ============================================================
+   CASE LAB
+   ============================================================ */
+const BUCKET = {for:"Supports", against:"Against", neutral:"Not decisive"};
+function labView(){
+  if(LAB) return labCase();
+  return h("main", {class:"stack"},
+    h("section", {class:"card stack", style:"gap:6px"},
+      h("div", {class:"eyebrow"}, "Case Lab"),
+      h("h2", null, "Apply the indicators to facts"),
+      h("p", {class:"muted", style:"margin:0"}, "Each scenario is fictional but built on the pattern of a real judgment. Sort every fact: does it support imputability, point against it, or is it not decisive on its own? Then give your verdict.")),
+    LABS.map(s => {
+      const best = S.labs[s.id];
+      return h("button", {class:"card tile", onclick:() => { LAB = {s, picks:{}, verdict:null, checked:false}; render(); window.scrollTo(0, 0); }},
+        h("b", null, s.title), h("span", null, "Pattern: " + s.pattern),
+        h("span", null, best ? `Best: ${best.best}/${best.max}` : "Not tried yet"));
+    }));
+}
+function labCase(){
+  const {s} = LAB;
+  const factEls = s.facts.map((f, i) => {
+    const pick = LAB.picks[i];
+    const el = h("div", {class:"fact" + (LAB.checked ? (pick === f.b ? " right" : " wrong") : "")},
+      h("div", null, f.t),
+      h("div", {class:"seg", role:"group", "aria-label":"Classify this fact"}, ["for", "against", "neutral"].map(b =>
+        h("button", {"data-b":b, "aria-pressed": pick === b ? "true" : "false", disabled:LAB.checked, onclick:() => { LAB.picks[i] = b; render(); }}, BUCKET[b]))),
+      LAB.checked ? h("div", {class:"expl"}, h("b", null, (pick === f.b ? "Right: " : "Answer: ") + BUCKET[f.b]), h("span", null, f.why), chips(f.cite)) : null);
+    return el;
+  });
+  const allPicked = s.facts.every((_, i) => LAB.picks[i]) && LAB.verdict !== null;
+  const verdict = h("div", {class:"card stack"},
+    h("div", {class:"eyebrow"}, "Your verdict"),
+    h("div", {class:"opts"}, s.verdicts.map((v, i) => h("button", {class:"opt" + (LAB.checked ? (i === s.a ? " right" : i === LAB.verdict ? " wrong" : "") : ""), "aria-pressed": LAB.verdict === i ? "true" : "false", disabled:LAB.checked, onclick:() => { LAB.verdict = i; render(); }}, h("span", {class:"k"}, String.fromCharCode(65 + i)), h("span", null, v)))),
+    LAB.checked ? h("div", {class:"expl"}, h("span", null, s.vwhy), chips(s.vcite)) : null);
+  let score = null;
+  if(LAB.checked){
+    const got = s.facts.filter((f, i) => LAB.picks[i] === f.b).length + (LAB.verdict === s.a ? 2 : 0);
+    score = h("div", {class:"card row", style:"justify-content:space-between"}, h("div", null, h("div", {class:"eyebrow"}, "Score"), h("div", {class:"score"}, `${got}/${s.facts.length + 2}`)), h("div", {class:"row"}, h("button", {class:"btn ghost", onclick:() => { LAB = {s, picks:{}, verdict:null, checked:false}; render(); window.scrollTo(0, 0); }}, "Try again"), h("button", {class:"btn", onclick:() => { LAB = null; render(); }}, "All scenarios")));
+  }
+  return h("main", {class:"stack"},
+    h("button", {class:"btn ghost small", style:"align-self:flex-start", onclick:() => { LAB = null; render(); }}, "← Scenarios"),
+    h("section", {class:"card stack", style:"gap:8px"},
+      h("div", {class:"fiction"}, "Fictional facts · pattern: " + s.pattern),
+      h("h2", null, s.title), h("p", {style:"margin:0"}, s.intro)),
+    score,
+    h("div", {class:"stack", style:"gap:10px"}, factEls),
+    verdict,
+    LAB.checked ? null : h("button", {class:"btn", disabled:!allPicked, onclick:labCheck}, allPicked ? "Check my analysis" : "Classify every fact and pick a verdict"));
+}
+function labCheck(){
+  const {s} = LAB; LAB.checked = true;
+  const got = s.facts.filter((f, i) => LAB.picks[i] === f.b).length + (LAB.verdict === s.a ? 2 : 0);
+  const max = s.facts.length + 2;
+  const prev = S.labs[s.id] || {best:0, tries:0};
+  S.labs[s.id] = {best:Math.max(prev.best, got), max, tries:prev.tries + 1, last:Date.now()};
+  addXp(got * 2); touch();
+  render(); window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   EXPLAIN IT
+   ============================================================ */
+function explainView(){
+  if(EXP) return explainOne();
+  return h("main", {class:"stack"},
+    h("section", {class:"card stack", style:"gap:6px"},
+      h("div", {class:"eyebrow"}, "Explain it"),
+      h("h2", null, "Say it in your own words"),
+      h("p", {class:"muted", style:"margin:0"}, "Free recall is the hardest and most effective form of practice. Write your answer from memory, then " + (sampleFn ? "have Claude grade it against the key points, or grade yourself." : "tick off the key points you covered."))),
+    EXPLAINS.map(x => {
+      const r = S.explains[x.id];
+      return h("button", {class:"card tile", onclick:() => { EXP = {x, text:"", result:null, mode:null, busy:false, ticks:{}}; render(); window.scrollTo(0, 0); }},
+        h("b", null, x.title), h("span", null, x.q), h("span", null, r ? `Best: ${r.best}% · last ${new Date(r.last).toLocaleDateString()}` : "Not tried yet"));
+    }));
+}
+function explainOne(){
+  const {x} = EXP;
+  const ta = h("textarea", {id:"exp-" + x.id, placeholder:"Write from memory. Cite cases and paragraphs if you can.", disabled:EXP.busy || EXP.mode ? true : null, oninput:e => { EXP.text = e.target.value; btns.forEach(b => b.disabled = EXP.text.trim().length < 20); }});
+  ta.value = EXP.text;
+  const btns = [];
+  if(!EXP.mode){
+    if(sampleFn) btns.push(h("button", {class:"btn", disabled:EXP.text.trim().length < 20 || EXP.busy, onclick:gradeWithClaude}, EXP.busy ? "Grading…" : "Grade with Claude"));
+    btns.push(h("button", {class:sampleFn ? "btn ghost" : "btn", disabled:EXP.text.trim().length < 20 || EXP.busy, onclick:() => { EXP.mode = "self"; render(); }}, "Compare with the model answer"));
+  }
+  const parts = [
+    h("button", {class:"btn ghost small", style:"align-self:flex-start", onclick:() => { EXP = null; render(); }}, "← All prompts"),
+    h("section", {class:"card stack", style:"gap:8px"}, h("div", {class:"eyebrow"}, x.title), h("p", {class:"q", style:"margin:0"}, x.q)),
+    ta,
+    btns.length ? h("div", {class:"row"}, btns) : null,
+    EXP.error ? h("div", {class:"flag"}, EXP.error) : null];
+  if(EXP.mode === "claude" && EXP.result){
+    const r = EXP.result;
+    parts.push(h("section", {class:"card stack"},
+      h("div", {class:"row", style:"justify-content:space-between"}, h("div", null, h("div", {class:"eyebrow"}, "Claude's grade"), h("div", {class:"score"}, r.score + "%")), h("button", {class:"btn ghost small", onclick:() => { EXP.mode = null; EXP.result = null; render(); }}, "Revise and resubmit")),
+      h("p", {style:"margin:0"}, r.feedback),
+      r.errors && r.errors.length ? h("div", null, h("b", null, "Points to correct"), h("ul", null, r.errors.map(e => h("li", null, e)))) : null,
+      h("div", null, h("b", null, "Key points"), x.points.map((p, i) => h("div", {class:"kp"}, h("span", {style:`color:${r.covered.includes(i) ? "var(--ok)" : "var(--bad)"};font-weight:800;min-width:18px`}, r.covered.includes(i) ? "✓" : "✗"), h("span", null, p))))));
+    parts.push(modelBlock(x));
+  }
+  if(EXP.mode === "self"){
+    const n = x.points.length;
+    const ticked = () => Object.values(EXP.ticks).filter(Boolean).length;
+    const scoreEl = h("div", {class:"score"}, Math.round(100 * ticked() / n) + "%");
+    parts.push(modelBlock(x));
+    parts.push(h("section", {class:"card stack"},
+      h("div", {class:"eyebrow"}, "Tick the points your answer covered"),
+      x.points.map((p, i) => h("label", {class:"kp"}, h("input", {type:"checkbox", id:`kp-${x.id}-${i}`, checked:EXP.ticks[i] ? true : null, disabled:EXP.saved ? true : null, onchange:e => { EXP.ticks[i] = e.target.checked; scoreEl.textContent = Math.round(100 * ticked() / n) + "%"; }}), h("span", null, p))),
+      h("div", {class:"row", style:"justify-content:space-between"}, scoreEl,
+        EXP.saved ? h("span", {class:"muted"}, "Saved") : h("button", {class:"btn", onclick:() => { saveExplain(x, Math.round(100 * ticked() / n)); EXP.saved = true; render(); }}, "Save my score"))));
+  }
+  return h("main", {class:"stack"}, parts);
+}
+function modelBlock(x){ return h("section", {class:"card stack", style:"gap:8px"}, h("div", {class:"eyebrow"}, "Model answer"), h("p", {style:"margin:0"}, x.model)); }
+function saveExplain(x, score){
+  const prev = S.explains[x.id] || {best:0, tries:0};
+  S.explains[x.id] = {best:Math.max(prev.best, score), lastScore:score, tries:prev.tries + 1, last:Date.now()};
+  addXp(Math.max(5, Math.round(score / 4))); touch();
+}
+async function gradeWithClaude(){
+  const {x} = EXP; if(!sampleFn) return;
+  EXP.busy = true; EXP.error = null; render();
+  const prompt = `You are a strict but fair examiner in EU/EEA State aid law, grading a short written answer by a State aid case handler on the IMPUTABILITY condition of Article 61(1) EEA / Article 107(1) TFEU.
+
+QUESTION:
+${x.q}
+
+MODEL ANSWER (for reference):
+${x.model}
+
+KEY POINTS (indexed from 0):
+${x.points.map((p, i) => i + ": " + p).join("\n")}
+
+CANDIDATE'S ANSWER:
+"""
+${EXP.text.slice(0, 6000)}
+"""
+
+Grade the candidate's answer. A key point counts as covered if the substance is there, even in different words; case names and paragraph numbers are a bonus, not required. Flag any statement that is legally wrong or misleading (for example treating ownership as sufficient, requiring proof of instructions, or confusing imputability with State resources). Ignore spelling.
+
+Reply with ONLY this JSON object:
+{"score": <integer 0-100 reflecting coverage and accuracy>, "covered": [<indices of key points covered>], "errors": [<short strings, each a legal error or imprecision to correct; empty if none>], "feedback": "<2-3 sentences of specific, encouraging feedback on what to add or fix>"}`;
+  try{
+    const r = await sampleFn.json(prompt, {modelTier:"default"});
+    const res = {score:Math.max(0, Math.min(100, Math.round(Number(r && r.score) || 0))),
+      covered:Array.isArray(r && r.covered) ? r.covered.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < x.points.length) : [],
+      errors:Array.isArray(r && r.errors) ? r.errors.map(String).slice(0, 6) : [],
+      feedback:String((r && r.feedback) || "")};
+    EXP.result = res; EXP.mode = "claude"; saveExplain(x, res.score);
+  }catch(e){
+    const code = e && e.code;
+    if(code === "not_granted"){ sampleFn = null; EXP.error = "Claude grading is turned off for this page. Use the model answer to grade yourself."; }
+    else if(code === "rate_limited") EXP.error = "Too many grading requests just now. Wait a minute, or grade yourself against the model answer.";
+    else if(code === "cancelled") EXP.error = null;
+    else EXP.error = "Claude couldn't grade this right now. Compare with the model answer instead.";
+  }
+  EXP.busy = false; render();
+}
+
+/* ============================================================
+   NOTES
+   ============================================================ */
+function notesView(){
+  const deck = [
+    ["Steinike & Weinlig (78/76)", "Aid through public or private bodies established or appointed by the State is covered.", [["KOOY","35"],["PEARLE","38"]]],
+    ["Van der Kooy (67/85)", "50% stake, half the board, ministerial approval of tariffs: the tariff resulted from State action.", [["KOOY","36–38"]]],
+    ["Stardust Marine (C-482/99)", "Control alone is not enough; no need to prove instructions; set of indicators.", [["STAR","50–58"]]],
+    ["Pearle (C-345/02)", "Private initiative and a commercial purpose: the public body was a mere vehicle.", [["PEARLE","35–38"]]],
+    ["Deutsche Bahn (T-351/02)", "Implementing a clear EU-law obligation without discretion is not imputable.", [["DB","102, 113"]]],
+    ["Doux Élevage (C-677/11)", "Extension and recognition powers do not make inter-trade levies imputable.", [["DOUX","38–41"]]],
+    ["Vent De Colère (C-262/12)", "A mechanism established by law is attributable to the State.", [["VDC","16–18"]]],
+    ["Commerz Nederland (C-242/13)", "A rogue director's secret acts are relevant but do not in themselves exclude imputability.", [["COMMERZ","31–39"]]],
+    ["Synnøve Finden (E-1/16)", "EFTA Court: a subsidy provided for by national legislation is attributable to the State.", [["SYN","41"]]],
+    ["ENEA (C-329/15)", "Law makes it attributable; majority ownership does not show the State directs resources.", [["ENEA","22, 30–32"]]],
+    ["SACE (C-472/15 P)", "Coinciding interests do not exclude imputability; imputability is distinct from the MEO test.", [["SACE","25–29"]]],
+    ["Fondul Proprietatea (C-150/16)", "Restates the indicators; company form does not exclude imputability.", [["FONDUL","19–20"]]],
+    ["Comune di Milano (C-160/19 P)", "Positive indicators (signed union agreement, blank resignation letters) established involvement.", [["MILANO","48–56"]]],
+    ["Tercas (C-425/19 P)", "Private entity: different evidence, actual influence needed; supervision is not control.", [["TERCAS","59–84"]]],
+  ];
+  const sel = noteUnit;
+  return h("main", {class:"stack notes"},
+    h("nav", {class:"chips", "aria-label":"Units"}, UNITS.map(u => h("button", {class:"chip", style: sel === u.id ? "background:var(--accent);color:var(--accent-ink)" : null, onclick:() => { noteUnit = u.id; render(); document.getElementById("n-" + u.id)?.scrollIntoView({behavior:"smooth"}); }}, u.title)),
+      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, "Case deck")),
+    h("p", {class:"muted", style:"margin:0"}, "Tip: try a unit's questions before reading its notes. Guessing first, then reading, beats reading first (the pretesting effect)."),
+    UNITS.map((u, i) => h("section", {class:"card", id:"n-" + u.id},
+      h("div", {class:"eyebrow"}, "Unit " + (i + 1) + (u.adv ? " · Advanced" : "")),
+      h("h3", null, u.title),
+      h("div", {html:u.primer}),
+      h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise this unit"))),
+    h("section", {class:"card", id:"n-deck"},
+      h("div", {class:"eyebrow"}, "Case deck"),
+      h("h3", null, "The cases, one line each"),
+      h("div", {class:"tablewrap"}, h("table", null,
+        h("thead", null, h("tr", null, h("th", null, "Case"), h("th", null, "Stands for"), h("th", null, "Pinpoint"))),
+        h("tbody", null, deck.map(([c, t, ci]) => h("tr", null, h("td", null, h("b", null, c)), h("td", null, t), h("td", null, chips(ci))))))),
+      h("p", {class:"muted", style:"font-size:.85rem"}, "NoA references are to ESA's Guidelines on the notion of State aid (Decision 3/17/COL), which follow the Commission Notice's numbering for the imputability section. Each chip links to the official text.")));
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function progressView(){
+  const seen = ALL_CARDS.filter(c => rec(c.id));
+  const mastered = seen.filter(c => rec(c.id).box >= 4).length;
+  const boxCounts = [0, 0, 0, 0, 0, 0, 0]; ALL_CARDS.forEach(c => boxCounts[(rec(c.id) || {box:0}).box]++);
+  const maxB = Math.max(1, ...boxCounts);
+  const leeches = seen.filter(c => rec(c.id).wrong >= 2).sort((a, b) => rec(b.id).wrong - rec(a.id).wrong).slice(0, 8);
+  const labels = ["new", "1d", "3d", "7d", "14d", "30d", "60d"];
+  let resetArmed = false;
+  const resetBtn = h("button", {class:"btn ghost small", onclick:() => {
+    if(!resetArmed){ resetArmed = true; resetBtn.textContent = "Tap again to erase all progress"; resetBtn.classList.add("badb"); setTimeout(() => { resetArmed = false; resetBtn.textContent = "Reset progress"; resetBtn.classList.remove("badb"); }, 4000); return; }
+    S = fresh(); touch(); toast("Progress reset"); render();
+  }}, "Reset progress");
+  return h("main", {class:"stack"},
+    h("div", {class:"statgrid"},
+      h("div", null, h("b", null, S.xp), h("span", null, "total XP")),
+      h("div", null, h("b", null, liveStreak()), h("span", null, "day streak")),
+      h("div", null, h("b", null, `${seen.length}/${ALL_CARDS.length}`), h("span", null, "cards seen")),
+      h("div", null, h("b", null, mastered), h("span", null, "cards at 14d+"))),
+    h("section", {class:"card stack"},
+      h("div", {class:"eyebrow"}, "Mastery by unit"),
+      UNITS.map(u => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, u.title), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, unitMastery(u) + "%")), h("div", {class:"bar"}, h("i", {style:`width:${unitMastery(u)}%`}))))),
+    h("section", {class:"card stack"},
+      h("div", {class:"eyebrow"}, "Cards by review interval"),
+      h("div", {class:"boxes", role:"img", "aria-label":"Number of cards in each review interval"}, boxCounts.map((n, i) => h("div", null, h("em", null, n), h("i", {style:`height:${Math.round(80 * n / maxB)}%`}), h("span", null, labels[i]))))),
+    h("section", {class:"card stack"},
+      h("div", {class:"eyebrow"}, "Trouble spots"),
+      leeches.length ? h("div", {class:"stack", style:"gap:8px"}, leeches.map(c => h("div", {class:"row", style:"justify-content:space-between;flex-wrap:nowrap"}, h("span", {style:"min-width:0"}, c.q || c.text.replace(/\[|\]/g, "")), h("span", {class:"chip", style:"pointer-events:none;flex:none"}, "missed ×" + rec(c.id).wrong))),
+        h("button", {class:"btn small", style:"align-self:flex-start", onclick:() => startLesson(leeches, "Trouble spots")}, "Drill these"))
+        : h("p", {class:"muted", style:"margin:0"}, "Cards you miss twice or more show up here."),
+      S.confErrors ? h("p", {class:"muted", style:"margin:0"}, `Confident mistakes caught so far: ${S.confErrors}. Each one is a misconception fixed before it reached a decision.`) : null),
+    h("section", {class:"card row", style:"justify-content:space-between"},
+      h("label", {class:"row"}, "Daily goal",
+        h("select", {id:"goal", onchange:e => { S.goal = Number(e.target.value); touch(); render(); }}, [30, 50, 80, 120].map(n => h("option", {value:n, selected:S.goal === n ? true : null}, n + " XP")))),
+      resetBtn));
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+render();
+initRemote();
+</script>
