@@ -155,6 +155,24 @@ details.why li{margin-bottom:6px}
 .bigstats b{display:block; font-family:var(--f-display); font-size:1.6rem; font-variant-numeric:tabular-nums}
 .bigstats span{font-size:.8rem; color:var(--muted)}
 
+/* case ladder */
+.ladder-unit{border:2px solid color-mix(in srgb, var(--gold) 45%, transparent)}
+.ladder-unit .num{border-color:var(--gold); color:var(--gold)}
+.rung{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; padding:12px 16px}
+.rung .num{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-family:var(--f-mono); font-weight:600; border:2px solid var(--line); background:var(--surface-2)}
+.rung h3{font-size:1rem}
+.rung .meta{font-size:.84rem; color:var(--muted)}
+.rung .bar{margin-top:6px; max-width:220px; height:6px}
+.rung.passed .num{background:var(--ok); border-color:var(--ok); color:var(--surface)}
+.rung.current{border:2px solid var(--gold)}
+.rung.current .num{border-color:var(--gold); color:var(--gold)}
+.rung.locked{opacity:.55; box-shadow:none}
+.brief .casename{font-size:1.9rem; font-weight:800; letter-spacing:-.01em}
+.caseid{display:flex; flex-wrap:wrap; gap:6px}
+.caseid span{font-family:var(--f-mono); font-size:.8rem; padding:3px 8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line)}
+.caseid span:first-child{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.hook{padding:10px 12px; border-radius:10px; background:var(--gold-soft); font-size:.95rem}
+
 /* lab */
 .fact{display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:12px; background:var(--surface); border:2px solid var(--line)}
 .fact.right{border-color:var(--ok)} .fact.wrong{border-color:var(--bad)}
@@ -261,14 +279,14 @@ const UNITS = [
   </ul>`,
   cards:[
   {id:"f1", type:"mc", q:"The 'State origin' of a measure under Article 61(1) EEA breaks down into which two conditions?",
-   opts:["Imputability to the State, and a transfer of State resources","Selectivity and economic advantage","Imputability and effect on trade","State ownership and State control"], a:0,
+   opts:["Imputability to the State and the use of State resources", "An economic advantage and selectivity in favour of certain firms", "Imputability to the State and an effect on trade between EEA States", "State ownership of the granting body and State control over it"], a:0,
    why:"The advantage must be granted directly or indirectly through State resources, and the measure must be imputable to the State. They are two separate and cumulative conditions, often examined together because both concern the measure's public origin.",
    cite:[["NOA","38"],["PEARLE","35"]]},
   {id:"f2", type:"tf", q:"Because imputability and State resources both concern 'State origin', proving one of them proves the other.", a:false,
    why:"They are separate and cumulative. A purchase obligation imposed by statute is imputable to the State but may involve no State resources (ENEA). Conversely, a public undertaking's resources may be State resources while a particular measure is not shown to be imputable (Stardust Marine).",
    cite:[["NOA","38"],["ENEA","22, 30"]]},
   {id:"f3", type:"mc", q:"What is the core imputability question, as framed in Stardust Marine?",
-   opts:["Whether the public authorities must be regarded as having been involved, in one way or another, in adopting the measure","Whether the State owns more than 50% of the entity that adopted the measure","Whether the State issued a binding instruction to adopt the measure","Whether the measure is financed from the State budget"], a:0,
+   opts:["Whether the authorities were involved, in one way or another, in adopting it", "Whether the State holds a majority of the shares in the body that adopted it", "Whether a public authority gave the body a binding instruction to adopt it", "Whether the measure is financed directly or indirectly out of the State budget"], a:0,
    why:"Stardust ¶52 asks whether the authorities were involved 'in one way or another'. Ownership alone is not the test, and no binding instruction is required.",
    cite:[["STAR","52"],["VDC","17"]]},
   {id:"f4", type:"tf", q:"An advantage granted by an independent regulator that enjoys legal autonomy from the government is not imputable to the State.", a:false,
@@ -282,14 +300,14 @@ const UNITS = [
    why:"Designating a private or public body to administer a measure does not break imputability. That is the Steinike & Weinlig line: aid granted through bodies established or appointed by the State is treated like aid granted by the State.",
    cite:[["NOA","39"],["KOOY","35"]]},
   {id:"f7", type:"mc", q:"A statute obliges electricity suppliers to buy cogeneration power at set quotas, funded from the suppliers' own resources. What about imputability?",
-   opts:["Imputable, because the obligation is imposed by law; State resources must still be examined separately","Not imputable, because private companies pay","Imputable only if the suppliers are State-owned","Not imputable, because the State budget is not involved"], a:0,
+   opts:["Imputable, since a statute imposes it; State resources is a separate question", "Not imputable, since the cost is borne by private suppliers rather than the State", "Imputable only for suppliers that are majority-owned by the State or municipalities", "Not imputable, since no money passes through the State budget or a public fund"], a:0,
    why:"In ENEA the obligation was imposed by the Law on energy and was therefore attributable to the State (¶22). The case failed on State resources: the suppliers paid from their own resources (¶30), and majority State ownership of some suppliers did not show that the State directed their resources (¶31–32).",
    cite:[["ENEA","22"],["ENEA","30–32"]]},
   {id:"f8", type:"tf", q:"In Synnøve Finden (E-1/16), the EFTA Court treated the special distribution subsidy as attributable to the State because it was provided for by national legislation.", a:true,
    why:"The EFTA Court noted it was not disputed that the measure was attributable to the State, as the subsidy was provided for by national legislation. The live issue was State resources.",
    cite:[["SYN","41"]]},
   {id:"f9", type:"mc", q:"What does the Steinike & Weinlig principle (restated in Van der Kooy and Pearle) say?",
-   opts:["No distinction is drawn between aid granted directly by the State and aid granted by public or private bodies it established or appointed","Aid granted by private bodies is never State aid","Only bodies governed by public law can grant State aid","Aid granted through bodies set up by the State is presumed compatible"], a:0,
+   opts:["No distinction between aid granted directly and via bodies the State set up or appointed", "Aid granted through private bodies falls outside Article 61(1) unless the State funds them", "Only bodies governed by public law can be used as channels for granting State aid", "Aid channelled through bodies set up by the State is presumed to be compatible aid"], a:0,
    why:"There is no need to distinguish between aid granted directly by the State and aid granted by public or private bodies established or appointed by the State to administer it.",
    cite:[["KOOY","35"],["PEARLE","34"]]},
   {id:"f10", type:"match", q:"Match each concept with what it asks.",
@@ -312,7 +330,7 @@ const UNITS = [
   <p>ESA's guidelines restate this in <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶40–42</a>.</p>`,
   cards:[
   {id:"s1", type:"mc", q:"In Stardust Marine, what was wrong with the Commission's reasoning on imputability?",
-   opts:["It inferred imputability from the mere fact that Altus and SBT were indirectly State-controlled","It required proof of a written instruction from the French minister","It ignored that Crédit Lyonnais was a private bank","It assessed imputability under Article 106 instead of Article 107"], a:0,
+   opts:["It inferred imputability from indirect State control alone", "It demanded proof of a written instruction from the minister", "It treated Crédit Lyonnais as a private bank, not a public one", "It assessed the measure under Article 106 instead of Article 107"], a:0,
    why:"The Commission used the organic criterion of State control as its sole criterion. The Court held that interpretation erroneous.",
    cite:[["STAR","50–51"],["STAR","58"]]},
   {id:"s2", type:"tf", q:"Once the State is shown to be able to control a public undertaking, actual exercise of that control in the particular case can be presumed.", a:false,
@@ -322,7 +340,7 @@ const UNITS = [
    why:"It cannot be demanded that a precise inquiry show specific incitement. Imputability can be inferred from indicators.",
    cite:[["STAR","53"],["NOA","41"]]},
   {id:"s4", type:"mc", q:"Why did the Court refuse to require proof of specific incitement?",
-   opts:["Close State–undertaking relations create a real risk of non-transparent aid, and third parties can rarely prove instructions","Because public undertakings never act autonomously","Because the burden of proof lies on the Member State","Because Article 107 covers only legislative measures"], a:0,
+   opts:["Close ties risk non-transparent aid, and third parties can rarely prove instructions", "Public undertakings never act autonomously, so instructions can be presumed to exist", "The burden of proving autonomy lies on the Member State once control is established", "Instructions are covered by professional secrecy and cannot be disclosed in proceedings"], a:0,
    why:"Two reasons: the risk of aid being granted through public undertakings in a non-transparent way (¶53), and the difficulty for a third party to prove instructions given the privileged relations (¶54).",
    cite:[["STAR","53–54"]]},
   {id:"s5", type:"cloze", text:"Imputability of an aid measure taken by a public undertaking may be inferred from a set of [indicators] arising from the circumstances of the case and the [context] in which that measure was taken.",
@@ -337,14 +355,14 @@ const UNITS = [
    why:"¶51 → ¶52 → ¶53 → ¶53–54 → ¶55. The Court rejects both extremes: no automatic imputability from control, and no requirement of a smoking gun.",
    cite:[["STAR","51–55"]]},
   {id:"s8", type:"mc", q:"Who granted the financial support to Stardust?",
-   opts:["Altus and SBT, subsidiaries of Crédit Lyonnais","The French Treasury directly","The Banque de France","A regional development agency"], a:0,
+   opts:["Altus and SBT, subsidiaries of Crédit Lyonnais", "The French Treasury, through a direct capital grant", "Crédit Lyonnais itself, acting on ministerial orders", "A regional development agency in Brittany"], a:0,
    why:"Altus and SBT were indirectly controlled by the State through Crédit Lyonnais. That indirect control was the Commission's only basis for imputability.",
    cite:[["STAR","50"]]},
   {id:"s9", type:"tf", q:"Under Stardust Marine, the legal form of a public undertaking is irrelevant to imputability.", a:false,
    why:"Legal form cannot on its own exclude imputability, but it remains relevant 'as one indicator, amongst others'.",
    cite:[["STAR","57"]]},
   {id:"s10", type:"mc", q:"Which statement best captures the balance struck in Stardust Marine?",
-   opts:["Control is not imputability, but imputability can be inferred from circumstantial indicators","Control equals imputability for wholly owned undertakings","Imputability requires a formal State decision","Imputability is presumed unless the State proves autonomy"], a:0,
+   opts:["Control is not imputability, but indicators can establish it", "Control equals imputability where the State owns all the shares", "Imputability requires a formal decision of a public authority", "Imputability is presumed unless the State proves full autonomy"], a:0,
    why:"The Court rejects automatic imputability from control and also rejects a requirement of proof of instructions. The middle path is inference from a set of indicators.",
    cite:[["STAR","52–55"]]},
   ]},
@@ -376,7 +394,7 @@ const UNITS = [
    why:"Indicator (e) usually points away from imputability; (f) can point either way; (g) and (h) usually point towards it.",
    cite:[["NOA","43"],["STAR","56"]]},
   {id:"i3", type:"mc", q:"Van der Kooy: which combination led the Court to impute Gasunie's tariff to the Netherlands?",
-   opts:["The State held 50% of the shares, appointed half the supervisory board that set tariffs, and the minister could approve, and so block, tariffs","Gasunie was a public-law body integrated into the ministry","The tariff was set by statute","The State had guaranteed Gasunie's debts"], a:0,
+   opts:["50% stake, half the tariff-setting board, and a ministerial veto over tariffs", "Gasunie was a public-law body integrated into the Ministry of Economic Affairs", "The tariff was fixed directly by statute, with Gasunie merely applying it", "The State guaranteed Gasunie's debts and covered its annual operating losses"], a:0,
    why:"Taken as a whole, these factors showed that Gasunie did not enjoy full autonomy and could not fix the tariff without taking account of the authorities' requirements. Gasunie was a private-law company, and the tariff was agreed in a private-law contract to which the State was not a party. Imputability followed anyway.",
    cite:[["KOOY","33–38"]]},
   {id:"i4", type:"tf", q:"If a public undertaking's commercial interest coincides with the public interest, its measure cannot be imputed to the State.", a:false,
@@ -386,14 +404,14 @@ const UNITS = [
    why:"Imputability and the MEO test are different criteria. The State may require a public undertaking to carry out a commercial operation that complies with the MEO test, and it remains imputable. Since there would then be no advantage, it would still not be aid.",
    cite:[["SACE","29"]]},
   {id:"i6", type:"mc", q:"Which fact points AWAY from imputability?",
-   opts:["The undertaking operates on the market in normal conditions of competition with private operators","The board is appointed by the ministry","The measure had to be approved by the minister","The undertaking must follow a government directive"], a:0,
+   opts:["It competes on the market with private operators on normal terms", "Its board members are appointed and dismissed by the ministry", "The measure needed the minister's prior approval before signing", "It must follow a government directive on regional investment"], a:0,
    why:"Indicator (e). Market activity in normal competitive conditions suggests autonomy. It is relevant but not decisive.",
    cite:[["NOA","43(e)"],["STAR","56"]]},
   {id:"i7", type:"tf", q:"Evidence showing that the authorities were NOT involved is irrelevant; only indicators pointing towards involvement count.", a:false,
    why:"Any indication of involvement, of the unlikelihood of non-involvement, or of the absence of involvement is relevant.",
    cite:[["COMMERZ","33"],["MILANO","48"]]},
   {id:"i8", type:"mc", q:"In the Italian cases C-303/88 (ENI-Lanerossi) and C-305/89 (Alfa Romeo), what reinforced the organic links?",
-   opts:["The undertakings had to take account of directives issued by the interministerial committee (CIPE)","The undertakings were listed on the stock exchange","The aid was approved by Parliament","The undertakings received EU funds"], a:0,
+   opts:["They had to take account of directives from the CIPE committee", "They were listed on the stock exchange under ministerial supervision", "The aid was approved in advance by an act of the Italian Parliament", "They received co-financing from the European structural funds"], a:0,
    why:"Stardust ¶55 recalls that, apart from organic factors, those undertakings had to take account of CIPE directives. That is the origin of indicator (c).",
    cite:[["STAR","55"]]},
   {id:"i9", type:"cloze", text:"RODIN-LSA: Requirements, [Organic] links, Directives, [Integration], Nature of activities, Legal status, [Supervision], Any other indicator.",
@@ -401,7 +419,7 @@ const UNITS = [
    why:"Note that 'ownership' and 'instruction' are not on the list. Ownership is part of the organic links, and an instruction is not required.",
    cite:[["NOA","43"]]},
   {id:"i10", type:"mc", q:"Indicator (h) covers the 'unlikelihood of their not being involved', judged in the light of what?",
-   opts:["The compass of the measure, its content or the conditions it contains","The size of the beneficiary","How long the State has been a shareholder","Whether the measure was notified"], a:0,
+   opts:["The compass of the measure, its content or its conditions", "The size of the beneficiary and its position on the market", "How long the State has held its shares in the undertaking", "Whether the measure was notified to ESA before being granted"], a:0,
    why:"A very large, unusual or policy-laden measure can make non-involvement of the authorities unlikely.",
    cite:[["STAR","56"],["NOA","43(h)"]]},
   {id:"i11", type:"tf", q:"To establish imputability, ESA must show the public undertaking would have behaved differently had it acted autonomously.", a:false,
@@ -432,29 +450,29 @@ const UNITS = [
   </ul>`,
   cards:[
   {id:"p1", type:"mc", q:"Havenbedrijf Rotterdam's sole director gave guarantees in secret, in breach of the statutes, and the municipality would have opposed them. What did the Court hold?",
-   opts:["Those facts are relevant, but they cannot in themselves exclude imputability; all the evidence must be weighed","Ultra vires acts are never imputable to the State","The guarantees were imputable simply because the port was wholly municipally owned","Imputability did not matter because no State resources were involved"], a:0,
+   opts:["Relevant, but they cannot in themselves exclude imputability", "Ultra vires acts by a director can never be imputed to the State", "Irrelevant, since the port was wholly owned by the municipality", "Decisive: secrecy and likely opposition exclude imputability"], a:0,
    why:"The national court must examine whether, in the light of all the relevant evidence, those factors establish or exclude the municipality's involvement. In themselves they could not exclude imputability.",
    cite:[["COMMERZ","36–39"]]},
   {id:"p2", type:"tf", q:"In Commerz Nederland, the organisational links between the port company and the municipality tended to show involvement, or the unlikelihood of non-involvement.", a:true,
    why:"The Court accepted that the organisational links tended in principle to show involvement or the unlikelihood of non-involvement.",
    cite:[["COMMERZ","35"]]},
   {id:"p3", type:"mc", q:"Why does a director's improper conduct not, of itself, exclude imputability (Commerz)?",
-   opts:["The effectiveness of the State aid rules would be considerably weakened otherwise","Because directors of public undertakings are civil servants","Because the municipality later ratified the guarantees","Because secrecy is presumed in public undertakings"], a:0,
+   opts:["Otherwise the effectiveness of the State aid rules would be weakened", "Directors of municipal companies are treated as public officials", "The municipality later ratified the guarantees at a general meeting", "Secrecy is presumed in public undertakings, so it proves nothing"], a:0,
    why:"If disregarding the statutes were enough to escape the rules, the rules could easily be circumvented.",
    cite:[["COMMERZ","36"]]},
   {id:"p4", type:"mc", q:"Which item was 'key evidence' of the City of Milan's involvement in SEA's capital injections into SEA Handling?",
-   opts:["The trade union agreement of 26 March 2002, signed by the City","A ministerial decree ordering the injections","Minutes of the Italian Parliament","An EU structural funds application"], a:0,
+   opts:["A trade union agreement the City itself signed in 2002", "A ministerial decree ordering SEA to recapitalise", "Minutes of a debate in the Italian Parliament on airports", "An application by SEA Handling for EU structural funding"], a:0,
    why:"The agreement created a clear and precise obligation on SEA to cover SEA Handling's losses for at least five years. By signing it, the City approved that obligation and its implementation, including as majority shareholder.",
    cite:[["MILANO","53"]]},
   {id:"p5", type:"mc", q:"In Comune di Milano, what did the Court of Justice decide about relying exclusively on the 'unlikelihood of non-involvement'?",
-   opts:["It found it unnecessary to rule, because the General Court had relied on positive indicators of actual involvement","It held that this can never suffice","It held that this always suffices for public undertakings","It held that it reverses the burden of proof"], a:0,
+   opts:["It left the point open, since positive indicators existed", "It held that unlikelihood alone can never establish imputability", "It held that unlikelihood alone always suffices for public undertakings", "It held that relying on unlikelihood reverses the burden of proof"], a:0,
    why:"The point was left open. The General Court had found positive indicators first, and only on that basis also relied on the unlikelihood of non-involvement for later measures. In practice, look for positive indicators.",
    cite:[["MILANO","52"],["MILANO","56"]]},
   {id:"p6", type:"tf", q:"Blank resignation letters signed by SEA's directors and lodged with the City of Milan were among the Commission's indicators of imputability.", a:true,
    why:"They were one of five indicators, showing the dependency of SEA's management on the City.",
    cite:[["MILANO","11"]]},
   {id:"p7", type:"mc", q:"Why was the Bank of Italy's authorisation of the FITD intervention not enough to impute it to Italy?",
-   opts:["The Bank of Italy only checked compliance with the regulatory framework for prudential purposes and had no power to influence the content","The Bank of Italy is part of the ESCB, not the State","The authorisation came after the intervention","The FITD's resources were private"], a:0,
+   opts:["It only checked prudential compliance, not the content of the measure", "The Bank of Italy belongs to the ESCB, so it is not part of the State", "The Bank of Italy had delegated the decision to the Ministry of Finance", "Authorisations by central banks are excluded from Article 107 by law"], a:0,
    why:"Approval that is limited to legality or prudential compliance does not show that the authority could shape the measure.",
    cite:[["TERCAS","75"]]},
   {id:"p8", type:"tf", q:"Because the FITD had a public mandate to reimburse depositors, its voluntary intervention to support Tercas was the fulfilment of that public mandate.", a:false,
@@ -464,14 +482,14 @@ const UNITS = [
    why:"That concept was developed so that individuals can rely on directives against such bodies. It was not developed to classify measures as State aid, and it does not apply to imputability.",
    cite:[["TERCAS","77"]]},
   {id:"p10", type:"mc", q:"In Tercas, did the Court of Justice accept a stricter standard of proof for aid granted by private entities?",
-   opts:["No, but the appropriate evidence differs objectively when the granting entity is private rather than a public undertaking","Yes, a criminal-law standard applies","No, and private and public entities are treated identically in every respect","Yes, imputability of private-entity measures is presumed to be excluded"], a:0,
+   opts:["No, but the appropriate evidence differs for a private entity", "Yes, a stricter standard of proof applies to all private bodies", "No, private and public entities are treated identically in every way", "Yes, private-entity measures are presumed not to be imputable"], a:0,
    why:"The General Court did not raise the standard of proof solely because the FITD was private. It took note of the objective differences: without organic links, the Commission needs evidence of actual influence or control.",
    cite:[["TERCAS","69–72"]]},
   {id:"p11", type:"tf", q:"In Tercas, the supervisory authority's invitation to the parties to reach a 'balanced agreement' was treated as an instruction to intervene.", a:false,
    why:"The invitation was not intended to give instructions and had no impact on the FITD's decision.",
    cite:[["TERCAS","76"]]},
   {id:"p12", type:"mc", q:"Who bears the burden of showing imputability in an ESA decision?",
-   opts:["ESA, on the basis of a set of indicators","The EEA State, which must prove non-involvement","The beneficiary","The complainant"], a:0,
+   opts:["ESA, on the basis of a set of indicators", "The EEA State, which must prove non-involvement", "The beneficiary, which must show it acted at arm's length", "The complainant, who must produce the instruction"], a:0,
    why:"It is for the Commission (in the EEA EFTA pillar, ESA) to demonstrate imputability on the basis of a set of indicators.",
    cite:[["TERCAS","69"]]},
   ]},
@@ -492,7 +510,7 @@ const UNITS = [
   <p><b>Questions to ask</b> of any levy scheme: Whose initiative? Whose policy does it serve? Who sets the rate and the use of funds? Can the authorities direct the money, or only check legality? Do the funds pass through a public budget or a body with public prerogatives?</p>`,
   cards:[
   {id:"l1", type:"mc", q:"In Pearle, whose initiative was the opticians' advertising campaign?",
-   opts:["NUVO, a private association of opticians","The Dutch Ministry of Economic Affairs","The Hoofdbedrijfschap Ambachten, acting on government policy","The Commission"], a:0,
+   opts:["NUVO, a private association of opticians", "The Dutch Ministry of Economic Affairs", "The trade body, implementing government policy", "A consortium of optician franchise chains"], a:0,
    why:"The initiative came from the private trade association, not from the public body. That was central to the outcome.",
    cite:[["PEARLE","37"]]},
   {id:"l2", type:"cloze", text:"In Pearle, the public body served merely as a [vehicle] for levying and allocating resources collected for a purely [commercial] purpose previously determined by the trade.",
@@ -500,7 +518,7 @@ const UNITS = [
    why:"The purpose had nothing to do with a policy determined by the Netherlands authorities.",
    cite:[["PEARLE","37"]]},
   {id:"l3", type:"mc", q:"How did the Court distinguish Steinike & Weinlig from Pearle?",
-   opts:["In Steinike the fund was partly financed by direct State subsidies, contribution rates were set by law, and it implemented State policy","In Steinike the beneficiaries were foreign undertakings","In Steinike the levy was voluntary","In Steinike no public body was involved"], a:0,
+   opts:["Steinike's fund got State subsidies, had law-set rates and served State policy", "Steinike's fund paid aid only to foreign undertakings exporting to Germany", "Steinike's levy was voluntary, whereas Pearle's levy was compulsory by law", "Steinike involved no public body, whereas Pearle involved a public trade body"], a:0,
    why:"Look at who sets the rates, whether there is State money, and whose policy is being implemented.",
    cite:[["PEARLE","38"]]},
   {id:"l4", type:"tf", q:"In Doux Élevage, the State's power to extend an inter-trade agreement to all traders made the organisation's activities imputable to the State.", a:false,
@@ -518,7 +536,7 @@ const UNITS = [
    why:"Pearle and Doux point away from imputability; Steinike and Vent De Colère point towards it.",
    cite:[["PEARLE","37–38"],["DOUX","41"],["VDC","18"]]},
   {id:"l8", type:"mc", q:"Which feature would push a levy-funded scheme TOWARDS imputability?",
-   opts:["The levy rate and the use of the funds are fixed by law to pursue a policy set by the authorities","The initiative came from a trade association","The authorities only check legality","The funds never pass through a public budget"], a:0,
+   opts:["The law fixes the levy rate and the use of funds to serve State policy", "The initiative for the scheme came from a private trade association", "The authorities may check only the legality of the levy decisions", "The proceeds are never paid into a public budget or a public fund"], a:0,
    why:"This is the Steinike pattern. The other three options are the Pearle and Doux pattern, which point away.",
    cite:[["PEARLE","38"],["DOUX","38–40"]]},
   {id:"l9", type:"tf", q:"The inter-trade organisations in Doux Élevage were private-law associations forming no part of the State administration.", a:true,
@@ -538,22 +556,22 @@ const UNITS = [
    why:"It stems from the EEA-law obligation, not from the State.",
    cite:[["NOA","44"],["DB","102"]]},
   {id:"e2", type:"mc", q:"Deutsche Bahn (T-351/02): why was the German kerosene tax exemption not imputable?",
-   opts:["Directive 92/81 imposed a clear and precise obligation to exempt commercial aviation fuel, and Germany was only implementing it","The exemption was too small to matter","Deutsche Bahn was not a competitor of the airlines","The exemption was granted by the Länder, not the Federal State"], a:0,
+   opts:["Directive 92/81 required the exemption in clear and precise terms", "The exemption was too small to distort competition with rail", "Deutsche Bahn did not compete with airlines on any relevant route", "The exemption was granted by the Länder, not by the Federal State"], a:0,
    why:"The provision was an implementation of a clear and precise Community obligation, so it was not imputable to the German State.",
    cite:[["DB","102"]]},
   {id:"e3", type:"mc", q:"A Directive allows, but does not require, EEA States to exempt a product from a tax. The State chooses to exempt it. Is that imputable?",
-   opts:["Yes, because the State had discretion whether to adopt the measure","No, because the measure stems from EEA law","Only if the Directive mentions State aid","Only if the exemption exceeds the de minimis ceiling"], a:0,
+   opts:["Yes: the State had discretion whether to adopt it", "No: the exemption stems from an act of EEA law", "Only if the Directive expressly mentions State aid", "Only if the exemption exceeds the de minimis ceiling"], a:0,
    why:"Discretion whether to adopt the measure makes it imputable.",
    cite:[["NOA","45"]]},
   {id:"e4", type:"tf", q:"Even where EEA law requires a measure, the State's discretion over its State-aid-relevant characteristics (for example the beneficiaries or the amount) makes the measure imputable.", a:true,
    why:"This is the second limb of NoA ¶45: discretion 'in establishing the characteristics of the concrete measure which are relevant from a State aid perspective'.",
    cite:[["NOA","45"]]},
   {id:"e5", type:"mc", q:"Norway and Iceland jointly set up and fund a support scheme. To whom is it imputable?",
-   opts:["To both EEA States concerned","To neither, as it is an international measure","Only to the State that pays more","To the EEA Joint Committee"], a:0,
+   opts:["To both EEA States concerned", "To neither: it is an international measure", "Only to the State contributing the most", "To the EEA Joint Committee, which approved it"], a:0,
    why:"Measures adopted jointly by several EEA States are imputable to all the EEA States concerned.",
    cite:[["NOA","46"]]},
   {id:"e6", type:"mc", q:"Deutsche Bahn: why were exemptions under Article 14 of Directive 2003/96 treated differently from those under Directive 92/81?",
-   opts:["States could limit the exemption or waive it, which is a margin of discretion, so State aid control applies","Directive 2003/96 never entered into force","Article 14 applied only to rail","The Council had declared them compatible"], a:0,
+   opts:["States could limit or waive the exemption: a margin of discretion", "Directive 2003/96 had not yet entered into force at the relevant time", "Article 14 of Directive 2003/96 applied only to rail and inland waterways", "The Council had already declared those exemptions compatible aid"], a:0,
    why:"That margin of discretion explains why the directive itself provided for State aid monitoring.",
    cite:[["DB","113"]]},
   {id:"e7", type:"order", q:"Order the questions for a measure linked to an EEA-law act.",
@@ -576,28 +594,28 @@ const UNITS = [
    why:"The mere fact that the State held the majority of the capital did not show the State exercised a dominant influence enabling it to direct the use of the undertakings' resources.",
    cite:[["ENEA","32"]]},
   {id:"t2", type:"mc", q:"Which pair of concepts did SACE (C-472/15 P) hold to be distinct?",
-   opts:["Imputability and the market economy operator test","Imputability and selectivity","State resources and effect on trade","Advantage and distortion of competition"], a:0,
+   opts:["Imputability and the market economy operator test", "Imputability and the selectivity of the measure", "State resources and the effect on trade", "Advantage and the distortion of competition"], a:0,
    why:"An operation that might satisfy the MEO test, imposed by the authorities, remains imputable to the State.",
    cite:[["SACE","29"]]},
   {id:"t3", type:"tf", q:"In SACE, the Court accepted that a measure pursuing the public undertaking's own commercial interest must be presumed to be autonomous, and so not imputable.", a:false,
    why:"Imputability is not excluded where the undertaking pursues commercial interests in whole or in part, and coinciding interests do not by themselves indicate involvement or non-involvement.",
    cite:[["SACE","26"],["SACE","29"]]},
   {id:"t4", type:"mc", q:"What do PreussenElektra, Vent De Colère and ENEA have in common?",
-   opts:["Each involved a mechanism laid down by legislation, and the decisive question was State resources","All three were decided on imputability alone","None involved legislation","All three found State aid"], a:0,
+   opts:["Each mechanism was set by law; State resources was the issue", "Each was decided on imputability alone, not State resources", "None of them concerned a mechanism laid down by legislation", "All three ended with a finding that State aid was present"], a:0,
    why:"Legislation answers imputability (Vent De Colère ¶18; ENEA ¶22). The dispute in each case was whether State resources were involved: yes in Vent De Colère, no in PreussenElektra and ENEA.",
    cite:[["VDC","18–22"],["ENEA","22, 30"],["PREUSSEN","59–61"]]},
   {id:"t5", type:"tf", q:"In Commerz Nederland, it was common ground that the guarantees involved State resources; the dispute was about imputability.", a:true,
    why:"The guarantees carried a real economic risk for a company wholly owned by the municipality. The questions referred were about imputability.",
    cite:[["COMMERZ","30–31"]]},
   {id:"t6", type:"mc", q:"A wholly municipally owned company grants a loan. ESA's file shows only that the municipality owns 100% of the shares. Is that enough?",
-   opts:["No. Ownership and control alone do not establish imputability; ESA needs further indicators from the circumstances and context","Yes, 100% ownership is conclusive","Yes, if the loan is large","No, because municipalities cannot grant State aid"], a:0,
+   opts:["No: ownership alone needs other indicators to back it up", "Yes: 100% ownership is conclusive evidence of involvement", "Yes, provided the loan is large relative to the company's size", "No: municipalities cannot grant State aid under Article 61(1)"], a:0,
    why:"This is the Stardust trap. Look for organic links that reach the decision, approvals, council resolutions, the policy context, the measure's compass and conditions, and so on.",
    cite:[["STAR","51–52"],["NOA","41"]]},
   {id:"t7", type:"tf", q:"Measures in which a municipality is involved can be imputable to 'the State' for the purposes of Article 61(1) EEA.", a:true,
    why:"In Comune di Milano the Commission imputed SEA's measures to the Italian State through the City of Milan's involvement, and the Court upheld that. Commerz concerned imputability to the municipality of Rotterdam.",
    cite:[["MILANO","11"],["COMMERZ","39"]]},
   {id:"t8", type:"mc", q:"Which of these is NOT one of the Stardust / NoA ¶43 indicators?",
-   opts:["The beneficiary's market share","Integration into the structures of public administration","Intensity of supervision over management","Legal status of the undertaking"], a:0,
+   opts:["The beneficiary's market share", "Integration into public administration", "Intensity of supervision over management", "Legal status of the undertaking"], a:0,
    why:"The beneficiary's position matters for selectivity, distortion of competition and effect on trade, not for imputability.",
    cite:[["NOA","43"]]},
   {id:"t9", type:"tf", q:"Where the State can direct a public undertaking's resources, those resources may be State resources even if a specific measure taken with them is not shown to be imputable.", a:true,
@@ -621,7 +639,7 @@ const LABS = [
    {t:"It competes with private electricity suppliers.", b:"against", why:"Activity on the market in normal competitive conditions points towards autonomy.", cite:[["NOA","43(e)"]]},
    {t:"The borrower is the region's largest employer.", b:"neutral", why:"Who benefits goes to advantage and selectivity, not to whether the authorities were involved in adopting the measure.", cite:[]},
   ],
-  verdicts:["Imputable to the State","Not imputable, because the company is an autonomous AS","Not imputable, because ESA has no instruction from the municipality"], a:0,
+  verdicts:["Imputable to the State", "Not imputable: it is an autonomous AS", "Not imputable: no instruction was given"], a:0,
   vwhy:"Organic links plus a council resolution approving this very loan show involvement. The counter-indicators are relevant but cannot outweigh direct evidence, and no specific instruction is needed.",
   vcite:[["STAR","53, 55–57"],["MILANO","53"]]},
 
@@ -634,7 +652,7 @@ const LABS = [
    {t:"Council records suggest the municipality would have refused the guarantees if asked.", b:"against", why:"Probable opposition by the authority is relevant evidence of non-involvement.", cite:[["COMMERZ","37, 39"]]},
    {t:"The guarantees exposed the port company to a real economic risk.", b:"neutral", why:"That goes to State resources (common ground in Commerz), not to imputability.", cite:[["COMMERZ","30"]]},
   ],
-  verdicts:["Imputable, because the port company is wholly municipally owned","Not imputable, because the director acted ultra vires","Neither follows automatically: weigh all the evidence. Secrecy and likely opposition are relevant but cannot by themselves exclude imputability"], a:2,
+  verdicts:["Imputable: full municipal ownership settles it", "Not imputable: an ultra vires act can't bind the State", "Undecided: weigh everything; these facts can't exclude it"], a:2,
   vwhy:"Commerz leaves the overall assessment to the decision-maker. These circumstances are relevant evidence, but they could not in themselves exclude imputability.",
   vcite:[["COMMERZ","38–39"]]},
 
@@ -647,7 +665,7 @@ const LABS = [
    {t:"Proceeds go straight to the Association's account, and non-payers are pursued in the ordinary civil courts.", b:"against", why:"The funds stay private and the body has no State prerogatives. Mainly a State resources point, but it also shows there is no public steering.", cite:[["DOUX","32"]]},
    {t:"The campaign promotes members' products for purely commercial ends.", b:"against", why:"A purpose determined by the trade, unrelated to a policy set by the authorities.", cite:[["PEARLE","37"]]},
   ],
-  verdicts:["Imputable, because the levy is imposed by ministerial regulation","Not imputable (and no State resources): the State is a mere vehicle for a private scheme","Imputable only as regards non-members"], a:1,
+  verdicts:["Imputable: a ministerial regulation imposes the levy", "Not imputable: the State is a mere vehicle", "Imputable, but only as regards non-members"], a:1,
   vwhy:"This is the Pearle and Doux Élevage pattern. Contrast Steinike & Weinlig, where the contribution rates were set by law, the fund also received State subsidies, and it served State policy.",
   vcite:[["PEARLE","37–38"],["DOUX","36–41"]]},
 
@@ -660,7 +678,7 @@ const LABS = [
    {t:"Central bank staff attend IRC board meetings as non-voting observers.", b:"neutral", why:"Passive presence, with no vote or advisory role, does not show influence over the decision.", cite:[["TERCASGC","109, 122"]]},
    {t:"The central bank invited IRC and the acquirer to reach a 'balanced agreement'.", b:"neutral", why:"An invitation is not an instruction, and it had no impact on the decision to intervene.", cite:[["TERCAS","76"]]},
   ],
-  verdicts:["Imputable, because the central bank was involved at every stage","Not imputable on this evidence: no proof of actual public influence over a private entity's voluntary decision","Imputable, because IRC is an 'emanation of the State'"], a:1,
+  verdicts:["Imputable: the central bank was involved throughout", "Not imputable: no proof of actual public influence", "Imputable: IRC is an emanation of the State"], a:1,
   vwhy:"For a private entity, ESA needs evidence that the measure was adopted under actual public influence or control. 'Emanation of the State' is not the test.",
   vcite:[["TERCAS","69–77"]]},
 
@@ -672,7 +690,7 @@ const LABS = [
    {t:"The Directive only permits, and does not require, the pleasure-flying exemption.", b:"for", why:"Discretion whether to adopt the measure makes it imputable.", cite:[["NOA","45"]]},
    {t:"State X limited the optional exemption to aircraft registered in State X.", b:"for", why:"Discretion over a characteristic that matters for State aid, here the beneficiaries, makes it imputable.", cite:[["NOA","45"]]},
   ],
-  verdicts:["Both exemptions are imputable to State X","Neither is imputable, as both come from the Directive","The mandatory exemption is not imputable; the optional one is"], a:2,
+  verdicts:["Both exemptions are imputable to State X", "Neither is imputable: both stem from the Directive", "Only the optional exemption is imputable"], a:2,
   vwhy:"Split the measure. The part EEA law requires without discretion is not imputable; the part the State chose, and shaped, is.",
   vcite:[["NOA","44–45"],["DB","102, 113"]]},
 
@@ -686,7 +704,7 @@ const LABS = [
    {t:"The tariff is set in a private-law contract to which the State is not a party.", b:"neutral", why:"Form does not decide the matter. In Van der Kooy the tariff came from such an agreement and was still the result of State action.", cite:[["KOOY","33, 38"]]},
    {t:"Valdal Gas is a company under private law.", b:"against", why:"Relevant, but not sufficient to exclude imputability.", cite:[["STAR","57"]]},
   ],
-  verdicts:["Imputable to the State","Not imputable, because it is a private-law contract","Not imputable, because the State owns only 50%"], a:0,
+  verdicts:["Imputable to the State", "Not imputable: it is a private-law contract", "Not imputable: the State owns only 50%"], a:0,
   vwhy:"Taken as a whole, Valdal Gas does not enjoy full autonomy in setting tariffs. The tariff results from State action.",
   vcite:[["KOOY","36–38"]]},
 
@@ -698,7 +716,7 @@ const LABS = [
    {t:"Most suppliers are majority State-owned.", b:"neutral", why:"The law already makes the measure imputable. For State resources, majority ownership does not show that the State directs the suppliers' resources.", cite:[["ENEA","31–32"]]},
    {t:"The energy regulator fines suppliers that miss the quota.", b:"for", why:"Public enforcement confirms that the obligation is the State's own measure.", cite:[["ENEA","9, 22"]]},
   ],
-  verdicts:["Imputable, but State resources must be assessed separately and are likely absent","Not imputable, because private money pays for it","Imputable, and therefore State aid"], a:0,
+  verdicts:["Imputable; State resources still to be assessed", "Not imputable: suppliers pay from their own revenue", "Imputable, and therefore State aid"], a:0,
   vwhy:"Imputability is satisfied by the statute. Classification as aid still fails if no State resources are involved, as in ENEA and PreussenElektra.",
   vcite:[["ENEA","22, 30–32"]]},
 ];
@@ -744,12 +762,213 @@ const EXPLAINS = [
 /* ============================================================
    STATE + PERSISTENCE
    ============================================================ */
+/* ============================================================
+   CASE LADDER: one case per level. Each level = brief + 5 questions
+   q: [facts→name MC, holding MC, cloze (number/year), true/false, name-recall MC]
+   ============================================================ */
+const LADDER_RAW = [
+{ id:"stardust", name:"Stardust Marine", num:"C-482/99", court:"Court of Justice", date:"16 May 2002", src:"STAR",
+  facts:"Altus and SBT, subsidiaries of the State-controlled bank Crédit Lyonnais, gave financial support to Stardust Marine, a yacht-charter company. The Commission inferred imputability simply from the State's indirect control of the subsidiaries (¶50).",
+  holding:"Control alone is not enough: actual exercise of control cannot be presumed (¶51–52). But no proof of specific incitement is needed, given the risk of non-transparent aid and the difficulty of proof (¶53–54). Imputability can be inferred from a set of indicators (¶55–56). Company form does not exclude it (¶57). Relying on control as the sole criterion was an error (¶58).",
+  hook:"Picture a yacht dusted with State glitter. Control makes it shine, but you still need indicators to prove the State was on board.",
+  pins:[["STAR","50–58"]],
+  q:[
+   {q:"Which case? Subsidiaries of a State-controlled bank supported a yacht-charter company, and the Commission relied only on State control to find imputability.", opts:["Stardust Marine","Van der Kooy","Commerz Nederland","Comune di Milano"], cite:[["STAR","50"]]},
+   {q:"What did Stardust Marine hold on imputability?", opts:["Control is not enough, but indicators can show involvement","Control of a public undertaking makes its acts imputable","Imputability needs proof of a specific State instruction","Acts of company-law entities can never be imputed to it"], why:"Control is not imputability (¶51–52), no smoking gun is needed (¶53), and indicators do the work (¶55).", cite:[["STAR","51–55"]]},
+   {text:"Stardust Marine is case [C-482/99], a [Court of Justice] judgment from [2002].", extra:["C-345/02","General Court","2004"], cite:[["STAR",""]]},
+   {q:"In Stardust Marine, the Court held that a public undertaking's company-law form cannot by itself exclude imputability.", a:true, why:"Legal form is one indicator among others, but cannot exclude imputability from the outset.", cite:[["STAR","57"]]},
+   {q:"ESA's list of imputability indicators (NoA ¶43) is drawn mainly from which judgment?", opts:["Stardust Marine","Steinike & Weinlig","Vent De Colère","PreussenElektra"], why:"Stardust ¶55–57, which itself builds on Van der Kooy and the Italian CIPE cases.", cite:[["STAR","55–57"],["NOA","43"]]},
+  ]},
+{ id:"kooy", name:"Van der Kooy", num:"67/85, 68/85 and 70/85", court:"Court of Justice", date:"2 February 1988", src:"KOOY",
+  facts:"Gasunie, a private-law company 50% held by the Dutch State, gave glasshouse growers a preferential gas tariff agreed with their trade body. The State appointed half the supervisory board that set tariffs, and the minister had to approve them (¶33–36).",
+  holding:"Taken as a whole, Gasunie did not enjoy full autonomy and could not fix the tariff without taking account of the authorities' requirements. The tariff was the result of action by the Netherlands State (¶37–38). This is the origin of indicator (a) in NoA ¶43.",
+  hook:"Gas for glasshouses. The minister holds the key to the tariff: whoever can block it is involved in it.",
+  pins:[["KOOY","33–38"]],
+  q:[
+   {q:"Which case? A gas company half-owned by the State gave glasshouse growers a preferential tariff, agreed in a contract with their trade body.", opts:["Van der Kooy","Stardust Marine","Pearle","Steinike & Weinlig"], cite:[["KOOY","33–36"]]},
+   {q:"What did Van der Kooy decide about the growers' tariff?", opts:["It resulted from State action despite the private contract","A tariff set in a private contract cannot be State aid","A 50% State stake is in itself enough for imputability","Only tariffs fixed by statute can be imputed to a State"], why:"Shares, board seats and the ministerial approval power, taken as a whole, meant Gasunie acted under the control of the authorities.", cite:[["KOOY","36–38"]]},
+   {text:"Van der Kooy (joined cases [67/85], 68/85 and 70/85) was decided in [1988] and concerned [Gasunie] tariffs.", extra:["78/76","2002","Altus"], cite:[["KOOY",""]]},
+   {q:"In Van der Kooy, the minister's power to approve tariffs meant the government could block any tariff that did not suit it.", a:true, why:"'Regardless of how that power may be exercised', the government could block any tariff.", cite:[["KOOY","36"]]},
+   {q:"Indicator (a), that the body 'could not take the decision without taking account of the requirements of the public authorities', comes from which case?", opts:["Van der Kooy","Steinike & Weinlig","Doux Élevage","Deutsche Bahn"], why:"Van der Kooy ¶37, cited in Stardust ¶55.", cite:[["KOOY","37"],["STAR","55"]]},
+  ]},
+{ id:"steinike", name:"Steinike & Weinlig", num:"78/76", court:"Court of Justice", date:"22 March 1977", src:"STEIN",
+  facts:"A German importer challenged a levy on the processing of imported citrus concentrates. The levy helped finance a fund set up by federal law to promote German agricultural, forestry and food products at home and abroad (¶1).",
+  holding:"The prohibition covers aid granted directly by the State and aid granted by public or private bodies established or appointed by it to administer the aid (¶21). Pearle later distinguished it: the fund also received direct State subsidies, its contribution rates were set by law, and it implemented State policy (Pearle ¶38).",
+  hook:"Picture a German beer stein filled by the State: State money, levies set by law, State policy. Pour it through any body you like and it is still the State's.",
+  pins:[["STEIN","21"],["PEARLE","38"]],
+  q:[
+   {q:"Which case? A fund set up by federal law to promote German farm and food products was financed partly by a levy on processing imported citrus concentrates.", opts:["Steinike & Weinlig","Fondul Proprietatea","Synnøve Finden","Comune di Milano"], cite:[["STEIN","1"]]},
+   {q:"Which principle is Steinike & Weinlig cited for?", opts:["Aid via bodies the State set up or appointed is still covered","Aid via bodies the State set up falls outside Article 107(1)","Only levies paid into the budget can finance State aid","Funds run by private bodies are presumed to be private ones"], why:"No distinction between aid granted directly by the State and aid granted by public or private bodies it established or appointed.", cite:[["STEIN","21"]]},
+   {text:"Steinike & Weinlig is case [78/76], decided in [1977].", extra:["67/85","1988"], cite:[["STEIN",""]]},
+   {q:"Pearle distinguished Steinike & Weinlig because the Steinike fund served as a vehicle for a policy determined by the State.", a:true, why:"Also because it received direct State subsidies and its contribution rates were set by law.", cite:[["PEARLE","38"]]},
+   {q:"Van der Kooy ¶35 and Vent De Colère ¶20 cite which case for 'bodies established or appointed by the State'?", opts:["Steinike & Weinlig","Stardust Marine","PreussenElektra","Commerz Nederland"], why:"Steinike ¶21 is the source of the 'established or appointed' formula.", cite:[["KOOY","35"],["VDC","20"]]},
+  ]},
+{ id:"pearle", name:"Pearle", num:"C-345/02", court:"Court of Justice", date:"15 July 2004", src:"PEARLE",
+  facts:"The Hoofdbedrijfschap Ambachten, a public-law trade body, imposed levies on opticians to fund a collective advertising campaign. NUVO, a private association of opticians, had initiated it (¶36–37).",
+  holding:"The costs were fully offset by levies on the businesses that benefited (¶36). The public body served merely as a vehicle for a purely commercial purpose set by the trade, unrelated to any State policy (¶37). Contrast Steinike (¶38). No notification was needed (¶41).",
+  hook:"Pearl-rimmed glasses: the opticians ordered their own advert. The public body just carried the bag.",
+  pins:[["PEARLE","35–41"]],
+  q:[
+   {q:"Which case? A public-law trade body levied opticians to fund an advertising campaign requested by their private association.", opts:["Pearle","Doux Élevage","Steinike & Weinlig","ENEA"], cite:[["PEARLE","36–37"]]},
+   {q:"What did Pearle hold?", opts:["The public body was a mere vehicle for a private scheme","A levy collected by a public body is always State aid","Advertising campaigns fall outside Article 107(1)","Public-law trade associations are always part of the State"], why:"Private initiative and a purely commercial purpose: the public body only carried the money.", cite:[["PEARLE","37"]]},
+   {text:"Pearle is case [C-345/02], decided in [2004], about a campaign for [opticians].", extra:["C-677/11","2013","glasshouse growers"], cite:[["PEARLE",""]]},
+   {q:"In Pearle, the initiative for the advertising campaign came from the public body itself.", a:false, why:"It came from NUVO, a private association of opticians.", cite:[["PEARLE","37"]]},
+   {q:"Which case: the body 'served merely as a vehicle for the levying and allocating of resources collected for a purely commercial purpose'?", opts:["Pearle","Steinike & Weinlig","Van der Kooy","Tercas"], cite:[["PEARLE","37"]]},
+  ]},
+{ id:"doux", name:"Doux Élevage", num:"C-677/11", court:"Court of Justice", date:"30 May 2013", src:"DOUX",
+  facts:"French authorities extended an inter-trade organisation's agreement, making its contributions compulsory for every trader in the sector, members or not (¶32–41).",
+  holding:"No State resources: the contributions stayed private, did not pass through the budget, and the authorities could not use them (¶32, ¶36). Control was limited to validity and lawfulness (¶38). The initiative was the organisation's, and the State was 'simply acting as a vehicle' (¶40). Recognition and extension powers do not make its activities imputable (¶41).",
+  hook:"'Doux' means gentle: the State only gently extended a private levy. Too gentle to make it the State's.",
+  pins:[["DOUX","32–41"]],
+  q:[
+   {q:"Which case? The State extended an inter-trade organisation's agreement, making its contributions compulsory for every trader in the sector.", opts:["Doux Élevage","Pearle","Vent De Colère","Steinike & Weinlig"], cite:[["DOUX","32"]]},
+   {q:"What did Doux Élevage hold?", opts:["Extending a private levy did not make it the State's","Ministerial extension turned the levy into State aid","Inter-trade bodies are part of the State administration","Any levy the State makes compulsory is a State resource"], why:"Neither State resources nor imputability: the State was a vehicle for the organisation's own objectives.", cite:[["DOUX","36–41"]]},
+   {text:"Doux Élevage is case [C-677/11], decided in [2013], on contributions to an [inter-trade] organisation.", extra:["C-262/12","2004","municipal"], cite:[["DOUX",""]]},
+   {q:"In Doux Élevage, the national authorities could direct how the contributions were spent.", a:false, why:"They could only check validity and lawfulness. The organisation decided how to use the funds.", cite:[["DOUX","36"],["DOUX","38"]]},
+   {q:"Which case: the State was 'simply acting as a \"vehicle\"' to make private contributions compulsory?", opts:["Doux Élevage","Steinike & Weinlig","Commerz Nederland","ENEA"], cite:[["DOUX","40"]]},
+  ]},
+{ id:"vdc", name:"Vent De Colère", num:"C-262/12", court:"Court of Justice", date:"19 December 2013", src:"VDC",
+  facts:"French law imposed an obligation to purchase wind-generated electricity. The extra cost was offset by charges collected from all final consumers of electricity and entrusted to the Caisse des dépôts et consignations (¶18, ¶22).",
+  holding:"The offset mechanism was established by law and therefore attributable to the State (¶17–18). The Court then turned to State resources, recalling that advantages granted through bodies appointed by the State are covered (¶20) and that sums constantly under public control are State resources (¶21).",
+  hook:"'Wind of anger': wind-power charges set by law blow straight to the State.",
+  pins:[["VDC","16–22"]],
+  q:[
+   {q:"Which case? A law obliged the purchase of wind power, with the extra cost covered by charges on all final consumers, entrusted to the Caisse des dépôts et consignations.", opts:["Vent De Colère","PreussenElektra","Synnøve Finden","Doux Élevage"], cite:[["VDC","22"]]},
+   {q:"What did Vent De Colère say about imputability?", opts:["A mechanism established by law is attributable to the State","Purchase obligations are never attributable to the State","Only measures paid from the budget are attributable to it","A fund run by a public bank is presumed to be a private one"], why:"Established by law, therefore attributable to the State.", cite:[["VDC","18"]]},
+   {text:"Vent De Colère is case [C-262/12], decided in [2013], about the purchase of [wind] power.", extra:["C-329/15","2017","cogeneration"], cite:[["VDC",""]]},
+   {q:"In Vent De Colère, the sums collected from final consumers were entrusted to the Caisse des dépôts et consignations.", a:true, why:"A public body managed the funds, which mattered for State resources.", cite:[["VDC","22"]]},
+   {q:"ENEA ¶22 cites which judgment for 'imposed by law, therefore attributable to the State'?", opts:["Vent De Colère","PreussenElektra","Stardust Marine","Synnøve Finden"], cite:[["ENEA","22"],["VDC","18"]]},
+  ]},
+{ id:"preussen", name:"PreussenElektra", num:"C-379/98", court:"Court of Justice", date:"13 March 2001", src:"PREUSSEN",
+  facts:"German legislation obliged electricity supply undertakings to buy electricity from renewable sources at minimum prices, with the cost borne by those undertakings (as recalled in Doux Élevage ¶29).",
+  holding:"An obligation of that kind involves no direct or indirect transfer of State resources, so it cannot make the legislation State aid (¶59, ¶61). The measure came from the legislature, but State resources were missing. The two conditions are separate.",
+  hook:"Prussian power: the legislature made the rule, but private firms paid the bill. Imputable, but no State money.",
+  pins:[["PREUSSEN","58–61"],["DOUX","29"]],
+  q:[
+   {q:"Which case? German law obliged electricity suppliers to buy renewable power at minimum prices, paid from their own funds.", opts:["PreussenElektra","Vent De Colère","Deutsche Bahn","Steinike & Weinlig"], cite:[["DOUX","29"]]},
+   {q:"What did PreussenElektra hold?", opts:["The purchase obligation involved no State resources","Obligations imposed by law are never attributable","Minimum prices set by law are always State aid","Renewable support falls outside Article 107(1)"], why:"No transfer of State resources, so no aid, even though the obligation came from a statute.", cite:[["DOUX","29"]]},
+   {text:"PreussenElektra is case [C-379/98], decided in [2001].", extra:["C-329/15","2017"], cite:[["PREUSSEN",""]]},
+   {q:"PreussenElektra shows that a measure can come from the legislature and still fail the State resources condition.", a:true, why:"Imputability and State resources are separate conditions.", cite:[["DOUX","29"],["NOA","38"]]},
+   {q:"Doux Élevage ¶29 relies on which case for 'an obligation to purchase at minimum prices involves no transfer of State resources'?", opts:["PreussenElektra","Vent De Colère","Synnøve Finden","Steinike & Weinlig"], cite:[["DOUX","29"]]},
+  ]},
+{ id:"enea", name:"ENEA", num:"C-329/15", court:"Court of Justice", date:"13 September 2017", src:"ENEA",
+  facts:"Polish law required electricity sellers to source a quota of cogeneration power. ENEA, wholly owned by the Polish State, missed the 2006 quota, was fined, and argued the obligation was unlawful State aid (¶8–10).",
+  holding:"Imposed by the Law on energy, so attributable to the State (¶22). But no State resources: suppliers used their own funds, with no compulsory levy or full offset (¶30), and majority State ownership did not show that the State directed their resources (¶31–32).",
+  hook:"ENEA: the State owns it and the law binds it, but the State doesn't hold its wallet.",
+  pins:[["ENEA","22–32"]],
+  q:[
+   {q:"Which case? A State-owned Polish energy company was fined for missing a statutory cogeneration quota and argued the quota was unlawful aid.", opts:["ENEA","PreussenElektra","Fondul Proprietatea","SACE"], cite:[["ENEA","8–10"]]},
+   {q:"What did ENEA hold?", opts:["Attributable by law, but no State resources were shown","Not attributable, since a regulator imposed the fine","State resources existed as most suppliers were State-owned","Attributable only for suppliers owned by the State"], why:"The statute settles attribution; the funding came from the suppliers' own resources.", cite:[["ENEA","22"],["ENEA","30–32"]]},
+   {text:"ENEA is case [C-329/15], decided in [2017], about [cogeneration] electricity.", extra:["C-262/12","2013","wind"], cite:[["ENEA",""]]},
+   {q:"In ENEA, majority State ownership of some suppliers showed that the State directed the use of their resources.", a:false, why:"Majority ownership alone did not show the dominant influence needed to direct the resources.", cite:[["ENEA","32"]]},
+   {q:"Which case held that majority State ownership did not show the State could direct the suppliers' resources?", opts:["ENEA","Stardust Marine","Fondul Proprietatea","Tercas"], cite:[["ENEA","31–32"]]},
+  ]},
+{ id:"synnove", name:"Synnøve Finden", num:"E-1/16", court:"EFTA Court", date:"15 December 2016", src:"SYN",
+  facts:"Norway's milk price equalisation scheme (the PE Regulation) included a special distribution subsidy of NOK 0.50 per litre for Q-dairies. Synnøve Finden, planning to enter the market, challenged it (¶12–20).",
+  holding:"Attribution to the State was not disputed, as the subsidy was provided for by national legislation (¶41). The Court then examined State resources: funds financed through compulsory charges imposed by law, and managed under it, may be State resources (¶42).",
+  hook:"Norwegian milk: a subsidy written into a regulation is the State's. Decided in the EFTA pillar's own court.",
+  pins:[["SYN","12–42"]],
+  q:[
+   {q:"Which case? A Norwegian dairy challenged a special distribution subsidy for a competitor within the milk price equalisation scheme.", opts:["Synnøve Finden","Doux Élevage","Vent De Colère","Steinike & Weinlig"], cite:[["SYN","13–20"]]},
+   {q:"What did Synnøve Finden say about attribution to the State?", opts:["Set out in legislation, so attributable to the State","Not attributable, since the dairies paid the levies","Attributable only once ESA had approved the scheme","Not examined, as only the EEA product scope mattered"], why:"Provided for by national legislation, so not disputed.", cite:[["SYN","41"]]},
+   {text:"Synnøve Finden is EFTA Court case [E-1/16], decided in [2016].", extra:["E-12/20","2022"], cite:[["SYN",""]]},
+   {q:"In Synnøve Finden, whether the measure was attributable to the State was the main dispute.", a:false, why:"Attribution was not disputed. The parties disagreed on State resources.", cite:[["SYN","41"]]},
+   {q:"Which of these judgments was given by the EFTA Court?", opts:["Synnøve Finden","Doux Élevage","Vent De Colère","Commerz Nederland"], cite:[["SYN",""]]},
+  ]},
+{ id:"db", name:"Deutsche Bahn", num:"T-351/02", court:"General Court", date:"5 April 2006", src:"DB",
+  facts:"Deutsche Bahn complained that the excise exemption for aviation kerosene let low-cost airlines undercut its high-speed trains. The Commission found no State aid (¶11–12).",
+  holding:"Directive 92/81 imposed a clear and precise obligation to exempt commercial aviation fuel. Germany was only implementing it, so the exemption was not imputable to Germany (¶102). Under Directive 2003/96, States had discretion to limit or waive the exemption, so State aid control applies (¶113).",
+  hook:"The train lost to the plane, but Brussels, not Berlin, wrote the kerosene exemption.",
+  pins:[["DB","102"],["DB","113"]],
+  q:[
+   {q:"Which case? A rail operator complained that tax-free aviation kerosene let low-cost airlines undercut its high-speed trains.", opts:["Deutsche Bahn","PreussenElektra","Comune di Milano","Van der Kooy"], cite:[["DB","11–12"]]},
+   {q:"What did Deutsche Bahn hold?", opts:["Implementing a clear EU obligation is not imputable","Tax exemptions in directives must always be notified","Rail and air are not in competition for aid purposes","Excise exemptions never involve any State resources"], why:"No discretion, so the measure stems from the EU legislature, not the State.", cite:[["DB","102"]]},
+   {text:"Deutsche Bahn is case [T-351/02], a [General Court] judgment from [2006].", extra:["C-351/02","Court of Justice","2002"], cite:[["DB",""]]},
+   {q:"Deutsche Bahn concerned Directive 92/81, which left Member States no discretion over the commercial aviation fuel exemption.", a:true, why:"A clear and precise obligation not to levy the duty.", cite:[["DB","102"]]},
+   {q:"Which case is the leading authority for NoA ¶44 (no discretion under EEA or EU law, no imputability)?", opts:["Deutsche Bahn","PreussenElektra","Vent De Colère","Tercas"], cite:[["DB","102"],["NOA","44"]]},
+  ]},
+{ id:"commerz", name:"Commerz Nederland", num:"C-242/13", court:"Court of Justice", date:"17 September 2014", src:"COMMERZ",
+  facts:"The sole director of Havenbedrijf Rotterdam, wholly owned by the municipality, gave guarantees for loans. He acted improperly, kept them secret and disregarded the statutes. The municipality would have opposed them (¶29–30).",
+  holding:"State resources were common ground (¶30). Organisational links tend to show involvement (¶35). Improper conduct does not of itself exclude involvement, for the sake of the rules' effectiveness (¶36). Secrecy and likely opposition are relevant, but cannot in themselves exclude imputability (¶37–39).",
+  hook:"Rotterdam port: the rogue director's secret guarantees are relevant, but not a get-out-of-jail card.",
+  pins:[["COMMERZ","29–39"]],
+  q:[
+   {q:"Which case? The sole director of a municipal port company secretly issued guarantees in breach of its statutes.", opts:["Commerz Nederland","Comune di Milano","Stardust Marine","Fondul Proprietatea"], cite:[["COMMERZ","29"]]},
+   {q:"What did Commerz Nederland hold?", opts:["Secrecy and likely opposition count but can't alone exclude it","Ultra vires acts by a company director can never be imputed","Full municipal ownership makes the guarantees imputable per se","Secret guarantees are imputable only if the State later ratifies them"], why:"All the evidence must be weighed. These facts are relevant, not decisive.", cite:[["COMMERZ","36–39"]]},
+   {text:"Commerz Nederland is case [C-242/13], decided in [2014], about the port of [Rotterdam].", extra:["C-160/19 P","2020","Milan"], cite:[["COMMERZ",""]]},
+   {q:"In Commerz Nederland, whether State resources were involved was the main dispute.", a:false, why:"State resources were common ground. The questions referred concerned imputability.", cite:[["COMMERZ","30"]]},
+   {q:"Which case: 'the effectiveness of the rules on State aid would be considerably weakened' if a director's disregard of the statutes excluded them?", opts:["Commerz Nederland","Stardust Marine","Comune di Milano","Fondul Proprietatea"], cite:[["COMMERZ","36"]]},
+  ]},
+{ id:"sace", name:"SACE", num:"C-472/15 P", court:"Court of Justice", date:"23 November 2017", src:"SACE",
+  facts:"SACE, the Italian State-owned export credit insurer, took measures in 2004 and 2009 in favour of its wholly owned subsidiary Sace BT. The Commission found aid; SACE argued the measures were not imputable to Italy (¶1, ¶5, ¶7). Appeal from General Court judgment T-305/13.",
+  holding:"Imputability does not require the public interest to diverge from the undertaking's own interest, and is not excluded where the undertaking pursues commercial interests (¶29). Nor need it be shown that the undertaking would have acted differently if autonomous (¶25). Imputability and the MEO test are distinct: an MEO-compliant operation imposed by the State is still imputable (¶29).",
+  hook:"SACE insures exports. Same interests as the State? Still imputable. Whether a private investor would do it is a different test.",
+  pins:[["SACE","25–29"]],
+  q:[
+   {q:"Which case? Italy's State-owned export credit insurer supported its credit insurance subsidiary, then argued the measures were not imputable.", opts:["SACE","Stardust Marine","Comune di Milano","Tercas"], cite:[["SACE","5–7"]]},
+   {q:"What did SACE hold?", opts:["Shared commercial and public interests don't exclude imputability","A measure serving the company's own interest cannot be imputed","Imputability can only be shown by a binding act of an authority","A measure that passes the MEO test is not imputable to the State"], why:"No divergence of interests is needed, and the MEO test is a separate question.", cite:[["SACE","29"]]},
+   {text:"SACE is case [C-472/15 P], an appeal decided in [2017].", extra:["C-425/19 P","2021"], cite:[["SACE",""]]},
+   {q:"SACE confirms that imputability and the market economy operator test are distinct criteria.", a:true, why:"The State may impose an MEO-compliant operation on a public undertaking; it remains imputable.", cite:[["SACE","29"]]},
+   {q:"Which case held it need not be shown that the public undertaking would have acted differently had it acted autonomously?", opts:["SACE","Stardust Marine","ENEA","Commerz Nederland"], cite:[["SACE","25"]]},
+  ]},
+{ id:"fondul", name:"Fondul Proprietatea", num:"C-150/16", court:"Court of Justice", date:"18 May 2017", src:"FONDUL",
+  facts:"CE Oltenia, 77.17% owned by the Romanian State, voted at its general meeting to accept the Chișcani power plant from the wholly State-owned Electrocentrale in lieu of payment of a debt. Fondul Proprietatea, a 21.53% shareholder, challenged the decision (¶2–6).",
+  holding:"Restates the Stardust indicators (¶19) and that company-law form cannot by itself exclude imputability (¶20). Such a decision can be State aid if it is an advantage through State resources, attributable to the State, and the recipient got terms no private creditor would have given (¶37).",
+  hook:"A power plant as payment, approved at a general meeting where the State held 77%. Company form doesn't shield the vote.",
+  pins:[["FONDUL","19–20"],["FONDUL","37"]],
+  q:[
+   {q:"Which case? A 77% State-owned energy company accepted a power plant in lieu of payment of a debt owed by another State-owned company.", opts:["Fondul Proprietatea","Steinike & Weinlig","Commerz Nederland","Comune di Milano"], cite:[["FONDUL","5–6"]]},
+   {q:"What did Fondul Proprietatea hold?", opts:["It can be aid if attributable and the other conditions are met","Decisions of a general meeting of shareholders can never be imputable","Transfers in lieu of payment between State-owned firms are always State aid","Company-law form excludes imputability of the general meeting's vote"], why:"No automatic answer either way: apply the indicators and the private creditor test.", cite:[["FONDUL","20"],["FONDUL","37"]]},
+   {text:"Fondul Proprietatea is case [C-150/16], decided in [2017], about accepting a [power plant] in lieu of payment.", extra:["C-472/15 P","2014","port"], cite:[["FONDUL",""]]},
+   {q:"In Fondul Proprietatea, the shareholder challenging the decision was the Romanian State.", a:false, why:"Fondul Proprietatea (21.53%) challenged it. The State held 77.17%.", cite:[["FONDUL","5"]]},
+   {q:"Which preliminary ruling, about a vote at a State-controlled company's general meeting, restated the Stardust indicators?", opts:["Fondul Proprietatea","Commerz Nederland","Comune di Milano","Steinike & Weinlig"], why:"Fondul Proprietatea ¶19–20. Commerz was also a preliminary ruling, but about a director's secret guarantees; Comune di Milano was an appeal.", cite:[["FONDUL","19–20"]]},
+  ]},
+{ id:"milano", name:"Comune di Milano", num:"C-160/19 P", court:"Court of Justice", date:"10 December 2020", src:"MILANO",
+  facts:"SEA, which runs Milan's Linate and Malpensa airports and was 84.56% owned by the City of Milan, repeatedly recapitalised its ground-handling subsidiary SEA Handling between 2002 and 2010 (¶2). Appeal from General Court judgment T-167/13.",
+  holding:"The indicators were trade union agreements, management's dependency on the City, blank resignation letters, the airports' place in City policy, and the exceptional nature of the injections (¶11). The 2002 union agreement signed by the City was key evidence (¶53). With positive indicators present, the Court left open whether 'unlikelihood of non-involvement' alone suffices (¶52, ¶56).",
+  hook:"Milan airport: the City signed the union deal and kept blank resignation letters in the drawer.",
+  pins:[["MILANO","11"],["MILANO","48–56"]],
+  q:[
+   {q:"Which case? An airport operator controlled by a city repeatedly recapitalised its loss-making ground-handling subsidiary.", opts:["Comune di Milano","Commerz Nederland","Stardust Marine","Fondul Proprietatea"], cite:[["MILANO","2"]]},
+   {q:"What did Comune di Milano decide?", opts:["Positive indicators like a signed union deal showed involvement","Unlikelihood of non-involvement alone always proves imputability","Measures approved by a general meeting are never imputable","Imputability failed because the City acted only as shareholder"], why:"Positive indicators carried the finding. The 'unlikelihood alone' point was left open.", cite:[["MILANO","53"],["MILANO","56"]]},
+   {text:"Comune di Milano is case [C-160/19 P], decided in [2020], about [SEA] Handling.", extra:["C-242/13","2014","Alitalia"], cite:[["MILANO",""]]},
+   {q:"During the period at issue, the City of Milan held 84.56% of SEA's capital.", a:true, why:"The Province of Milan held 14.56% and others 0.88%.", cite:[["MILANO","2"]]},
+   {q:"Which case featured blank resignation letters lodged by directors with the controlling public authority?", opts:["Comune di Milano","Commerz Nederland","Stardust Marine","Fondul Proprietatea"], cite:[["MILANO","11"]]},
+  ]},
+{ id:"tercas", name:"Tercas", num:"C-425/19 P", court:"Court of Justice", date:"2 March 2021", src:"TERCAS",
+  facts:"FITD, a private consortium of Italian banks that also guarantees deposits, made a voluntary intervention for the failing Banca Tercas. The Bank of Italy authorised it and attended FITD meetings as a non-voting observer. The Commission found aid; the General Court (T-98/16, 2019) annulled the decision, and the Court of Justice dismissed the Commission's appeal.",
+  holding:"The Commission (for ESA: ESA) must show imputability on a set of indicators (¶69). For a private entity the appropriate evidence differs (¶70–72). Authorisation limited to compliance checks (¶75) and an invitation to agree (¶76) did not show influence. 'Emanation of the State' is irrelevant (¶77). A voluntary intervention is not the fulfilment of a public mandate (¶82).",
+  hook:"Italian bank rescue by a private fund: the central bank watched and approved, but never steered.",
+  pins:[["TERCAS","69–82"],["TERCASGC","109"]],
+  q:[
+   {q:"Which case? A private bank consortium that also guaranteed deposits made a voluntary intervention to rescue a failing bank, with central-bank authorisation.", opts:["Tercas","Stardust Marine","Commerz Nederland","SACE"], cite:[["TERCAS","26–28"]]},
+   {q:"What was the outcome in Tercas?", opts:["Not imputable: no proof of actual public influence was shown","Imputable, since the central bank authorised the rescue","Imputable, as a deposit guarantee fund is an emanation of the State","Not imputable, as private entities' acts can never be imputed"], why:"The evidence did not show the Italian authorities' actual influence over the FITD's decision.", cite:[["TERCAS","69–84"]]},
+   {text:"Tercas is case [C-425/19 P] (General Court: [T-98/16]), decided in [2021].", extra:["C-160/19 P","T-351/02","2019"], cite:[["TERCAS",""]]},
+   {q:"In Tercas, the Court of Justice set aside the General Court's judgment.", a:false, why:"The Court of Justice upheld the General Court's annulment and dismissed the Commission's appeal.", cite:[["TERCAS","84"]]},
+   {q:"Which case held that the 'emanation of the State' concept (Farrell) cannot be applied to imputability?", opts:["Tercas","Commerz Nederland","Stardust Marine","ENEA"], cite:[["TERCAS","77"]]},
+  ]},
+];
+const LADDER = LADDER_RAW.map((c, lvl) => {
+  const yr = c.date.slice(-4);
+  const tag = `${c.name} (${c.num}, ${c.court}, ${yr})`;
+  const [qa, qb, qc, qd, qe] = c.q;
+  const cards = [
+    {id:`k-${c.id}-1`, type:"mc", q:qa.q, opts:qa.opts, a:0, why:qa.why || "That's " + tag + ".", cite:qa.cite},
+    {id:`k-${c.id}-2`, type:"mc", q:qb.q, opts:qb.opts, a:0, why:qb.why, cite:qb.cite},
+    {id:`k-${c.id}-3`, type:"cloze", text:qc.text, extra:qc.extra, why:tag + ".", cite:qc.cite},
+    {id:`k-${c.id}-4`, type:"tf", q:qd.q, a:qd.a, why:qd.why, cite:qd.cite},
+    {id:`k-${c.id}-5`, type:"mc", q:qe.q, opts:qe.opts, a:0, why:qe.why || "That's " + tag + ".", cite:qe.cite},
+  ].map(x => Object.assign(x, {unit:"ladder", lvl}));
+  return Object.assign(c, {lvl, cards, brief:{id:`brief-${c.id}`, type:"brief", unit:"ladder", lvl, case:c}});
+});
+
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
 const LS_KEY = "imputability-trainer-v1";
-const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, updatedAt:0};
-const ALL_CARDS = UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id})));
-const CARD = Object.fromEntries(ALL_CARDS.map(c => [c.id, c]));
+const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{passed:0, tries:{}}, updatedAt:0};
+const ALL_CARDS = [...UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id}))), ...LADDER.flatMap(c => c.cards)];
+const CARD = Object.fromEntries([...ALL_CARDS, ...LADDER.map(c => c.brief)].map(c => [c.id, c]));
+const UNIT_TITLE = Object.fromEntries([...UNITS.map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
 
 function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
 function loadLocal(){ try{ const s = localStorage.getItem(LS_KEY); return s ? Object.assign(fresh(), JSON.parse(s)) : null; }catch(e){ return null; } }
@@ -820,7 +1039,22 @@ function gradeCard(card, ok, sure){
   }
   S.cards[card.id] = r;
 }
-function dueCards(){ const now = Date.now(); return ALL_CARDS.filter(c => { const r = rec(c.id); return r && r.due <= now; }); }
+// Ladder cards only join mixed practice once their level is passed.
+function ladderPassed(){ return (S.ladder && S.ladder.passed) || 0; }
+function inMix(c){ return c.unit !== "ladder" || c.lvl < ladderPassed(); }
+function mixCards(){ return ALL_CARDS.filter(inMix); }
+function dueCards(){ const now = Date.now(); return mixCards().filter(c => { const r = rec(c.id); return r && r.due <= now; }); }
+function ladderMastery(){ const cs = LADDER.flatMap(c => c.cards); return Math.round(100 * cs.reduce((a, c) => a + Math.min((rec(c.id) || {box:0}).box, 5), 0) / (cs.length * 5)); }
+function ladderMix(n = 12){
+  const now = Date.now();
+  const pool = LADDER.slice(0, ladderPassed()).flatMap(c => c.cards);
+  const score = c => { const r = rec(c.id); if(!r) return -1; return (r.due <= now ? 0 : 10) + r.box; };
+  const picked = pool.slice().sort((a, b) => score(a) - score(b) || Math.random() - .5).slice(0, n);
+  const by = {}; picked.forEach(c => (by[c.lvl] = by[c.lvl] || []).push(c));
+  const lists = Object.values(by).map(shuffle); const out = [];
+  while(lists.some(l => l.length)) for(const l of lists) if(l.length) out.push(l.shift());
+  return out;
+}
 function unitMastery(u){ const tot = u.cards.length * 5; const got = u.cards.reduce((a, c) => a + Math.min((rec(c.id) || {box:0}).box, 5), 0); return Math.round(100 * got / tot); }
 function unitSeen(u){ return u.cards.filter(c => rec(c.id)).length; }
 function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -839,7 +1073,7 @@ function pickUnit(u, n = 8){
   return pick;
 }
 function weakest(n = 10){
-  return interleave(ALL_CARDS.filter(c => rec(c.id)).sort((a, b) => (rec(a.id).box - rec(b.id).box) || (rec(b.id).wrong - rec(a.id).wrong)).slice(0, n));
+  return interleave(mixCards().filter(c => rec(c.id)).sort((a, b) => (rec(a.id).box - rec(b.id).box) || (rec(b.id).wrong - rec(a.id).wrong)).slice(0, n));
 }
 
 /* ============================================================
@@ -893,10 +1127,10 @@ function tabs(){
   const due = dueCards().length;
   const T = [["home","Learn"],["review","Review"],["lab","Case Lab"],["explain","Explain it"],["notes","Notes"],["progress","Progress"]];
   return h("nav", {class:"tabs", "aria-label":"Sections"}, T.map(([k, l]) =>
-    h("button", {class:"tab", "aria-current": view === k ? "page" : null, onclick:() => go(k)}, l, k === "review" && due ? h("span", {class:"count"}, due) : null)));
+    h("button", {class:"tab", "aria-current": (view === k || (k === "home" && view === "ladder")) ? "page" : null, onclick:() => go(k)}, l, k === "review" && due ? h("span", {class:"count"}, due) : null)));
 }
 function viewBody(){
-  return ({home:homeView, review:reviewView, lab:labView, explain:explainView, notes:notesView, progress:progressView}[view] || homeView)();
+  return ({home:homeView, ladder:ladderView, review:reviewView, lab:labView, explain:explainView, notes:notesView, progress:progressView}[view] || homeView)();
 }
 
 /* ---------- home ---------- */
@@ -920,8 +1154,9 @@ function homeView(){
 
   const units = h("section", {class:"units", "aria-label":"Units"}, UNITS.map((u, i) => {
     const m = unitMastery(u);
-    return h("div", {class:"card unit" + (u === next ? " next" : "") + (m >= 80 ? " mastered" : "")},
-      h("div", {class:"num"}, String(i + 1).padStart(2, "0")),
+    const n = i === 0 ? 1 : i + 2;
+    const el = h("div", {class:"card unit" + (u === next ? " next" : "") + (m >= 80 ? " mastered" : "")},
+      h("div", {class:"num"}, String(n).padStart(2, "0")),
       h("div", {style:"min-width:0"},
         h("h3", null, u.title, u.adv ? h("span", {class:"tag"}, "Advanced") : null),
         h("div", {class:"meta"}, u.sub),
@@ -930,6 +1165,7 @@ function homeView(){
       h("div", {class:"acts"},
         h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise"),
         h("button", {class:"btn small ghost", onclick:() => { noteUnit = u.id; go("notes"); }}, "Notes")));
+    return i === 0 ? [el, ladderCard()] : el;
   }));
 
   const tiles = h("section", {class:"tiles"},
@@ -947,6 +1183,49 @@ function homeView(){
   return h("main", {class:"stack"}, hero, units, tiles, why);
 }
 
+/* ---------- case ladder ---------- */
+function ladderCard(){
+  const p = ladderPassed(), done = p >= LADDER.length;
+  return h("div", {class:"card unit ladder-unit" + (done ? " mastered" : "")},
+    h("div", {class:"num"}, "02"),
+    h("div", {style:"min-width:0"},
+      h("h3", null, "Case Ladder", h("span", {class:"tag"}, "Foundations")),
+      h("div", {class:"meta"}, "Learn the case law and the case names, one case per level"),
+      h("div", {class:"meta"}, `${p}/${LADDER.length} cases unlocked` + (done ? "" : ` · next: level ${p + 1}`)),
+      h("div", {class:"bar gold"}, h("i", {style:`width:${Math.round(100 * p / LADDER.length)}%`}))),
+    h("div", {class:"acts"},
+      done ? null : h("button", {class:"btn small", onclick:() => startLevel(p)}, `Level ${p + 1}`),
+      h("button", {class:"btn small ghost", onclick:() => go("ladder")}, "Open ladder")));
+}
+function ladderView(){
+  const p = ladderPassed(), done = p >= LADDER.length;
+  const head = h("section", {class:"card stack"},
+    h("div", {class:"eyebrow"}, "Unit 02 · Foundations"),
+    h("h2", null, "Case Ladder"),
+    h("p", {class:"muted", style:"margin:0"}, "Each level adds one case. You read a short brief, then answer five questions on that case alone: which case fits the facts, what it held, its number and year, a key detail, and a quote or role. Miss at most one to pass. The case then joins the mix, and the next level unlocks."),
+    h("div", {class:"bar gold"}, h("i", {style:`width:${Math.round(100 * p / LADDER.length)}%`})),
+    h("div", {class:"row"},
+      done ? null : h("button", {class:"btn", onclick:() => startLevel(p)}, p ? `Start level ${p + 1}` : "Start level 1"),
+      p >= 2 ? h("button", {class:done ? "btn" : "btn ghost", onclick:() => startLesson(ladderMix(12), `Case mix (${p} cases)`)}, `Practise the mix (${p} cases)`)
+             : h("span", {class:"muted", style:"font-size:.88rem"}, "The mix opens once you have passed two levels.")));
+  const nodes = LADDER.map((c, i) => {
+    const state = i < p ? "passed" : i === p ? "current" : "locked";
+    const m = Math.round(100 * c.cards.reduce((a, x) => a + Math.min((rec(x.id) || {box:0}).box, 5), 0) / 25);
+    return h("div", {class:`card rung ${state}`},
+      h("div", {class:"num"}, state === "passed" ? "✓" : String(i + 1)),
+      h("div", {style:"min-width:0"},
+        state === "passed" ? [h("h3", null, c.name), h("div", {class:"meta"}, `${c.num} · ${c.court} · ${c.date.slice(-4)}`), h("div", {class:"bar"}, h("i", {style:`width:${m}%`}))]
+        : state === "current" ? [h("h3", null, `Level ${i + 1}: new case`), h("div", {class:"meta"}, "Revealed when you start")]
+        : [h("h3", null, `Level ${i + 1}`), h("div", {class:"meta"}, "Locked: pass the level above first")]),
+      h("div", {class:"acts"},
+        state === "passed" ? h("button", {class:"btn small ghost", onclick:() => startLevel(i)}, "Replay")
+        : state === "current" ? h("button", {class:"btn small", onclick:() => startLevel(i)}, "Start") : null));
+  });
+  return h("main", {class:"stack"},
+    h("button", {class:"btn ghost small", style:"align-self:flex-start", onclick:() => go("home")}, "← Learn"),
+    head, h("section", {class:"units", "aria-label":"Levels"}, nodes));
+}
+
 /* ---------- review ---------- */
 function reviewView(){
   const due = dueCards();
@@ -962,16 +1241,20 @@ function reviewView(){
       h("div", {class:"row"},
         due.length ? h("button", {class:"btn", onclick:() => startLesson(interleave(due).slice(0, 12), "Daily review")}, "Start review") : null,
         seen ? h("button", {class:"btn ghost", onclick:() => startLesson(weakest(10), "Weakest cards")}, "Drill weakest 10") : null,
-        h("button", {class:"btn ghost", onclick:() => startLesson(interleave(shuffle(ALL_CARDS)).slice(0, 15), "Mixed challenge")}, "Mixed challenge (15)"))));
+        h("button", {class:"btn ghost", onclick:() => startLesson(interleave(shuffle(mixCards())).slice(0, 15), "Mixed challenge")}, "Mixed challenge (15)"))));
 }
 function relTime(t){ const d = t - Date.now(); if(d < 3600000) return "within the hour"; if(d < DAY) return "in " + Math.round(d / 3600000) + " h"; return "in " + Math.round(d / DAY) + " day" + (Math.round(d / DAY) === 1 ? "" : "s"); }
 
 /* ============================================================
    LESSON ENGINE
    ============================================================ */
-function startLesson(cards, title){
+function startLevel(lvl){
+  const c = LADDER[lvl];
+  startLesson([c.brief, ...shuffle(c.cards)], `Level ${lvl + 1}: ${c.name}`, {level:lvl});
+}
+function startLesson(cards, title, opts = {}){
   if(!cards.length){ toast("No cards to show."); return; }
-  L = {title, queue:cards.map(c => c.id), pos:0, total:cards.length, correct:0, wrong:0, xp:0, combo:0, bestCombo:0, requeued:new Set(), t0:Date.now(), state:"ask", ui:null, finished:false};
+  L = {title, level:opts.level ?? null, levelResult:null, queue:cards.map(c => c.id), pos:0, total:cards.length, correct:0, wrong:0, xp:0, combo:0, bestCombo:0, requeued:new Set(), t0:Date.now(), state:"ask", ui:null, finished:false};
   view = "lesson"; render();
 }
 function quitLesson(){ L = null; view = "home"; render(); }
@@ -998,6 +1281,10 @@ function footer(card){
   const f = h("div", {class:"lfoot"});
   const inner = h("div", {class:"inner"});
   f.append(inner);
+  if(card.type === "brief"){
+    inner.append(h("div", {class:"acts"}, h("span", {class:"muted", style:"margin-right:auto;align-self:center"}, "5 questions on this case. Miss at most one to pass."), h("button", {class:"btn", onclick:() => next()}, "Start the questions")));
+    return f;
+  }
   if(card.type === "match"){
     inner.append(h("div", {class:"acts"}, h("span", {class:"muted", style:"margin-right:auto;align-self:center"}, "Tap a term, then its match."), h("button", {class:"btn ghost", onclick:() => { L.state = "ask"; skip(card); }}, "Skip")));
     L.ui.onDone = ok => check(card, ok, true);
@@ -1041,12 +1328,23 @@ function next(){
   L.state = "ask";
   if(L.pos >= L.queue.length){
     L.finished = true;
-    const bonus = 5; L.xp += bonus; addXp(bonus); S.lessons = (S.lessons || 0) + 1; touch();
+    const bonus = 5; L.xp += bonus; addXp(bonus); S.lessons = (S.lessons || 0) + 1;
+    if(L.level !== null){
+      const lvl = L.level, passed = L.requeued.size <= 1;
+      S.ladder = S.ladder || {passed:0, tries:{}};
+      S.ladder.tries = S.ladder.tries || {};
+      S.ladder.tries[LADDER[lvl].id] = (S.ladder.tries[LADDER[lvl].id] || 0) + 1;
+      const firstPass = passed && S.ladder.passed === lvl;
+      if(firstPass){ S.ladder.passed = lvl + 1; L.xp += 20; addXp(20); }
+      L.levelResult = {lvl, passed, firstPass, misses:L.requeued.size};
+    }
+    touch();
   }
   render();
 }
 function doneScreen(){
-  const acc = Math.round(100 * L.correct / Math.max(1, L.correct + L.wrong));
+  if(L.levelResult) return levelDoneScreen();
+  const acc =Math.round(100 * L.correct / Math.max(1, L.correct + L.wrong));
   const mins = Math.max(1, Math.round((Date.now() - L.t0) / 60000));
   const goalMet = todayXp() >= S.goal;
   return h("div", {class:"stack done-screen"},
@@ -1063,9 +1361,44 @@ function doneScreen(){
       h("button", {class:"btn ghost", onclick:() => { L = null; view = "review"; render(); }}, "More review")));
 }
 
+function levelDoneScreen(){
+  const r = L.levelResult, c = LADDER[r.lvl], nextCase = LADDER[r.lvl + 1];
+  const toLadder = () => { L = null; view = "ladder"; render(); window.scrollTo(0, 0); };
+  let title, msg;
+  if(r.passed && r.firstPass){ title = "Level passed"; msg = `${c.name} joins the mix. ` + (nextCase ? "A new case is unlocked." : "That was the last case: the whole ladder is done."); }
+  else if(r.passed){ title = "Passed again"; msg = `${c.name} is already in the mix. Replays still count towards spaced review.`; }
+  else { title = "Not yet"; msg = `${r.misses} questions missed on the first try. You need at most one miss to pass. The brief comes first again on the retry.`; }
+  return h("div", {class:"stack done-screen"},
+    h("div", {class:"eyebrow"}, `Level ${r.lvl + 1} · ${c.name}`),
+    h("h2", {style:"font-size:2rem"}, title),
+    h("p", {class:"muted", style:"margin:0;max-width:52ch"}, msg),
+    h("div", {class:"bigstats"},
+      h("div", null, h("b", null, `${5 - r.misses}/5`), h("span", null, "first try")),
+      h("div", null, h("b", null, "+" + L.xp), h("span", null, "XP")),
+      h("div", null, h("b", null, `${ladderPassed()}/${LADDER.length}`), h("span", null, "cases unlocked"))),
+    h("div", {class:"row", style:"justify-content:center"},
+      r.passed && r.firstPass && nextCase ? h("button", {class:"btn", onclick:() => startLevel(r.lvl + 1)}, `Next level: case ${r.lvl + 2}`) : null,
+      !r.passed ? h("button", {class:"btn", onclick:() => startLevel(r.lvl)}, "Retry level") : null,
+      h("button", {class:r.passed && !(r.firstPass && nextCase) ? "btn" : "btn ghost", onclick:toLadder}, "Back to the ladder")));
+}
+
 /* ---------- exercise builders ---------- */
+function exBrief(card){
+  const c = card.case;
+  const row = (label, text) => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"eyebrow"}, label), h("p", {style:"margin:0"}, text));
+  return {el:h("div", {class:"card stack brief"},
+    h("div", {class:"row", style:"justify-content:space-between;align-items:flex-start"},
+      h("div", {style:"min-width:0"}, h("div", {class:"eyebrow"}, `New case · level ${c.lvl + 1} of ${LADDER.length}`), h("h2", {class:"casename"}, c.name)),
+      h("a", {class:"chip", href:SRC[c.src].u, target:"_blank", rel:"noopener"}, "Read the judgment")),
+    h("div", {class:"caseid"}, h("span", null, c.num), h("span", null, c.court), h("span", null, c.date)),
+    row("Facts", c.facts),
+    row("Holding", c.holding),
+    h("div", {class:"hook"}, h("b", null, "Memory hook: "), c.hook),
+    chips(c.pins))};
+}
 function buildExercise(card){
-  const head = h("div", {class:"kind"}, h("span", {class:"eyebrow"}, KIND[card.type]), h("span", {class:"chip", style:"pointer-events:none"}, UNITS.find(u => u.id === card.unit).title));
+  if(card.type === "brief") return exBrief(card);
+  const head = h("div", {class:"kind"}, h("span", {class:"eyebrow"}, KIND[card.type]), h("span", {class:"chip", style:"pointer-events:none"}, UNIT_TITLE[card.unit]));
   const b = ({mc:exMC, tf:exTF, cloze:exCloze, match:exMatch, order:exOrder})[card.type](card);
   b.el = h("div", {class:"stack"}, head, b.el);
   return b;
@@ -1366,6 +1699,7 @@ function notesView(){
     h("section", {class:"card", id:"n-deck"},
       h("div", {class:"eyebrow"}, "Case deck"),
       h("h3", null, "The cases, one line each"),
+      h("p", {class:"muted", style:"margin:0 0 8px"}, "To learn the cases properly, names included, climb the ", h("button", {class:"chip", onclick:() => go("ladder")}, "Case Ladder"), " one level at a time."),
       h("div", {class:"tablewrap"}, h("table", null,
         h("thead", null, h("tr", null, h("th", null, "Case"), h("th", null, "Stands for"), h("th", null, "Pinpoint"))),
         h("tbody", null, deck.map(([c, t, ci]) => h("tr", null, h("td", null, h("b", null, c)), h("td", null, t), h("td", null, chips(ci))))))),
@@ -1380,7 +1714,7 @@ function progressView(){
   const mastered = seen.filter(c => rec(c.id).box >= 4).length;
   const boxCounts = [0, 0, 0, 0, 0, 0, 0]; ALL_CARDS.forEach(c => boxCounts[(rec(c.id) || {box:0}).box]++);
   const maxB = Math.max(1, ...boxCounts);
-  const leeches = seen.filter(c => rec(c.id).wrong >= 2).sort((a, b) => rec(b.id).wrong - rec(a.id).wrong).slice(0, 8);
+  const leeches = seen.filter(c => rec(c.id).wrong >= 2 && inMix(c)).sort((a, b) => rec(b.id).wrong - rec(a.id).wrong).slice(0, 8);
   const labels = ["new", "1d", "3d", "7d", "14d", "30d", "60d"];
   let resetArmed = false;
   const resetBtn = h("button", {class:"btn ghost small", onclick:() => {
@@ -1395,7 +1729,8 @@ function progressView(){
       h("div", null, h("b", null, mastered), h("span", null, "cards at 14d+"))),
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Mastery by unit"),
-      UNITS.map(u => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, u.title), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, unitMastery(u) + "%")), h("div", {class:"bar"}, h("i", {style:`width:${unitMastery(u)}%`}))))),
+      UNITS.map(u => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, u.title), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, unitMastery(u) + "%")), h("div", {class:"bar"}, h("i", {style:`width:${unitMastery(u)}%`})))),
+      h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, `Case Ladder (${ladderPassed()}/${LADDER.length} cases unlocked)`), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, ladderMastery() + "%")), h("div", {class:"bar gold"}, h("i", {style:`width:${ladderMastery()}%`})))),
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Cards by review interval"),
       h("div", {class:"boxes", role:"img", "aria-label":"Number of cards in each review interval"}, boxCounts.map((n, i) => h("div", null, h("em", null, n), h("i", {style:`height:${Math.round(80 * n / maxB)}%`}), h("span", null, labels[i]))))),

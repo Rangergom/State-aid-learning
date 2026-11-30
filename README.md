@@ -9,12 +9,15 @@ Live version: https://claude.ai/artifact/DCjMkVP7kXpD67akQqxoMP
 **What's in it**
 
 - **7 units, 68 cards**: Foundations, Stardust Marine, the indicators (RODIN-LSA), proof in hard cases (Commerz, Comune di Milano, Tercas), levies and intermediaries (Pearle, Doux Élevage, Steinike), EEA-law obligations (Deutsche Bahn, NoA ¶44–46), and traps and distinctions.
+- **Case Ladder** (unit 02, in Foundations): 15 cases unlocked one at a time, from Stardust Marine to Tercas. Each level shows a case brief (number, court, date, facts, holding, memory hook), then 5 questions on that case only: facts to name, holding, number and year, a key detail, and name recall. Missing at most one passes the level. The case then joins "Practise the mix" and the spaced review, and the next level unlocks.
 - **Exercise types**: multiple choice, true/false, fill the gaps, match the pairs, put in order.
 - **Spaced review** using Leitner boxes (1, 3, 7, 14, 30 and 60 days), interleaved across units.
 - **Confidence check**: "I'm guessing" versus "Check". Confident mistakes come back fastest.
 - **Case Lab**: 7 fictional EEA scenarios built on real case patterns. You sort the facts (supports / against / not decisive), then give a verdict.
 - **Explain it**: 8 free-recall prompts, including drafting a decision recital. Claude grades them against the key points, or you grade yourself.
 - **Notes**: one primer per unit, plus a one-line case deck.
+
+Answer options are balanced, so guessing the longest (or shortest) option does worse than chance. Across 82 multiple-choice questions and verdicts, the correct answer is the longest 18% of the time and the shortest 17%, against 25% for a random guess.
 
 Every answer cites the pinpoint paragraph and links to the official text (EUR-Lex / EFTA Court).
 
