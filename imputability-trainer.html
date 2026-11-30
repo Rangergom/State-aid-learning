@@ -171,6 +171,8 @@ details.why li{margin-bottom:6px}
 .caseid{display:flex; flex-wrap:wrap; gap:6px}
 .caseid span{font-family:var(--f-mono); font-size:.8rem; padding:3px 8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line)}
 .caseid span:first-child{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.casegrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+.casegrid .opt{padding:10px 12px; font-weight:600}
 .hook{padding:10px 12px; border-radius:10px; background:var(--gold-soft); font-size:.95rem}
 
 /* lab */
@@ -949,6 +951,69 @@ const LADDER_RAW = [
    {q:"Which of these judgments was given by the EFTA Court?", opts:["Synnøve Finden","Doux Élevage","Vent De Colère","Commerz Nederland"], cite:[["SYN",""]]},
   ]}
 ];
+/* Mix-only passages: fill the gaps AND name the case. Worded without the case name,
+   and taken from case-specific paragraphs (not formulas several cases repeat). */
+const MIX_PASSAGES = {
+  stardust:[
+    {text:"The Commission inferred imputability simply from the fact that the two companies, as [subsidiaries] of the bank, were indirectly [controlled] by the State.", extra:["creditors","financed","audited"], cite:[["STAR","50"]]},
+    {text:"Because of the [privileged] relations between the State and a public undertaking, it will as a general rule be very difficult for a [third] party to prove that aid measures were adopted on instructions.", extra:["contractual","public","State"], cite:[["STAR","54"]]},
+    {text:"By adopting, as the [sole] criterion, the [organic] criterion that the bank and its subsidiaries were State-controlled, the Commission erred.", extra:["main","functional","economic"], cite:[["STAR","58"]]},
+  ],
+  commerz:[
+    {text:"The [organisational] links between the port company and the municipality tend to show that the authorities were involved, or that it was [unlikely] that they were not.", extra:["contractual","certain","financial"], cite:[["COMMERZ","35"]]},
+    {text:"The sole director acted improperly, kept the guarantees [secret] and disregarded the statutes; those circumstances could not, in themselves, [exclude] imputability.", extra:["public","establish","confirm"], cite:[["COMMERZ","39"]]},
+  ],
+  milano:[
+    {text:"Directors of the airport operator had lodged blank [resignation] letters with the majority shareholder, one of the indicators of the operator's [dependency] on it.", extra:["guarantee","comfort","autonomy"], cite:[["MILANO","11"]]},
+    {text:"The capital injections were [exceptional] measures that had to be approved by the operator's general [meeting].", extra:["routine","council","budget"], cite:[["MILANO","11"]]},
+  ],
+  tercas:[
+    {text:"Where the entity granting the measure is a [private] entity, the appropriate evidence of imputability [differs] from that required for a public undertaking.", extra:["public","increases","disappears"], cite:[["TERCAS","72"]]},
+    {text:"The concept of '[emanation] of the State', developed for the direct effect of [directives], cannot be applied to the question of imputability.", extra:["organ","regulations","agent"], cite:[["TERCAS","77"]]},
+  ],
+  kooy:[
+    {text:"Considered as a whole, these factors show that the gas company in no way enjoyed full [autonomy] in fixing tariffs, but acted under the [control] and on the instructions of the public authorities.", extra:["liability","protection","responsibility"], cite:[["KOOY","37"]]},
+    {text:"Because the minister had to [approve] the tariffs, the government could [block] any tariff that did not suit it.", extra:["publish","propose","challenge"], cite:[["KOOY","36"]]},
+  ],
+  pearle:[
+    {text:"The initiative for the advertising campaign came from a [private] association of opticians, not from the [public] body.", extra:["foreign","municipal","European"], cite:[["PEARLE","37"]]},
+    {text:"The levies were earmarked for a purpose that had nothing to do with a [policy] determined by the national [authorities].", extra:["budget","courts","members"], cite:[["PEARLE","37"]]},
+  ],
+  doux:[
+    {text:"Neither the State's power to [recognise] the organisation nor its power to [extend] an agreement to all traders makes the organisation's activities imputable to the State.", extra:["dissolve","fund","tax"], cite:[["DOUX","41"]]},
+    {text:"The contributions remain [private] throughout their lifecycle, and non-payment must be pursued through the normal [civil] or commercial judicial process.", extra:["public","criminal","administrative"], cite:[["DOUX","32"]]},
+  ],
+  db:[
+    {text:"In transposing the exemption into national law, the Member State is only [implementing] Community provisions, so the measure in fact [stems] from an act of the Community legislature.", extra:["derogating","departs","copying"], cite:[["DB","102"]]},
+    {text:"Under the later energy taxation directive, States could [limit] the aviation fuel exemption or [waive] it: a margin of discretion that brings State aid control back in.", extra:["extend","double","notify"], cite:[["DB","113"]]},
+  ],
+  vdc:[
+    {text:"The sums intended to [offset] the additional costs of the wind-power purchase obligation are collected from all final [consumers] of electricity.", extra:["subsidise","producers","taxpayers"], cite:[["VDC","22"]]},
+  ],
+  sace:[
+    {text:"That the public undertaking's interest [coincides] with the public interest does not, by itself, indicate either the involvement or the [absence] of involvement of the authorities.", extra:["conflicts","proof","risk"], cite:[["SACE","26"]]},
+    {text:"Nothing prevents the authorities from requiring a public undertaking to carry out a [commercial] operation which, even if it satisfies the private [investor] test, remains imputable to the State.", extra:["sovereign","creditor","vendor"], cite:[["SACE","29"]]},
+  ],
+  steinike:[
+    {text:"In applying the aid rules, regard must primarily be had to the [effects] of the aid on the undertakings favoured, not to the [status] of the institutions entrusted with distributing it.", extra:["purpose","size","location"], cite:[["STEIN","21"]]},
+    {text:"The fund was financed partly by direct State [subsidies] and served as a vehicle for a [policy] determined by the State.", extra:["loans","budget","contract"], cite:[["PEARLE","38"]]},
+  ],
+  enea:[
+    {text:"The supply undertakings were not appointed to manage a State resource; they funded the purchase obligation from their [own] financial [resources].", extra:["public","guarantees","subsidies"], cite:[["ENEA","30"]]},
+    {text:"Resources of public undertakings may be State resources where the State, by exercising its [dominant] influence, can [direct] their use.", extra:["minority","tax","audit"], cite:[["ENEA","31"]]},
+  ],
+  preussen:[
+    {text:"A purchase obligation confers advantages on some undertakings and imposes [disadvantages] on others, but that does not give the legislation the character of State [aid].", extra:["benefits","subsidies","control"], cite:[["DOUX","29"]]},
+  ],
+  fondul:[
+    {text:"A transfer of an asset in lieu of [payment], approved by a company in which the State is the majority shareholder, does not [necessarily] constitute State aid.", extra:["dividends","immediately","formally"], cite:[["FONDUL","24"]]},
+    {text:"Such a decision may be aid if the debtor did not obtain [facilities] comparable to those a [private] creditor would have granted.", extra:["profits","public","State"], cite:[["FONDUL","37"]]},
+  ],
+  synnove:[
+    {text:"The special distribution subsidy was introduced to offset wide differences in [distribution] costs, considered a competitive [disadvantage] for the newer dairy group.", extra:["production","advantage","marketing"], cite:[["SYN","15"]]},
+  ],
+};
+
 const LADDER = LADDER_RAW.map((c, lvl) => {
   const yr = c.date.slice(-4);
   const tag = `${c.name} (${c.num}, ${c.court}, ${yr})`;
@@ -960,14 +1025,18 @@ const LADDER = LADDER_RAW.map((c, lvl) => {
     {id:`k-${c.id}-4`, type:"tf", q:qd.q, a:qd.a, why:qd.why, cite:qd.cite},
     {id:`k-${c.id}-5`, type:"mc", q:qe.q, opts:qe.opts, a:0, why:qe.why || "That's " + tag + ".", cite:qe.cite},
   ].map(x => Object.assign(x, {unit:"ladder", lvl}));
-  return Object.assign(c, {lvl, cards, brief:{id:`brief-${c.id}`, type:"brief", unit:"ladder", lvl, case:c}});
+  const reuseLevel = !["stardust", "steinike", "vdc", "fondul"].includes(c.id);
+  const passages = [...(MIX_PASSAGES[c.id] || []), ...(reuseLevel ? [{text:qc.text, extra:qc.extra, cite:qc.cite}] : [])];
+  const mixCards = passages.map((m, k) => ({id:`m-${c.id}-${k}`, type:"clozecase", text:m.text, extra:m.extra,
+    why:`From ${tag}.` + (m.why ? " " + m.why : ""), cite:m.cite, unit:"ladder", lvl, caseId:c.id}));
+  return Object.assign(c, {lvl, cards, mixCards, brief:{id:`brief-${c.id}`, type:"brief", unit:"ladder", lvl, case:c}});
 });
 
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
 const LS_KEY = "imputability-trainer-v1";
 const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{done:[], tries:{}}, updatedAt:0};
-const ALL_CARDS = [...UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id}))), ...LADDER.flatMap(c => c.cards)];
+const ALL_CARDS = [...UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards])];
 const CARD = Object.fromEntries([...ALL_CARDS, ...LADDER.map(c => c.brief)].map(c => [c.id, c]));
 const UNIT_TITLE = Object.fromEntries([...UNITS.map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
 
@@ -1057,9 +1126,13 @@ function ladderMastery(){ const cs = LADDER.flatMap(c => c.cards); return Math.r
 function ladderMix(n = 12){
   const now = Date.now();
   const d = ladderDone();
-  const pool = LADDER.filter(c => d.has(c.id)).flatMap(c => c.cards);
+  const passed = LADDER.filter(c => d.has(c.id));
   const score = c => { const r = rec(c.id); if(!r) return -1; return (r.due <= now ? 0 : 10) + r.box; };
-  const picked = pool.slice().sort((a, b) => score(a) - score(b) || Math.random() - .5).slice(0, n);
+  const best = (pool, k) => pool.slice().sort((a, b) => score(a) - score(b) || Math.random() - .5).slice(0, k);
+  // about two-thirds "fill the gaps and name the case", the rest the level questions
+  const nPass = Math.round(n * 2 / 3);
+  const fromPassages = best(passed.flatMap(c => c.mixCards), nPass);
+  const picked = [...fromPassages, ...best(passed.flatMap(c => c.cards), n - fromPassages.length)];
   const by = {}; picked.forEach(c => (by[c.lvl] = by[c.lvl] || []).push(c));
   const lists = Object.values(by).map(shuffle); const out = [];
   while(lists.some(l => l.length)) for(const l of lists) if(l.length) out.push(l.shift());
@@ -1212,7 +1285,7 @@ function ladderView(){
   const head = h("section", {class:"card stack"},
     h("div", {class:"eyebrow"}, "Unit 02 · Foundations"),
     h("h2", null, "Case Ladder"),
-    h("p", {class:"muted", style:"margin:0"}, "Cases are ordered from most to least important for imputability work. Each level adds one case. You read a short brief, then answer five questions on that case alone: which case fits the facts, what it held, a key passage to complete, a key detail, and a quote or role. Miss at most one to pass. The case then joins the mix, and the next level unlocks."),
+    h("p", {class:"muted", style:"margin:0"}, "Cases are ordered from most to least important for imputability work. Each level adds one case. You read a short brief, then answer five questions on that case alone: which case fits the facts, what it held, a key passage to complete, a key detail, and a quote or role. Miss at most one to pass. The case then joins the mix, and the next level unlocks. The mix is mostly key passages: fill the gaps and name the case they come from."),
     h("div", {class:"bar gold"}, h("i", {style:`width:${Math.round(100 * p / LADDER.length)}%`})),
     h("div", {class:"row"},
       done ? null : h("button", {class:"btn", onclick:() => startLevel(cur)}, `Start level ${cur + 1}`),
@@ -1285,7 +1358,7 @@ function lessonHead(done){
     h("div", {class:"bar gold", role:"progressbar", "aria-valuenow":pct, "aria-valuemin":0, "aria-valuemax":100}, h("i", {style:`width:${pct}%`})),
     h("div", {class:"combo", title:"Streak of correct answers"}, L.combo >= 2 ? "×" + L.combo : ""));
 }
-const KIND = {mc:"Choose the answer", tf:"True or false?", cloze:"Fill the gaps", match:"Match the pairs", order:"Put in order"};
+const KIND = {mc:"Choose the answer", tf:"True or false?", cloze:"Fill the gaps", clozecase:"Fill the gaps and name the case", match:"Match the pairs", order:"Put in order"};
 
 function footer(card){
   const f = h("div", {class:"lfoot"});
@@ -1409,7 +1482,7 @@ function exBrief(card){
 function buildExercise(card){
   if(card.type === "brief") return exBrief(card);
   const head = h("div", {class:"kind"}, h("span", {class:"eyebrow"}, KIND[card.type]), h("span", {class:"chip", style:"pointer-events:none"}, UNIT_TITLE[card.unit]));
-  const b = ({mc:exMC, tf:exTF, cloze:exCloze, match:exMatch, order:exOrder})[card.type](card);
+  const b = ({mc:exMC, tf:exTF, cloze:exCloze, clozecase:exClozeCase, match:exMatch, order:exOrder})[card.type](card);
   b.el = h("div", {class:"stack"}, head, b.el);
   return b;
 }
@@ -1468,6 +1541,24 @@ function exCloze(card){
   ui.reveal = () => slots.forEach((s, i) => { const ok = bankWords[filled[i]].toLowerCase() === answers[i].toLowerCase(); s.style.background = ok ? "var(--ok-soft)" : "var(--bad-soft)"; s.style.borderColor = ok ? "var(--ok)" : "var(--bad)"; });
   ui.answerText = () => parts.map((p, i) => i % 2 ? p.toUpperCase() : p).join("");
   ui.el = h("div", {class:"stack"}, sentence, h("div", {class:"bank"}, tiles));
+  return ui;
+}
+function exClozeCase(card){
+  const base = exCloze(card), ui = {};
+  const own = LADDER[card.lvl].name;
+  const d = ladderDone();
+  const others = shuffle(LADDER.filter(c => c.lvl !== card.lvl && d.has(c.id)).map(c => c.name)).slice(0, 3);
+  const names = shuffle([own, ...others]);
+  let pick = null, gapsReady = false;
+  const notify = () => ui.onReady && ui.onReady(gapsReady && pick !== null);
+  base.onReady = r => { gapsReady = r; notify(); };
+  const btns = names.map((n, k) => h("button", {class:"opt casepick", "aria-pressed":"false", onclick:() => choose(k)}, h("span", {class:"k"}, k + 1), h("span", null, n)));
+  function choose(k){ if(L.state !== "ask") return; pick = k; btns.forEach((b, i) => b.setAttribute("aria-pressed", i === k)); notify(); }
+  ui.key = e => { const n = parseInt(e.key, 10); if(n >= 1 && n <= btns.length) choose(n - 1); };
+  ui.evaluate = () => base.evaluate() && names[pick] === own;
+  ui.reveal = () => { base.reveal(); btns.forEach((b, i) => { if(names[i] === own) b.classList.add("right"); else if(i === pick) b.classList.add("wrong"); }); };
+  ui.answerText = () => own + ": " + base.answerText();
+  ui.el = h("div", {class:"stack"}, base.el, h("div", {class:"eyebrow"}, "Which case is this from?"), h("div", {class:"casegrid"}, btns));
   return ui;
 }
 function exOrder(card){
