@@ -108,6 +108,7 @@ details.why li{margin-bottom:6px}
 .lhead{display:flex; align-items:center; gap:12px; padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px, env(safe-area-inset-right,0px)) 10px max(16px, env(safe-area-inset-left,0px)); max-width:792px; width:100%; margin:0 auto}
 .lhead .bar{flex:1; height:12px}
 .x{border:0; background:transparent; width:36px; height:36px; border-radius:8px; font-size:22px; line-height:1; color:var(--muted)}
+.tofix{font-size:.8rem; font-weight:700; color:var(--bad); background:var(--bad-soft); padding:3px 9px; border-radius:999px; white-space:nowrap; font-variant-numeric:tabular-nums}
 .combo{font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums; min-width:52px; text-align:right; font-family:var(--f-display)}
 .lbody{flex:1; overflow-y:auto; padding:8px max(16px, env(safe-area-inset-right,0px)) 24px max(16px, env(safe-area-inset-left,0px))}
 .lbody .inner{max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:16px}
@@ -1444,7 +1445,7 @@ function startLevel(lvl){
 }
 function startLesson(cards, title, opts = {}){
   if(!cards.length){ toast("No cards to show."); return; }
-  L = {title, level:opts.level ?? null, levelResult:null, queue:cards.map(c => c.id), pos:0, total:cards.length, correct:0, wrong:0, xp:0, combo:0, bestCombo:0, requeued:new Set(), t0:Date.now(), state:"ask", ui:null, finished:false};
+  L = {title, level:opts.level ?? null, levelResult:null, queue:cards.map(c => c.id), pos:0, total:cards.length, correct:0, wrong:0, xp:0, combo:0, bestCombo:0, requeued:new Set(), pending:new Set(), t0:Date.now(), state:"ask", ui:null, finished:false};
   view = "lesson"; render();
 }
 function quitLesson(){ L = null; view = "home"; render(); }
@@ -1463,6 +1464,7 @@ function lessonHead(done){
   return h("div", {class:"lhead"},
     h("button", {class:"x", "aria-label":"Close lesson", onclick:quitLesson}, "×"),
     h("div", {class:"bar gold", role:"progressbar", "aria-valuenow":pct, "aria-valuemin":0, "aria-valuemax":100}, h("i", {style:`width:${pct}%`})),
+    !done && L.pending.size ? h("div", {class:"tofix", title:"Missed questions you still need to get right"}, `${L.pending.size} to fix`) : null,
     h("div", {class:"combo", title:"Streak of correct answers"}, L.combo >= 2 ? "×" + L.combo : ""));
 }
 const KIND = {mc:"Choose the answer", tf:"True or false?", cloze:"Fill the gaps", clozecase:"Fill the gaps and name the case", match:"Match the pairs", order:"Put in order"};
@@ -1493,18 +1495,24 @@ function check(card, okArg, sure){
   L.state = "feedback";
   const ok = okArg === null ? L.ui.evaluate() : okArg;
   L.ui.reveal && L.ui.reveal();
-  gradeCard(card, ok, sure);
+  // A missed question keeps coming back until it is answered correctly; the round can't end before that.
+  const isRetry = L.pending.has(card.id);
+  if(ok && isRetry){
+    // fixed within the round: counts as seen again, but stays on a short interval (no promotion)
+    const r = S.cards[card.id]; r.seen++; r.right++; r.last = Date.now(); r.box = 1; r.due = Date.now() + DAY;
+  } else gradeCard(card, ok, sure);
   let gained = 0;
-  if(ok){ L.correct++; L.combo++; L.bestCombo = Math.max(L.bestCombo, L.combo); gained = 10 + (L.combo >= 3 ? 2 : 0); }
-  else { L.wrong++; L.combo = 0; if(!L.requeued.has(card.id)){ L.requeued.add(card.id); L.queue.push(card.id); } }
+  if(ok){ L.correct++; L.combo++; L.bestCombo = Math.max(L.bestCombo, L.combo); gained = isRetry ? 5 : 10 + (L.combo >= 3 ? 2 : 0); L.pending.delete(card.id); }
+  else { L.wrong++; L.combo = 0; L.requeued.add(card.id); L.pending.add(card.id); L.queue.push(card.id); }
   if(gained){ L.xp += gained; addXp(gained); }
   touch();
   const foot = document.querySelector(".lfoot");
   foot.className = "lfoot " + (ok ? "ok" : "bad");
   const inner = foot.querySelector(".inner");
   const notes = [];
-  if(!ok && sure && okArg === null) notes.push(h("div", {class:"flag"}, "Confident mistake. These are the most useful ones to catch. It will come back shortly."));
-  if(ok && !sure) notes.push(h("div", {class:"flag"}, "Right, but you were guessing, so it will come back sooner."));
+  if(!ok) notes.push(h("div", {class:"flag"}, (sure && okArg === null ? "Confident mistake: the most useful kind to catch. " : "") + "This question comes back later in the round. You need to get it right to finish."));
+  if(ok && isRetry) notes.push(h("div", {class:"flag"}, "Fixed. It will still come back tomorrow to make sure it sticks."));
+  if(ok && !sure && !isRetry) notes.push(h("div", {class:"flag"}, "Right, but you were guessing, so it will come back sooner."));
   if(!ok && L.ui.answerText) notes.push(h("div", null, h("b", null, "Answer: "), L.ui.answerText()));
   const cont = h("button", {class:"btn " + (ok ? "okb" : "badb"), onclick:next}, "Continue");
   inner.replaceChildren(
