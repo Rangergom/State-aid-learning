@@ -173,6 +173,8 @@ details.why li{margin-bottom:6px}
 .caseid span{font-family:var(--f-mono); font-size:.8rem; padding:3px 8px; border-radius:6px; background:var(--surface-2); border:1px solid var(--line)}
 .caseid span:first-child{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
 .ctx{font-size:.95rem; padding:8px 10px; border-radius:8px; background:color-mix(in srgb, var(--surface) 55%, transparent)}
+.tag.research{background:var(--accent-soft); color:var(--accent)}
+.research-note{font-size:.9rem; padding:8px 12px; border-radius:8px; background:var(--accent-soft)}
 .casegrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
 .casegrid .opt{padding:10px 12px; font-weight:600}
 .hook{padding:10px 12px; border-radius:10px; background:var(--gold-soft); font-size:.95rem}
@@ -265,6 +267,14 @@ const SRC = {
   SYN:{s:"Synnøve Finden E-1/16", u:"https://eftacourt.int/download/1-16-judgment/?wpdmdl=1112"},
   PREUSSEN:{s:"PreussenElektra C-379/98", u:EL("61998CJ0379")},
   STEIN:{s:"Steinike & Weinlig 78/76", u:EL("61976CJ0078")},
+  SACEGC:{s:"SACE (GC) T-305/13", u:EL("62013TJ0305")},
+  MILANOGC:{s:"Comune di Milano (GC) T-167/13", u:EL("62013TJ0167")},
+  POSTNORD:{s:"PostNord T-525/20", u:EL("62020TJ0525")},
+  PN2026:{s:"PostNord opening decision SA.52489 (2026)", u:"https://ec.europa.eu/competition/state_aid/cases1/202618/SA_52489_268.pdf"},
+  LANDS:{s:"Landsbankinn 145/13/COL", u:"https://www.eftasurv.int/cms/sites/default/files/documents/decision-145-13-COL.pdf"},
+  GAGN19:{s:"Gagnaveita opening 86/19/COL", u:EL("E2020C0206(02)")},
+  GAGN23:{s:"Gagnaveita final 86/23/COL", u:EL("E2023C0086")},
+  JACOBS:{s:"AG Jacobs, Stardust Marine", u:EL("61999CC0482")},
 };
 
 /* ============================================================
@@ -499,6 +509,90 @@ const UNITS = [
    cite:[["TERCAS","69"]]},
   ]},
 
+{ id:"pubobj", title:"Public objectives in governance documents", sub:"When does a public-interest clause point to the State?", adv:true, research:true,
+  primer:`<p class="research-note">Built from your own case map, checked against the primary sources. Two changes from the map: Landsbankinn's imputability finding rests on ¶64–69 (¶77 and ¶80 are the analysis ESA added "for the sake of completeness"), and Gagnaveita's 2023 final decision is added.</p>
+  <p><b>The thread:</b> a public-policy objective written into a document matters less than <b>where the document comes from</b> and <b>whether it links the State to this decision</b>.</p>
+  <div class="tablewrap"><table>
+   <thead><tr><th>Document</th><th>Effect</th><th>Source</th></tr></thead>
+   <tbody>
+    <tr><td>Statutes written by private members, serving their own interests</td><td>Points away</td><td><a class="chip" target="_blank" rel="noopener" href="${SRC.TERCASGC.u}">Tercas GC ¶97, ¶104, ¶113</a></td></tr>
+    <tr><td>Ownership policy demanding a market return, applied at arm's length</td><td>Points away</td><td><a class="chip" target="_blank" rel="noopener" href="${SRC.LANDS.u}">Landsbankinn ¶64–67</a></td></tr>
+    <tr><td>General-interest wording that coincides with the company's own interest</td><td>Neutral</td><td><a class="chip" target="_blank" rel="noopener" href="${SRC.SACEGC.u}">SACE GC ¶48–49</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.SACE.u}">CJ ¶26</a></td></tr>
+    <tr><td>Corporate purpose is a public task within the State's competence</td><td>"Tends to prove" the State pays special attention</td><td><a class="chip" target="_blank" rel="noopener" href="${SRC.POSTNORD.u}">PostNord ¶89–91</a></td></tr>
+    <tr><td>Duty to consult the owners on major decisions, with a political board</td><td>Raises doubts; still needs proof for the measure</td><td><a class="chip" target="_blank" rel="noopener" href="${SRC.GAGN19.u}">Gagnaveita 2019 ¶60–63</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.GAGN23.u}">2023 ¶163, ¶171</a></td></tr>
+    <tr><td>Owner signs a document committing the company to the measure</td><td>Decisive</td><td><a class="chip" target="_blank" rel="noopener" href="${SRC.MILANOGC.u}">Milano GC ¶81, ¶83</a></td></tr>
+   </tbody></table></div>
+  <ul>
+   <li><b>SACE</b>: objectives "may be taken into consideration … they are not crucial", and coinciding interests give no indication either way. Italy's argument that the public interest must have prevailed over the company's own was rejected <a class="chip" target="_blank" rel="noopener" href="${SRC.SACEGC.u}">GC ¶48–49</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.SACE.u}">CJ ¶26</a></li>
+   <li><b>Tercas</b>: the FITD's statutes made support conditional on being cheaper for the member banks, which gave "precedence to the private interests of the FITD's member banks" <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCASGC.u}">GC ¶97</a>. The power to intervene came "solely from an autonomous decision by the consortium's member banks" <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCASGC.u}">¶104</a>, and the public mandate was limited to repaying depositors <a class="chip" target="_blank" rel="noopener" href="${SRC.TERCASGC.u}">¶101</a></li>
+   <li><b>Landsbankinn</b> (ESA): an arm's-length holding body (ISFI) applying a State Ownership Policy that required a proper return gave the bank "a sufficient degree of autonomy to preclude its measures being imputable to the state" <a class="chip" target="_blank" rel="noopener" href="${SRC.LANDS.u}">¶64–67</a>. Internal documents showed the bank acted on its own initiative <a class="chip" target="_blank" rel="noopener" href="${SRC.LANDS.u}">¶68–69</a>. The CSR policy appears only in footnote 29, in the return-on-investment section, where ESA found it consistent with the profitability requirement.</li>
+   <li><b>PostNord</b>: PostNord's articles make nationwide postal services its main purpose, a public service the States must ensure. So it "pursues public policy objectives falling within the competence" of the States, which "tends to prove" they pay special attention to its decisions <a class="chip" target="_blank" rel="noopener" href="${SRC.POSTNORD.u}">¶89–91</a>. Competitive markets and economic rationality are not decisive <a class="chip" target="_blank" rel="noopener" href="${SRC.POSTNORD.u}">¶92</a>. Two States with equal weight cannot rule out imputability just because neither holds a majority <a class="chip" target="_blank" rel="noopener" href="${SRC.POSTNORD.u}">¶68</a>. The Commission opened a formal investigation in 2026 <a class="chip" target="_blank" rel="noopener" href="${SRC.PN2026.u}">SA.52489</a></li>
+   <li><b>Gagnaveita</b> (ESA): OR's partnership agreement required the board to consult the owners before important decisions, subsidiaries included; the board was politically appointed. ESA was "unable to exclude" imputability when opening <a class="chip" target="_blank" rel="noopener" href="${SRC.GAGN19.u}">2019 ¶60–63</a>. In the final decision there was no evidence that the State took part in the measure it examined on this point, so it was not imputable; no aid overall <a class="chip" target="_blank" rel="noopener" href="${SRC.GAGN23.u}">2023 ¶163, ¶171–172</a></li>
+   <li><b>Comune di Milano</b>: the trade union agreement the City signed was "in itself, a decisive indication" of involvement <a class="chip" target="_blank" rel="noopener" href="${SRC.MILANOGC.u}">GC ¶83</a></li>
+   <li><b>AG Jacobs</b> (opinion, not binding): possible indicators include "a general practice of using the undertaking in question for ends other than commercial ones or of influencing its decisions" <a class="chip" target="_blank" rel="noopener" href="${SRC.JACOBS.u}">point 67</a></li>
+  </ul>
+  <p><b>Checklist for a public-interest clause:</b> (1) Who wrote or imposed it? (2) Is it a public task within the State's competence? (3) Does any document tie the owner to this kind of decision (approval, consultation), and was that used for this measure? (4) Does an ownership policy point the other way? (5) Are you at the opening stage, where doubts suffice, or the final stage, where proof is needed?</p>`,
+  cards:[
+  {id:"o1", type:"order", q:"Order these documents from 'points away from imputability' to 'decisive for imputability'.",
+   items:["Statutes written by private member banks to serve their own interests","General-interest wording that coincides with the company's own interest","Corporate purpose is a public service the States must ensure","Agreement signed by the owner committing the company to the measure"],
+   why:"Tercas (points away) → SACE (neutral) → PostNord ('tends to prove' the States pay attention) → Comune di Milano ('in itself, a decisive indication'). The further right, the closer the document ties the State to the decision.",
+   cite:[["TERCASGC","97, 104"],["SACEGC","48–49"],["POSTNORD","91"],["MILANOGC","83"]]},
+  {id:"o2", type:"match", q:"Match each governance feature with its effect on imputability.",
+   pairs:[["Objectives that coincide with the company's interest","No indication either way"],["Corporate purpose is a public service the State must ensure","Tends to prove the State pays attention"],["Profit-focused ownership policy run at arm's length","Points to autonomy"],["Owner signs an agreement committing the company","Decisive indication of involvement"]],
+   why:"SACE and Tercas: coinciding interests are neutral. PostNord: a public-task purpose is a real indicator. Landsbankinn: a profit-focused ownership arrangement supported autonomy. Comune di Milano: an owner-signed commitment was decisive.",
+   cite:[["SACEGC","49"],["POSTNORD","91"],["LANDS","67"],["MILANOGC","83"]]},
+  {id:"o3", type:"tf", q:"Under SACE, the general-interest objectives pursued by a measure are irrelevant to imputability.", a:false,
+   why:"Not irrelevant: the General Court said they 'may be taken into consideration in determining imputability', but 'they are not crucial'. They are one piece of context, never enough on their own.",
+   cite:[["SACEGC","48"]]},
+  {id:"o4", type:"tf", q:"Under SACE, a measure is imputable only if the public interest prevailed over the company's own interest.", a:false,
+   why:"That was Italy's argument, and it was rejected. Involvement means the measure was adopted under the actual influence or control of the authorities, or their non-involvement is unlikely. There is no need to show the public interest won out.",
+   cite:[["SACEGC","34, 48"],["SACE","26"]]},
+  {id:"o5", type:"tf", q:"In Tercas, the FITD's statutes gave precedence to the member banks' private interests over the protection of savings.", a:true,
+   why:"Support was allowed only if it cost the members less than repaying depositors. The General Court read that condition as giving 'precedence to the private interests of the FITD's member banks over any other consideration relating to the protection of savings'.",
+   cite:[["TERCASGC","97"]]},
+  {id:"o6", type:"mc", q:"Why did the FITD's power to make support interventions not reflect a public objective?",
+   opts:["The member banks chose to add it; no statute required it","The Bank of Italy had deleted it from the statutes in 2012","It could be used only for banks already in liquidation","It was financed directly out of the Italian State budget"], a:0,
+   why:"The power came 'solely from an autonomous decision by the consortium's member banks', who also set its conditions. The FITD's public mandate under Italian law was limited to repaying depositors in a compulsory liquidation.",
+   cite:[["TERCASGC","101, 104"]]},
+  {id:"o7", type:"mc", q:"Why did PostNord's corporate purpose matter in the General Court's judgment?",
+   opts:["Its main purpose was a public service the States must ensure","It required both States to agree to every board decision","It obliged the board to maximise returns for the owners","It barred any activity outside Denmark and Sweden"], a:0,
+   why:"Article 3 of the articles makes nationwide postal services PostNord's main purpose. The universal postal service is a service of general economic interest the States must ensure, so PostNord pursues public policy objectives within their competence. That 'tends to prove' the States pay special attention to its decisions.",
+   cite:[["POSTNORD","89–91"]]},
+  {id:"o8", type:"tf", q:"In PostNord, the facts that the group operated in competitive markets and that the injection was economically rational were decisive against imputability.", a:false,
+   why:"The General Court said those circumstances 'are not decisive'. Echoing SACE, an operation that might pass the private investor test can still be imputable to the State.",
+   cite:[["POSTNORD","92"]]},
+  {id:"o9", type:"mc", q:"Denmark and Sweden appoint equal numbers of PostNord's board members, and neither has a majority. What follows, according to the General Court?",
+   opts:["That alone cannot rule out imputability at the preliminary stage","Neither State can be involved, so the measure is not imputable","The measure is imputable only to the State holding more capital","Imputability must then be assessed under Article 106 instead"], a:0,
+   why:"Otherwise several Member States could 'join together, on an equal basis, in multinational institutions responsible for allocating aid, in order to circumvent the State aid rules'. The Commission had to examine the point in more detail.",
+   cite:[["POSTNORD","68"]]},
+  {id:"o10", type:"tf", q:"In Landsbankinn, ESA found the refund not imputable mainly because the bank's CSR policy matched those of its competitors.", a:false,
+   why:"The imputability finding rests on the ownership arrangement and the bank's own initiative: an arm's-length holding body (ISFI), a State Ownership Policy requiring a proper return, and internal documents (¶64–69). The CSR point is only footnote 29, in the later return-on-investment section.",
+   cite:[["LANDS","64–69"]]},
+  {id:"o11", type:"mc", q:"Which arrangement did ESA treat as pointing AWAY from imputability in Landsbankinn?",
+   opts:["An arm's-length holding body with a profit-focused ownership policy","A board on which the Minister of Finance held a casting vote on loans","A consultation duty requiring owner approval for all major decisions","A CSR policy announcing the bank's social responsibility to society"], a:0,
+   why:"ISFI managed the State's stake at arm's length under a State Ownership Policy requiring a proper return. ESA concluded that this gave the bank 'a sufficient degree of autonomy to preclude its measures being imputable to the state'.",
+   cite:[["LANDS","64–67"]]},
+  {id:"o12", type:"mc", q:"OR's partnership agreement required its board to consult the owners before important decisions, and half the board were politicians. What did ESA conclude in 2023 on the measure it examined for imputability?",
+   opts:["Not imputable: no evidence the State was involved in that measure","Imputable: the consultation duty alone proved involvement","Imputable: a politically appointed board is decisive on its own","Not examined: imputability is never assessed in final decisions"], a:0,
+   why:"When opening, ESA was 'unable to exclude' imputability (2019 ¶63). By the final decision, OR was not even a party to the loan agreements, and there was no evidence that the State negotiated or approved the clause. So that measure was not imputable, and there was no aid overall.",
+   cite:[["GAGN19","63"],["GAGN23","163, 171"]]},
+  {id:"o13", type:"tf", q:"In Gagnaveita, the duty to consult the owners before important decisions was set out in OR's ownership policy.", a:false,
+   why:"It was in OR's partnership agreement (2019 ¶60). The ownership policy is the document requiring professionalism, efficiency, prudence, transparency and responsibility (¶61).",
+   cite:[["GAGN19","60–61"]]},
+  {id:"o14", type:"mc", q:"In Comune di Milano (General Court), what was 'in itself, a decisive indication' of the City's involvement?",
+   opts:["The trade union agreement the City negotiated and signed","The City's 84.56% shareholding in the airport operator","The airport operator's articles of association","A ministerial decree on groundhandling services"], a:0,
+   why:"By signing the 26 March 2002 agreement, the City approved SEA's obligation to cover SEA Handling's losses and its implementation. That came on top of the organic ties, such as the majority stake and board appointments.",
+   cite:[["MILANOGC","81, 83"]]},
+  {id:"o15", type:"cloze", text:"Advocate General Jacobs listed, as one possible indicator, a general [practice] of using the undertaking for ends other than [commercial] ones or of influencing its decisions.",
+   extra:["policy","political","public"],
+   why:"Point 67 of his opinion in Stardust Marine. It is useful where governance documents show a pattern of steering the company, though an AG opinion does not bind the Court.",
+   cite:[["JACOBS","67"]]},
+  {id:"o16", type:"mc", q:"A municipal company's articles say it shall 'contribute to regional development'. What is the best reading for imputability?",
+   opts:["Relevant, but indicators must still link the State to this measure","Decisive: a public objective in the articles proves imputability","Irrelevant: articles of association never matter for imputability","Decisive against imputability, since the company sets its own aims"], a:0,
+   why:"Objectives can be considered but are not crucial (SACE). A public task within the owner's competence is a real indicator (PostNord). But ESA still needs evidence tying the owner to this measure, as Gagnaveita's final decision shows.",
+   cite:[["SACEGC","48"],["POSTNORD","91"],["GAGN23","163"]]},
+  ]},
+
 { id:"levy", title:"Levies and intermediaries", sub:"Pearle, Doux Élevage, Steinike",
   primer:`<p><b>Pearle</b>: a public-law trade body (the Hoofdbedrijfschap Ambachten) levied its members to fund an opticians' advertising campaign.</p>
   <ul>
@@ -724,6 +818,20 @@ const LABS = [
   verdicts:["Imputable; State resources still to be assessed", "Not imputable: suppliers pay from their own revenue", "Imputable, and therefore State aid"], a:0,
   vwhy:"Imputability is satisfied by the statute. Classification as aid still fails if no State resources are involved, as in ENEA and PreussenElektra.",
   vcite:[["ENEA","22, 30–32"]]},
+
+{ id:"fjellby", title:"The regional development clause", pattern:"SACE · PostNord · Gagnaveita · Landsbankinn",
+  intro:"Fjellby Energi AS, wholly owned by Fjellby municipality, sells electricity in a competitive market. Its board approves a NOK 60 million capital injection into its loss-making fibre subsidiary.",
+  facts:[
+   {t:"Article 2 of the articles says the company shall be run on commercial terms and 'contribute to value creation in the region'.", b:"neutral", why:"General-interest wording that sits alongside the company's commercial aim gives no indication either way. Objectives may be considered but are not crucial.", cite:[["SACEGC","48–49"],["SACE","26"]]},
+   {t:"The owners' agreement requires the board to consult the municipality before decisions above NOK 50 million, including decisions on subsidiaries.", b:"for", why:"A consultation duty covering exactly this kind of decision ties the owner to it and makes non-involvement less likely. On its own it raises doubts rather than proof.", cite:[["GAGN19","60, 62"]]},
+   {t:"Board minutes record that the chair consulted the mayor before the vote, as the agreement requires.", b:"for", why:"Evidence that the owner link was actually used for this measure: a positive indicator of involvement, like the City of Milan's signed commitment.", cite:[["MILANOGC","81, 83"]]},
+   {t:"The municipal ownership policy requires a market return and professional, arm's-length management.", b:"against", why:"A profit-focused ownership policy points towards autonomy, as in Landsbankinn. But it cannot outweigh evidence that the owner was consulted on this very decision.", cite:[["LANDS","64–67"]]},
+   {t:"The company publishes a CSR policy promising 'social responsibility in the local community'.", b:"neutral", why:"A company's own CSR policy says little about State influence. In Landsbankinn, ESA found the bank's CSR policy consistent with the State's profitability requirement.", cite:[["LANDS","80"]]},
+   {t:"Three of the five board members are municipal councillors.", b:"for", why:"Organic links and a politically appointed board point towards involvement, as in Gagnaveita's opening decision.", cite:[["GAGN19","60, 62"],["NOA","43(b)"]]},
+  ],
+  verdicts:["Imputable: the consultation duty was used for this very decision","Not imputable: the ownership policy requires commercial conduct","Not imputable: the articles state only a general objective"], a:0,
+  vwhy:"The decisive facts are not the general-interest wording but the documented link between owner and decision: a consultation duty covering it, actually used, plus organic links. Compare Comune di Milano's owner-signed commitment, and contrast Gagnaveita's final decision, where there was no such evidence for the measure.",
+  vcite:[["MILANOGC","81, 83"],["GAGN23","163"],["SACEGC","48–49"]]},
 ];
 
 /* ============================================================
@@ -762,6 +870,10 @@ const EXPLAINS = [
   q:"Explain why imputability and State resources are separate conditions, with one example where only imputability is met and one where only State resources are.",
   model:"They are two separate and cumulative conditions (NoA ¶38; Pearle ¶35). Only imputability: a purchase obligation laid down in statute is attributable to the State, but if suppliers pay from their own resources with no levy or fund, there are no State resources (ENEA ¶22, ¶30; PreussenElektra). Only State resources: a public undertaking's resources may be State resources where the State can direct their use (ENEA ¶31; Stardust ¶38), yet a specific measure may not be shown to be imputable, for example where ESA has nothing beyond ownership (Stardust ¶51–52, ¶58). Majority ownership also does not by itself show that the State directs the resources (ENEA ¶32).",
   points:["Separate and cumulative (NoA ¶38)","Statute imposes the obligation, so imputable (ENEA ¶22)","No levy or fund: no State resources (ENEA ¶30; PreussenElektra)","Public undertaking resources can be State resources (ENEA ¶31)","But a given measure may still not be imputable (Stardust ¶52, ¶58)","Majority ownership does not show direction of resources (ENEA ¶32)"]},
+{ id:"x9", title:"Weigh a public-interest clause",
+  q:"A State-owned company's articles say it shall 'promote national security of supply'. A competitor argues that this makes the company's capital injection into a subsidiary imputable to the State. Explain how much weight the clause carries and what else ESA would need.",
+  model:"Objectives may be considered but are not crucial (SACE T-305/13 ¶48). That general-interest objectives coincide with the company's own interest gives no indication either way (¶49; C-472/15 P ¶26; Tercas T-98/16 ¶99). The clause weighs more if it reflects a public task within the State's competence. In PostNord (T-525/20 ¶89–91), a corporate purpose of providing the universal postal service 'tends to prove' the States pay special attention to the company's decisions, and competitive markets or economic rationality were not decisive (¶92). Also ask who set the objective. Objectives chosen by private members for their own interests point away (Tercas ¶97, ¶104), and a profit-focused ownership policy applied at arm's length points to autonomy (Landsbankinn 145/13/COL ¶64–67). The clause alone is not enough: ESA needs indicators linking the State to this measure, such as a consultation duty that was actually used, owner approval, or an owner-signed commitment (Comune di Milano T-167/13 ¶81, ¶83). Doubts may justify opening a formal investigation (Gagnaveita 86/19/COL ¶63), but a final finding needs evidence for the specific measure (86/23/COL ¶163, ¶171).",
+  points:["Objectives can be considered but are not crucial (SACE GC ¶48)","Coinciding interests give no indication (SACE GC ¶49; CJ ¶26; Tercas GC ¶99)","A public task within the State's competence 'tends to prove' attention (PostNord ¶89–91)","Market activity and economic rationality are not decisive (PostNord ¶92)","Who set the objective: members' own interests point away (Tercas ¶97, ¶104)","A profit-focused ownership policy at arm's length points to autonomy (Landsbankinn ¶64–67)","Indicators must link the State to this measure, e.g. an owner-signed commitment (Milano GC ¶81, ¶83)","Doubts at opening vs proof at final stage (Gagnaveita 2019 ¶63; 2023 ¶163, ¶171)"]},
 ];
 
 /* ============================================================
@@ -819,6 +931,18 @@ const LADDER_RAW = [
    {text:"The Bank of Italy only checked the measures' [compliance] with the regulatory framework, and its invitation to reach a balanced agreement was not an [instruction].", extra:["content", "approval", "price"], why:"Tercas ¶75–76.", cite:[["TERCAS", "75–76"]]},
    {q:"In Tercas, the Court of Justice set aside the General Court's judgment.", a:false, why:"The Court of Justice upheld the General Court's annulment and dismissed the Commission's appeal.", cite:[["TERCAS","84"]]},
    {q:"Which case held that the 'emanation of the State' concept (Farrell) cannot be applied to imputability?", opts:["Tercas","Commerz Nederland","Stardust Marine","ENEA"], cite:[["TERCAS","77"]]},
+  ]},
+{ id:"postnord", name:"PostNord", num:"T-525/20", court:"General Court", date:"13 September 2023", src:"POSTNORD",
+  facts:"PostNord AB, owned 40% by Denmark and 60% by Sweden, owns the two national postal operators. In December 2018 its board approved a DKK 115 million (about EUR 15.4 million) capital injection from PostNord Group into the loss-making road-haulage subsidiary PostNord Logistics. The Commission found it not imputable without opening a formal investigation (¶3–8, ¶12).",
+  holding:"The Commission's examination of imputability was incomplete and showed serious difficulties (¶85). The States appoint 8 of 11 board members, two of them senior civil servants (¶55–57). Two States with equal weight cannot escape imputability just because neither has a majority (¶68). PostNord's main purpose, nationwide postal services, is a public task within the States' competence, which 'tends to prove' they pay special attention to its decisions (¶89–91). Competitive markets and economic rationality are not decisive (¶92). The Commission opened a formal investigation in February 2026.",
+  hook:"Two flags on one post horn: Denmark and Sweden share the company, and its purpose is a public service, so the States are watching.",
+  pins:[["POSTNORD","55–68"],["POSTNORD","88–95"]],
+  q:[
+   {q:"Which case? A parent company jointly owned by two States had its board approve a capital injection into a loss-making road-haulage subsidiary.", opts:["PostNord","Commerz Nederland","Comune di Milano","SACE"], why:"That's PostNord (2023). Denmark and Sweden own PostNord AB, whose board approved DKK 115 million for PostNord Logistics. The General Court held that the Commission's finding of no imputability rested on an incomplete examination.", cite:[["POSTNORD","3–8"]]},
+   {q:"What did the General Court hold in PostNord?", opts:["The Commission's imputability examination was incomplete","Joint ownership by two States rules out imputability as such","A road-haulage subsidiary's acts are never imputable","Competitive markets make imputability impossible"], why:"The Commission had overlooked or misjudged several indicators: the organic links, the equal-weight argument and PostNord's public-service purpose. That pointed to serious difficulties it should have investigated.", cite:[["POSTNORD","85"],["POSTNORD","91"]]},
+   {text:"A company pursuing public policy objectives within the States' competence [tends] to prove that those States pay special [attention] to its decisions.", extra:["fails","little","seems"], cite:[["POSTNORD","91"]]},
+   {q:"In PostNord, the General Court accepted that neither State holding a majority on the board was enough to rule out imputability.", a:false, why:"It rejected that: otherwise States could join together on an equal basis in multinational bodies to circumvent the State aid rules. The point needed closer examination.", cite:[["POSTNORD","68"]]},
+   {q:"Which case held that States sharing control equally cannot avoid imputability just because neither has a majority?", opts:["PostNord","Tercas","Stardust Marine","Fondul Proprietatea"], why:"PostNord ¶68: accepting the 'no majority' argument would let several States join together on an equal basis to circumvent the State aid rules. That matters for any jointly owned or cross-border public company.", cite:[["POSTNORD","68"]]},
   ]},
 { id:"kooy", name:"Van der Kooy", num:"67/85, 68/85 and 70/85", court:"Court of Justice", date:"2 February 1988", src:"KOOY",
   facts:"Gasunie, a private-law company 50% held by the Dutch State, gave glasshouse growers a preferential gas tariff agreed with their trade body. The State appointed half the supervisory board that set tariffs, and the minister had to approve them (¶33–36).",
@@ -973,6 +1097,10 @@ const MIX_PASSAGES = {
     {text:"Where the entity granting the measure is a [private] entity, the appropriate evidence of imputability [differs] from that required for a public undertaking.", extra:["public","increases","disappears"], why:"FITD was a private consortium with no organisational links to the State, so the reasoning used for public undertakings ('unlikely the State was not involved') did not fit. The Commission needed evidence of actual public influence. The standard of proof is not higher, but the kind of evidence needed differs.", cite:[["TERCAS","72"]]},
     {text:"The concept of '[emanation] of the State', developed for the direct effect of [directives], cannot be applied to the question of imputability.", extra:["organ","regulations","agent"], why:"The Commission argued that FITD was an 'emanation of the State' under Farrell. The Court answered that the concept exists so that individuals can rely on directives against such bodies; it says nothing about whether a measure is State aid.", cite:[["TERCAS","77"]]},
   ],
+  postnord:[
+    {text:"Because the injection had to be approved by the parent's [board], the Commission had to rule out, in a sufficiently concrete manner, any [impact] on the universal postal service.", extra:["shareholders","link","benefit"], why:"The parent's board approves decisions in line with a corporate purpose centred on the universal postal service. The Commission could not just note that the beneficiary had no postal duties; it had to show concretely that the injection could not affect that service.", cite:[["POSTNORD","95"]]},
+    {text:"Accepting that two States holding equal weight escape imputability would allow them to [join] together in multinational institutions to [circumvent] the State aid rules.", extra:["compete","apply","notify"], why:"Denmark and Sweden each appointed four of PostNord's board members, so neither had a majority. The General Court refused to let that equal split rule out imputability without a closer look.", cite:[["POSTNORD","68"]]},
+  ],
   kooy:[
     {text:"Considered as a whole, these factors show that the gas company in no way enjoyed full [autonomy] in fixing tariffs, but acted under the [control] and on the instructions of the public authorities.", extra:["liability","protection","responsibility"], why:"The State held 50% of Gasunie, appointed half of the board that set tariffs, and the minister could approve tariffs. Taken together, Gasunie could not set the tariff without taking account of the authorities' requirements, so the tariff was the State's doing.", cite:[["KOOY","37"]]},
     {text:"Because the minister had to [approve] the tariffs, the government could [block] any tariff that did not suit it.", extra:["publish","propose","challenge"], why:"The approval power mattered whether or not the minister actually used it. Being able to block any tariff meant the State was involved in whatever tariff was set.", cite:[["KOOY","36"]]},
@@ -1017,6 +1145,7 @@ const MIX_PASSAGES = {
 };
 
 const CASE_CONTEXT = {
+ "postnord": "the Danish-Swedish postal group case: the jointly owned parent's board approved a capital injection into a loss-making logistics subsidiary, and the General Court found the Commission's imputability review incomplete.",
  "stardust": "the Crédit Lyonnais case: two State-controlled bank subsidiaries supported a yacht-charter company, the Commission relied only on State control, and the Court set out the indicator test instead.",
  "commerz": "the Rotterdam port case: a rogue sole director gave secret guarantees, and the question was whether his misconduct took them outside State control.",
  "milano": "the Milan airports case: SEA, controlled by the City, kept recapitalising its loss-making handling subsidiary, and the Commission proved the City's involvement through concrete indicators.",
@@ -1034,6 +1163,7 @@ const CASE_CONTEXT = {
  "synnove": "the Norwegian milk subsidy case before the EFTA Court: a distribution subsidy for Q-dairies was written into the price equalisation regulation."
 };
 const LEVEL_PASSAGE_WHY = {
+ "postnord": "Because PostNord's main purpose is a public service the States must ensure, the States can be expected to follow its board's decisions closely. That does not prove imputability by itself, but the Commission could not ignore it.",
  "stardust": "Control and its exercise are different things. The State may be able to direct a public undertaking, yet in a given case the undertaking may have acted on its own, so you have to look for signs that the State was actually involved.",
  "commerz": "If a director's disregard of the statutes were enough to escape State aid control, the rules would be easy to get around. So misconduct alone does not exclude involvement.",
  "milano": "By signing the 2002 trade union agreement, the City committed SEA to covering SEA Handling's losses: direct evidence of involvement. With that positive indicator in place, the Commission could also rely on the unlikelihood of the City not being involved in later injections.",
@@ -1349,7 +1479,7 @@ function homeView(){
     const el = h("div", {class:"card unit" + (u === next ? " next" : "") + (m >= 80 ? " mastered" : "")},
       h("div", {class:"num"}, String(n).padStart(2, "0")),
       h("div", {style:"min-width:0"},
-        h("h3", null, u.title, u.adv ? h("span", {class:"tag"}, "Advanced") : null),
+        h("h3", null, u.title, u.adv ? h("span", {class:"tag"}, "Advanced") : null, u.research ? h("span", {class:"tag research"}, "Your research") : null),
         h("div", {class:"meta"}, u.sub),
         h("div", {class:"meta"}, `${unitSeen(u)}/${u.cards.length} seen · ${m}% mastered`),
         h("div", {class:"bar"}, h("i", {style:`width:${m}%`}))),
@@ -1901,6 +2031,9 @@ function notesView(){
     ["Fondul Proprietatea (C-150/16)", "Restates the indicators; company form does not exclude imputability.", [["FONDUL","19–20"]]],
     ["Comune di Milano (C-160/19 P)", "Positive indicators (signed union agreement, blank resignation letters) established involvement.", [["MILANO","48–56"]]],
     ["Tercas (C-425/19 P)", "Private entity: different evidence, actual influence needed; supervision is not control.", [["TERCAS","59–84"]]],
+    ["PostNord (T-525/20)", "A public-task corporate purpose 'tends to prove' State attention; equal-weight States can't hide behind 'no majority'.", [["POSTNORD","68, 89–92"]]],
+    ["Landsbankinn (ESA 145/13/COL)", "Arm's-length holding body and profit-focused ownership policy: autonomy, not imputable.", [["LANDS","64–69"]]],
+    ["Gagnaveita (ESA 86/19/COL; 86/23/COL)", "Consultation duty and political board raised doubts; no evidence for the measure in the end.", [["GAGN19","60–63"],["GAGN23","163, 171"]]],
   ];
   const sel = noteUnit;
   return h("main", {class:"stack notes"},
@@ -1908,7 +2041,7 @@ function notesView(){
       h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, "Case deck")),
     h("p", {class:"muted", style:"margin:0"}, "Tip: try a unit's questions before reading its notes. Guessing first, then reading, beats reading first (the pretesting effect)."),
     UNITS.map((u, i) => h("section", {class:"card", id:"n-" + u.id},
-      h("div", {class:"eyebrow"}, "Unit " + (i + 1) + (u.adv ? " · Advanced" : "")),
+      h("div", {class:"eyebrow"}, "Unit " + String(i === 0 ? 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
       h("h3", null, u.title),
       h("div", {html:u.primer}),
       h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise this unit"))),
