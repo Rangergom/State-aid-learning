@@ -47,6 +47,9 @@ h1,h2,h3{font-family:var(--f-display); line-height:1.15; text-wrap:balance; marg
   font-family:var(--f-mono); font-weight:600; font-size:15px; flex:none}
 .brand h1{font-size:1.2rem; font-weight:800; letter-spacing:-.01em}
 .brand small{display:block; color:var(--muted); font-size:.78rem; font-family:var(--f-body); font-weight:500}
+.switch{display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
+.switch button{border:0; background:transparent; padding:6px 12px; border-radius:999px; font-weight:700; font-size:.85rem; color:var(--muted)}
+.switch button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
 .stat{display:flex; align-items:center; gap:6px; font-weight:700; font-variant-numeric:tabular-nums; padding:6px 10px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
 .stat svg{width:18px; height:18px}
 .stat.flame{color:var(--gold)}
@@ -267,6 +270,7 @@ const SRC = {
   SYN:{s:"Synnøve Finden E-1/16", u:"https://eftacourt.int/download/1-16-judgment/?wpdmdl=1112"},
   PREUSSEN:{s:"PreussenElektra C-379/98", u:EL("61998CJ0379")},
   STEIN:{s:"Steinike & Weinlig 78/76", u:EL("61976CJ0078")},
+  GBER:{s:"GBER", full:"Commission Regulation (EU) No 651/2014, consolidated version of 1 July 2023", u:EL("02014R0651-20230701")},
   SACEGC:{s:"SACE (GC) T-305/13", u:EL("62013TJ0305")},
   MILANOGC:{s:"Comune di Milano (GC) T-167/13", u:EL("62013TJ0167")},
   POSTNORD:{s:"PostNord T-525/20", u:EL("62020TJ0525")},
@@ -281,7 +285,7 @@ const SRC = {
    CONTENT: units, primers and cards
    cite: [[sourceKey, pinpoint], ...]
    ============================================================ */
-const UNITS = [
+const IMP_UNITS = [
 { id:"found", title:"Foundations", sub:"Where imputability sits in Article 61(1) EEA",
   primer:`<p>Article 61(1) EEA (Article 107(1) TFEU) catches aid "granted by EC Member States, EFTA States or through State resources in any form whatsoever". That phrase holds <b>two separate and cumulative conditions</b>: the advantage must be granted directly or indirectly through <b>State resources</b>, and the measure must be <b>imputable to the State</b>. They are often examined together because both concern the public origin of the measure <a class="chip" target="_blank" rel="noopener" href="${SRC.NOA.u}">NoA ¶38</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.PEARLE.u}">Pearle ¶35</a></p>
   <p><b>The test:</b> whether the public authorities must be regarded as having been involved, in one way or another, in adopting the measure <a class="chip" target="_blank" rel="noopener" href="${SRC.STAR.u}">Stardust ¶52</a> <a class="chip" target="_blank" rel="noopener" href="${SRC.VDC.u}">Vent De Colère ¶17</a></p>
@@ -727,7 +731,7 @@ const UNITS = [
    CASE LAB (fictional scenarios built on real case patterns)
    b: for | against | neutral
    ============================================================ */
-const LABS = [
+const IMP_LABS = [
 { id:"nordvik", title:"The municipal power company's loan", pattern:"Stardust Marine · Comune di Milano",
   intro:"Nordvik Energi AS sells electricity across the region. It lends NOK 40 million to a local salmon processor at 1% interest, well below market rates.",
   facts:[
@@ -837,7 +841,7 @@ const LABS = [
 /* ============================================================
    EXPLAIN IT (free recall)
    ============================================================ */
-const EXPLAINS = [
+const IMP_EXPLAINS = [
 { id:"x1", title:"Control is not enough, but no smoking gun is needed",
   q:"Explain why State ownership or control of a public undertaking is not by itself enough to impute its measures to the State, and why ESA nevertheless does not need to prove a specific instruction.",
   model:"Following Stardust Marine (C-482/99), even if the State can control a public undertaking and exercise a dominant influence over it, actual exercise of that control in a particular case cannot be presumed. The undertaking may act with some autonomy (¶51–52). The question is whether the authorities were involved, in one way or another, in adopting the measure. ESA need not show, on a precise inquiry, that the authorities specifically incited the measure (¶53). Relations between the State and public undertakings are close, which creates a real risk of non-transparent aid, and third parties will rarely be able to prove instructions (¶53–54). Imputability may therefore be inferred from a set of indicators arising from the circumstances and the context of the measure (¶55; NoA ¶41–42).",
@@ -875,6 +879,342 @@ const EXPLAINS = [
   model:"Objectives may be considered but are not crucial (SACE T-305/13 ¶48). That general-interest objectives coincide with the company's own interest gives no indication either way (¶49; C-472/15 P ¶26; Tercas T-98/16 ¶99). The clause weighs more if it reflects a public task within the State's competence. In PostNord (T-525/20 ¶89–91), a corporate purpose of providing the universal postal service 'tends to prove' the States pay special attention to the company's decisions, and competitive markets or economic rationality were not decisive (¶92). Also ask who set the objective. Objectives chosen by private members for their own interests point away (Tercas ¶97, ¶104), and a profit-focused ownership policy applied at arm's length points to autonomy (Landsbankinn 145/13/COL ¶64–67). The clause alone is not enough: ESA needs indicators linking the State to this measure, such as a consultation duty that was actually used, owner approval, or an owner-signed commitment (Comune di Milano T-167/13 ¶81, ¶83). Doubts may justify opening a formal investigation (Gagnaveita 86/19/COL ¶63), but a final finding needs evidence for the specific measure (86/23/COL ¶163, ¶171).",
   points:["Objectives can be considered but are not crucial (SACE GC ¶48)","Coinciding interests give no indication (SACE GC ¶49; CJ ¶26; Tercas GC ¶99)","A public task within the State's competence 'tends to prove' attention (PostNord ¶89–91)","Market activity and economic rationality are not decisive (PostNord ¶92)","Who set the objective: members' own interests point away (Tercas ¶97, ¶104)","A profit-focused ownership policy at arm's length points to autonomy (Landsbankinn ¶64–67)","Indicators must link the State to this measure, e.g. an owner-signed commitment (Milano GC ¶81, ¶83)","Doubts at opening vs proof at final stage (Gagnaveita 2019 ¶63; 2023 ¶163, ¶171)"]},
 ];
+
+/* ============================================================
+   GBER COURSE: Regulation (EU) No 651/2014, consolidated 1 July 2023
+   General provisions (Chapters I–II, Articles 58–59) and Article 26
+   ============================================================ */
+const G = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.GBER.u}">Art. ${p}</a>`;
+const GR = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.GBER.u}">Recital ${p}</a>`;
+const GBER_UNITS = [
+{ id:"g-scope", title:"Architecture and scope", sub:"How exemption works, what is excluded, when it expires",
+  primer:`<p class="research-note">This course covers Commission Regulation (EU) No 651/2014 as consolidated on 1 July 2023. It applies until 31 December 2026 ${G("59")}. The Commission consulted on a draft new GBER from 25 February to 23 April 2026 and plans entry into force on 1 January 2027, so article numbers and conditions may change. Schemes exempted under this GBER stay exempted for a 6-month adjustment period after it expires ${G("58(4)")}.</p>
+  <p><b>How exemption works.</b> Aid schemes, individual aid granted under schemes, and ad hoc aid are compatible and exempt from notification if they meet <b>all</b> the conditions of Chapter I <b>and</b> the specific conditions for their category in Chapter III ${G("3")}. Chapter I holds the common provisions (Articles 1–9), Chapter II monitoring (Articles 10–12), Chapter III the categories (Article 13 onwards, including Article 26), and Chapter IV the final provisions (Articles 58–59).</p>
+  <p><b>In the EEA</b>, the GBER is the act referred to at point 1j of Annex XV to the EEA Agreement. For the EEA EFTA States, ESA takes the Commission's role, for example in receiving summary information and annual reports.</p>
+  <ul>
+   <li><b>Categories:</b> 16 categories in Article 1(1), points (a) to (p). Aid for research and development and innovation, including research infrastructures, is point (d) ${G("1(1)")}</li>
+   <li><b>Large schemes:</b> schemes under certain sections, including Section 4 (R&amp;D&amp;I), with an average annual State aid budget above EUR 150 million fall outside the GBER 6 months after entry into force, unless an evaluation plan is accepted ${G("1(2)(a)")}</li>
+   <li><b>Excluded aid:</b> export-related aid, and aid contingent on using domestic over imported goods ${G("1(2)(c)–(d)")}. Certain sectors are excluded, with exceptions ${G("1(3)")}</li>
+   <li><b>Deggendorf clause:</b> a scheme must <i>explicitly</i> exclude undertakings subject to an outstanding recovery order, and ad hoc aid to such undertakings is excluded ${G("1(4)(a)–(b)")}</li>
+   <li><b>Undertakings in difficulty</b> are excluded, with listed exceptions such as natural-disaster, start-up and regional operating aid schemes ${G("1(4)(c)")}. For a limited liability company (other than a young SME), the test includes more than half of its subscribed share capital lost through accumulated losses ${G("2(18)")}</li>
+   <li><b>Non-severable violations of Union law</b> are excluded: for example a headquarters requirement (though an establishment at the time of payment may be required), an obligation to use national goods or services, or restrictions on exploiting R&amp;D&amp;I results in other States ${G("1(5)")}</li>
+  </ul>`,
+  cards:[
+  {id:"ga1", type:"mc", q:"Under Article 3 GBER, which types of aid can be block-exempted?",
+   opts:["Aid schemes, individual aid under schemes, and ad hoc aid","Only aid schemes that were notified to the Commission in advance","Only individual aid awards below the de minimis ceiling","Aid schemes and guarantees, but never ad hoc aid"], a:0,
+   why:"Article 3 covers all three: aid schemes, individual aid granted under schemes, and ad hoc aid. Each is compatible and exempt from notification if it meets all the Chapter I conditions and the specific Chapter III conditions for its category.",
+   cite:[["GBER","Art. 3"]]},
+  {id:"ga2", type:"tf", q:"To be block-exempted, aid must meet both the common conditions in Chapter I and the specific conditions for its category in Chapter III.", a:true,
+   why:"Article 3 makes both cumulative. Article 26(1) repeats it for research infrastructures: the conditions 'laid down in this Article and in Chapter I' must be fulfilled.",
+   cite:[["GBER","Art. 3"],["GBER","Art. 26(1)"]]},
+  {id:"ga3", type:"match", q:"Match each chapter of the GBER with its content.",
+   pairs:[["Chapter I","Common provisions: scope, definitions, thresholds, incentive effect"],["Chapter II","Monitoring: withdrawal, reporting, record-keeping"],["Chapter III","Specific categories, such as Article 26"],["Chapter IV","Final provisions: transition and expiry"]],
+   why:"Chapter I (Articles 1–9) applies to every exempted measure. Chapter II (Articles 10–12) covers monitoring. Chapter III sets the conditions for each category. Chapter IV (Articles 58–59) deals with transition and the period of application.",
+   cite:[["GBER","Art. 3"],["GBER","Art. 59"]]},
+  {id:"ga4", type:"mc", q:"Until when does Regulation 651/2014 apply?",
+   opts:["31 December 2026","31 December 2023","30 June 2027","31 December 2030"], a:0,
+   why:"Article 59, as amended, says it applies until 31 December 2026. The Commission plans a new GBER from 1 January 2027, and under Article 58(4) schemes exempted under the old GBER stay exempted for a 6-month adjustment period.",
+   cite:[["GBER","Art. 59"],["GBER","Art. 58(4)"]]},
+  {id:"ga5", type:"tf", q:"When the GBER expires, existing block-exempted schemes lose their exemption on the same day.", a:false,
+   why:"Article 58(4) gives schemes exempted under the GBER a 6-month adjustment period after the end of its validity, giving States time to adapt them to the new rules.",
+   cite:[["GBER","Art. 58(4)"]]},
+  {id:"ga6", type:"mc", q:"Which aid falls outside the GBER under Article 1(2)?",
+   opts:["Aid directly linked to the quantities exported","Aid for research infrastructures in border regions","Aid granted to universities for their teaching","Aid that is paid out in several instalments"], a:0,
+   why:"Article 1(2)(c) excludes export-related aid: aid directly linked to the quantities exported, to a distribution network, or to other current costs of the export activity. Article 1(2)(d) also excludes aid contingent on using domestic over imported goods.",
+   cite:[["GBER","Art. 1(2)(c)–(d)"]]},
+  {id:"ga7", type:"tf", q:"A GBER scheme that does not explicitly exclude undertakings subject to an outstanding recovery order is still block-exempted, as long as no such undertaking actually receives aid.", a:false,
+   why:"Article 1(4)(a) looks at the scheme text: a scheme that does not explicitly exclude such undertakings is outside the GBER (with a few listed exceptions, such as natural-disaster schemes). What happens in practice does not cure the missing clause.",
+   cite:[["GBER","Art. 1(4)(a)"]]},
+  {id:"ga8", type:"mc", q:"A scheme requires beneficiaries to have their headquarters in the granting State. What follows under Article 1(5)?",
+   opts:["It is excluded: a non-severable violation of Union law","It is fine if the aid is below the notification threshold","It is fine as long as the beneficiary is an SME","It is excluded only for ad hoc aid, not for schemes"], a:0,
+   why:"Article 1(5)(a) excludes measures requiring a headquarters or predominant establishment in the granting State. Requiring an establishment or branch there at the moment the aid is paid is allowed.",
+   cite:[["GBER","Art. 1(5)"]]},
+  {id:"ga9", type:"tf", q:"Investment aid for a research infrastructure can be block-exempted even if the beneficiary is an undertaking in difficulty.", a:false,
+   why:"Article 1(4)(c) excludes aid to undertakings in difficulty. Its exceptions (such as natural-disaster, start-up and regional operating aid schemes) do not include research infrastructure aid.",
+   cite:[["GBER","Art. 1(4)(c)"]]},
+  {id:"ga10", type:"mc", q:"Under Article 2(18), when is a limited liability company (not a young SME) an undertaking in difficulty?",
+   opts:["When over half its share capital is lost to accumulated losses","When it has made a loss in any one of the last three years","When its turnover has fallen by more than half in one year","When it has received State aid at any point in the last decade"], a:0,
+   why:"Point (a) of Article 2(18): more than half of its subscribed share capital has disappeared through accumulated losses. Other limbs include collective insolvency proceedings, outstanding rescue or restructuring aid, and, for large firms, a high debt-to-equity ratio combined with weak EBITDA interest cover.",
+   cite:[["GBER","Art. 2(18)"]]},
+  {id:"ga11", type:"tf", q:"An R&D&I scheme (Section 4) with an average annual State aid budget above EUR 150 million falls outside the GBER six months after entry into force, unless an evaluation plan is accepted.", a:true,
+   why:"Article 1(2)(a) applies this to schemes under Sections 1 (except Article 15), 2 (except Articles 19c and 19d), 3, 4, 7 (except Article 44) and 10. The evaluation plan must be notified within 20 working days of the scheme's entry into force.",
+   cite:[["GBER","Art. 1(2)(a)"]]},
+  ]},
+
+{ id:"g-thresholds", title:"Thresholds and transparent aid", sub:"Article 4, Article 5 and how to measure the aid",
+  primer:`<ul>
+   <li><b>Notification thresholds:</b> the GBER does not apply to aid above the Article 4 thresholds. For research infrastructures the threshold is <b>EUR 35 million per infrastructure</b> ${G("4(1)(j)")}. For testing and experimentation infrastructures it is EUR 25 million ${G("4(1)(ja)")}</li>
+   <li><b>No artificial splitting:</b> thresholds must not be circumvented by artificially splitting schemes or projects ${G("4(2)")}</li>
+   <li><b>Transparent aid only:</b> the GBER applies only to aid whose gross grant equivalent can be calculated precisely ex ante, without a risk assessment ${G("5(1)")}. Examples: grants and interest rate subsidies; loans with the GGE calculated on the reference rate; guarantees using safe-harbour premiums or an approved methodology; tax advantages with a cap ensuring the threshold is not exceeded ${G("5(2)")}</li>
+   <li><b>Measuring the aid:</b> where aid is not a grant, the aid amount is its gross grant equivalent ${G("7(2)")}. 'Aid intensity' means the gross aid amount as a percentage of the eligible costs, before tax ${G("2(26)")}</li>
+  </ul>`,
+  cards:[
+  {id:"gb1", type:"mc", q:"What is the notification threshold for investment aid for research infrastructures?",
+   opts:["EUR 35 million per infrastructure","EUR 20 million per infrastructure","EUR 25 million per infrastructure","EUR 35 million per undertaking a year"], a:0,
+   why:"Article 4(1)(j): EUR 35 million per infrastructure. EUR 25 million is the threshold for testing and experimentation infrastructures under point (ja), a different category.",
+   cite:[["GBER","Art. 4(1)(j)"]]},
+  {id:"gb2", type:"tf", q:"The Article 4 thresholds can be respected by splitting one research infrastructure project into several smaller aid measures.", a:false,
+   why:"Article 4(2) forbids circumventing the thresholds by artificially splitting aid schemes or aid projects. One infrastructure project stays one project.",
+   cite:[["GBER","Art. 4(2)"]]},
+  {id:"gb3", type:"mc", q:"What does Article 5 mean by 'transparent aid'?",
+   opts:["Aid whose gross grant equivalent can be calculated exactly in advance","Aid that is published on a State aid website within six months","Aid granted through an open, transparent and non-discriminatory call","Aid that the beneficiary has disclosed in its annual accounts"], a:0,
+   why:"Article 5(1): aid for which the gross grant equivalent can be calculated precisely ex ante, without a risk assessment. Publication is a separate obligation under Article 9.",
+   cite:[["GBER","Art. 5(1)"]]},
+  {id:"gb4", type:"match", q:"Match each form of aid with the condition that makes it transparent.",
+   pairs:[["Grants and interest rate subsidies","Always transparent"],["Loans","GGE calculated on the reference rate"],["Guarantees","Safe-harbour premiums or an accepted methodology"],["Tax advantages","A cap ensuring the threshold is not exceeded"]],
+   why:"These are Article 5(2)(a) to (d). The point in each case is that the gross grant equivalent can be fixed in advance, so the thresholds and intensities can be checked.",
+   cite:[["GBER","Art. 5(2)"]]},
+  {id:"gb5", type:"tf", q:"Where aid is granted in a form other than a grant, the aid amount for GBER purposes is its gross grant equivalent.", a:true,
+   why:"Article 7(2). That is why transparency (Article 5) matters: without a reliable GGE, thresholds and intensities cannot be checked.",
+   cite:[["GBER","Art. 7(2)"]]},
+  {id:"gb6", type:"cloze", text:"'Aid intensity' means the [gross] aid amount expressed as a percentage of the [eligible] costs, before any deduction of tax or other charge.",
+   extra:["net","total","annual"],
+   why:"Article 2(26). Gross means before tax, so the same figure is used everywhere when comparing against the maximum intensities in Chapter III.",
+   cite:[["GBER","Art. 2(26)"]]},
+  {id:"gb7", type:"mc", q:"A loan is granted below the market rate. When is it transparent aid?",
+   opts:["When its GGE uses the reference rate at the time of the grant","When the loan is fully repaid within a period of ten years or less","When it is secured on the beneficiary's own fixed assets","When it is granted by a public development bank"], a:0,
+   why:"Article 5(2)(b): aid comprised in loans is transparent where the gross grant equivalent has been calculated on the basis of the reference rate prevailing at the time of the grant.",
+   cite:[["GBER","Art. 5(2)(b)"]]},
+  ]},
+
+{ id:"g-incentive", title:"Incentive effect", sub:"Article 6 and the start of works",
+  primer:`<ul>
+   <li><b>Basic rule:</b> the GBER applies only to aid with an incentive effect ${G("6(1)")}. Aid has one if the beneficiary submitted a <b>written application before work on the project starts</b>, containing at least: name and size; project description with start and end dates; location; list of costs; type of aid and amount of public funding needed ${G("6(2)")}</li>
+   <li><b>Start of works:</b> the earlier of the start of construction works or the first legally binding commitment to order equipment, or any other commitment that makes the investment irreversible. Buying land and preparatory works such as permits and feasibility studies are <i>not</i> start of works ${G("2(23)")}</li>
+   <li><b>Ad hoc aid to large enterprises:</b> before granting, the State must also verify documentation showing a material increase in the project's scope, the total amount spent, or the speed of completion (for regional investment aid, a counterfactual) ${G("6(3)")}</li>
+   <li><b>Tax measures:</b> deemed to have an incentive effect if they give a right to aid on objective criteria without further discretion, and were adopted and in force before work started ${G("6(4)")}</li>
+   <li><b>Exceptions:</b> Article 6(5) lists aid deemed to have, or not requiring, an incentive effect, for example aid for culture and heritage conservation under Article 53. Research infrastructure aid is <i>not</i> on the list ${G("6(5)")}</li>
+  </ul>`,
+  cards:[
+  {id:"gc1", type:"mc", q:"When does aid have an incentive effect under Article 6(2)?",
+   opts:["A written application was made before work on the project started","The authority decided to grant the aid before the project ended","The aid covers less than half the project's eligible costs","The beneficiary shows it would not have done the project at all"], a:0,
+   why:"For most aid the test is formal and timing-based: a written application before work starts, with the minimum content listed in Article 6(2). The counterfactual test only adds to this for ad hoc aid to large enterprises (Article 6(3)).",
+   cite:[["GBER","Art. 6(2)"]]},
+  {id:"gc2", type:"cloze", text:"The application must contain at least the undertaking's name and [size], a description of the project with its start and end dates, its [location], a list of project costs, and the type and amount of public funding needed.",
+   extra:["turnover","budget","owner"],
+   why:"Article 6(2)(a)–(e). The application fixes what the project is and when it starts, so the authority can check that work had not begun before the application.",
+   cite:[["GBER","Art. 6(2)"]]},
+  {id:"gc3", type:"tf", q:"For ad hoc aid to a large enterprise, a written application before work starts is enough to show an incentive effect.", a:false,
+   why:"Article 6(3) adds a second step: before granting, the State must verify documentation showing the aid will lead to a material increase in scope, total spending or speed of completion (or, for regional investment aid, that the project would not otherwise happen or be profitable in the area).",
+   cite:[["GBER","Art. 6(3)"]]},
+  {id:"gc4", type:"mc", q:"For non-regional ad hoc aid to a large enterprise, what must the State verify before granting?",
+   opts:["Material increase in scope, spending or speed due to the aid","That the project would be loss-making for it without the aid","That no competitor is active in the same EEA State at all","That the aid stays below 25% of the eligible project costs"], a:0,
+   why:"Article 6(3)(b): a material increase in the scope of the project, in the total amount spent on it, or in the speed of its completion, due to the aid. The State must check the beneficiary's documentation before granting.",
+   cite:[["GBER","Art. 6(3)(b)"]]},
+  {id:"gc5", type:"mc", q:"Which of these counts as 'start of works' under Article 2(23)?",
+   opts:["The first legally binding commitment to order equipment","Buying the land on which the new laboratory will be built","Obtaining the building permit for the infrastructure","Commissioning a feasibility study for the project"], a:0,
+   why:"Start of works is the earlier of the start of construction or the first legally binding commitment to order equipment (or any other commitment making the investment irreversible). Land purchases and preparatory works such as permits and feasibility studies do not count.",
+   cite:[["GBER","Art. 2(23)"]]},
+  {id:"gc6", type:"tf", q:"Buying land and obtaining permits before applying for aid destroys the incentive effect.", a:false,
+   why:"Article 2(23) expressly says that buying land and preparatory works such as obtaining permits and conducting feasibility studies are not start of works. Only irreversible commitments count.",
+   cite:[["GBER","Art. 2(23)"]]},
+  {id:"gc7", type:"mc", q:"Which aid is deemed to have an incentive effect under Article 6(5), so that no prior application is needed?",
+   opts:["Aid for culture and heritage conservation under Article 53","Investment aid for research infrastructures under Article 26","Ad hoc aid to large enterprises for innovation projects","Aid for process and organisational innovation"], a:0,
+   why:"Article 6(5)(h) covers culture and heritage aid meeting Article 53. Research infrastructure aid is not on the Article 6(5) list, so the written application before start of works is required.",
+   cite:[["GBER","Art. 6(5)"]]},
+  {id:"gc8", type:"tf", q:"Tax-advantage measures can have an incentive effect without individual applications if they give a right to aid on objective criteria and were in force before work started.", a:true,
+   why:"Article 6(4): the measure must establish a right to aid on objective criteria without further discretion, and must have been adopted and in force before work on the project started (with an exception for fiscal successor schemes).",
+   cite:[["GBER","Art. 6(4)"]]},
+  ]},
+
+{ id:"g-cumulation", title:"Intensity, costs and cumulation", sub:"Articles 7 and 8",
+  primer:`<ul>
+   <li><b>Gross figures:</b> all figures are taken before tax. VAT that is refundable under national law does not count. Eligible costs need documentary evidence that is clear, specific and contemporary ${G("7(1)")}</li>
+   <li><b>Discounting:</b> aid payable in the future or in instalments, and the eligible costs, are discounted to their value at the moment the aid is granted, using the discount rate applicable then ${G("7(3)")}</li>
+   <li><b>What counts:</b> the total State aid for the aided activity, project or undertaking is taken into account when checking thresholds and intensities ${G("8(1)")}</li>
+   <li><b>Centrally managed EU funding</b> (not under the State's control) is not counted as State aid, provided the total public funding for the same eligible costs does not exceed the most favourable EU funding rate ${G("8(2)")}</li>
+   <li><b>Cumulation:</b> with other State aid on <i>different</i> identifiable costs, freely; on the <i>same</i> costs, only up to the highest intensity or amount applicable under the GBER ${G("8(3)")}. With de minimis aid on the same costs, not if that would exceed the Chapter III intensity ${G("8(5)")}</li>
+  </ul>`,
+  cards:[
+  {id:"gd1", type:"tf", q:"VAT charged on eligible costs that is refundable under national tax law counts towards the eligible costs.", a:false,
+   why:"Article 7(1): figures are taken before tax, but refundable VAT is not taken into account when calculating aid intensity and eligible costs.",
+   cite:[["GBER","Art. 7(1)"]]},
+  {id:"gd2", type:"mc", q:"Aid is paid in instalments over five years. How is it valued under Article 7(3)?",
+   opts:["Discounted to its value at the moment the aid is granted","At its full nominal total, without discounting of any kind","At its value on the date the final instalment is paid","At the average value across all instalments"], a:0,
+   why:"Article 7(3): aid payable in the future, including in instalments, is discounted to its value when granted, and so are the eligible costs, using the discount rate applicable at the moment of grant.",
+   cite:[["GBER","Art. 7(3)"]]},
+  {id:"gd3", type:"tf", q:"Eligible costs must be supported by documentary evidence that is clear, specific and contemporary.", a:true,
+   why:"Article 7(1). This matters in practice for checking intensities later. Simplified cost options may be used where the operation is at least partly financed by an EU fund that allows them.",
+   cite:[["GBER","Art. 7(1)"]]},
+  {id:"gd4", type:"mc", q:"Two State aid measures fund the same eligible costs of one GBER project. When is that allowed?",
+   opts:["If the total stays within the highest applicable intensity","Never: the same costs can receive aid only once","Always, as long as each measure is itself GBER-compliant","Only if one of the two measures is centrally managed EU funding"], a:0,
+   why:"Article 8(3)(b): cumulation on partly or fully overlapping costs is allowed only if it does not exceed the highest aid intensity or aid amount applicable under the GBER. On different identifiable costs, cumulation is free (Article 8(3)(a)).",
+   cite:[["GBER","Art. 8(3)"]]},
+  {id:"gd5", type:"tf", q:"A Horizon Europe grant managed centrally by the EU counts as State aid when checking the GBER thresholds and intensities.", a:false,
+   why:"Article 8(2): EU funding that is centrally managed and not under the State's control is not counted. Only the State aid is checked, provided the total public funding for the same costs does not exceed the most favourable EU funding rate.",
+   cite:[["GBER","Art. 8(2)"]]},
+  {id:"gd6", type:"tf", q:"GBER aid may be cumulated with de minimis aid on the same eligible costs, as long as the result does not exceed the Chapter III aid intensity.", a:true,
+   why:"Article 8(5) prohibits cumulation with de minimis aid on the same costs only where it would push the aid intensity above the Chapter III maximum. Below that, it is allowed.",
+   cite:[["GBER","Art. 8(5)"]]},
+  {id:"gd7", type:"mc", q:"Under Article 8(1), what is counted when checking the Article 4 thresholds and maximum intensities?",
+   opts:["The total State aid for the activity, project or undertaking","Only the aid granted under that particular GBER measure","Only aid granted by the same granting authority","Only aid granted within the same calendar or financial year"], a:0,
+   why:"Article 8(1) looks at the total amount of State aid for the aided activity, project or undertaking, from whatever source, so that thresholds cannot be avoided by stacking measures.",
+   cite:[["GBER","Art. 8(1)"]]},
+  ]},
+
+{ id:"g-monitoring", title:"Publication, reporting and monitoring", sub:"Articles 9 to 12",
+  primer:`<ul>
+   <li><b>Publication:</b> on a comprehensive State aid website or the Commission's transparency award module: the summary information, the full text of the measure, and Annex III information on each individual award above <b>EUR 100 000</b> (EUR 500 000 for InvestEU financial products; EUR 10 000 for most primary agriculture and fisheries beneficiaries) ${G("9(1)")}</li>
+   <li><b>Timing:</b> award information within <b>6 months</b> of the grant (for tax aid, within 1 year of the tax declaration), kept available for at least <b>10 years</b> ${G("9(4)")}</li>
+   <li><b>Withdrawal:</b> if a State grants 'block-exempted' aid without meeting the conditions, the Commission may require some or all future measures to be notified ${G("10")}</li>
+   <li><b>Reporting:</b> summary information (Annex II format, with a link to the full text) within <b>20 working days</b> of the measure's entry into force, and an annual report ${G("11")}</li>
+   <li><b>Monitoring:</b> detailed records kept for <b>10 years</b> from the grant of the ad hoc aid or the last aid under the scheme; requested information supplied within <b>20 working days</b> or a longer period set in the request ${G("12")}</li>
+   <li>For the EEA EFTA States, these obligations run to ESA rather than the Commission.</li>
+  </ul>`,
+  cards:[
+  {id:"ge1", type:"mc", q:"As a general rule, individual awards above what amount must be published with the Annex III information (Article 9(1)(c))?",
+   opts:["EUR 100 000","EUR 500 000","EUR 10 000","EUR 200 000"], a:0,
+   why:"EUR 100 000 is the general rule. EUR 500 000 applies to aid in InvestEU financial products, and EUR 10 000 to beneficiaries in primary agricultural production or fisheries and aquaculture (other than those under Section 2a).",
+   cite:[["GBER","Art. 9(1)"]]},
+  {id:"ge2", type:"mc", q:"Within what time must individual award information be published under Article 9(4)?",
+   opts:["Within 6 months of the date the aid was granted","Within 20 working days of the grant of the aid","Within 12 months of the end of the aided project","Before the aid is paid out to the beneficiary"], a:0,
+   why:"Article 9(4): within 6 months from the date the aid was granted (for tax advantages, within 1 year from the date the tax declaration is due), and kept available for at least 10 years. The 20 working days belong to Article 11 summary information.",
+   cite:[["GBER","Art. 9(4)"]]},
+  {id:"ge3", type:"mc", q:"Within what time must summary information on a new GBER measure be transmitted under Article 11(1)(a)?",
+   opts:["20 working days from its entry into force","6 months from its entry into force","Before the measure enters into force","30 calendar days after the first award"], a:0,
+   why:"Article 11(1)(a): the summary information in the Annex II format, with a link to the full text, within 20 working days following the measure's entry into force. In the EEA EFTA States it goes to ESA.",
+   cite:[["GBER","Art. 11(1)"]]},
+  {id:"ge4", type:"tf", q:"Detailed records showing GBER compliance must be kept for 10 years from the date the ad hoc aid or the last aid under the scheme was granted.", a:true,
+   why:"Article 12(1). The records must contain the information and supporting documents needed to establish that all GBER conditions were met.",
+   cite:[["GBER","Art. 12(1)"]]},
+  {id:"ge5", type:"mc", q:"Under Article 10, what can the Commission (ESA, for the EEA EFTA States) do if a State grants 'block-exempted' aid without meeting the conditions?",
+   opts:["Require future measures to be notified instead","Fine the granting authority for each non-compliant award","Annul the national legal basis of the scheme itself","Suspend all EU funding to the State concerned"], a:0,
+   why:"Article 10: after hearing the State, a decision that all or some future measures that would otherwise be block-exempted must be notified. It can be limited to certain types of aid, beneficiaries or granting authorities.",
+   cite:[["GBER","Art. 10"]]},
+  {id:"ge6", type:"tf", q:"Under Article 12(3), information requested for monitoring must be provided within 20 working days of the request, or a longer period fixed in it.", a:true,
+   why:"Article 12(3). The request can cover anything needed to monitor the GBER's application, including the records kept under Article 12(1).",
+   cite:[["GBER","Art. 12(3)"]]},
+  {id:"ge7", type:"match", q:"Match each article with its obligation.",
+   pairs:[["Article 9","Publication on a State aid website or the transparency module"],["Article 10","Withdrawal of the benefit of the block exemption"],["Article 11","Summary information and annual reports"],["Article 12","Records kept for 10 years"]],
+   why:"Article 9 is about transparency to the public, Articles 11 and 12 about information to the supervisor, and Article 10 is the sanction when the conditions are not respected.",
+   cite:[["GBER","Art. 9–12"]]},
+  ]},
+
+{ id:"g-art26", title:"Article 26: research infrastructures", sub:"Investment aid for building or upgrading research infrastructures",
+  primer:`<p><b>Definition:</b> 'research infrastructure' means facilities, resources and related services used by the scientific community to conduct research: scientific equipment, knowledge-based resources such as collections and archives, ICT-based infrastructures such as computing and software, or any other entity of a unique nature essential to conduct research. They may be single-sited or distributed ${G("2(91)")}.</p>
+  <p><b>Economic and non-economic use</b> ${GR("49")}: public funding of costs linked to <i>non-economic</i> activities is not State aid. Only funding of the economic activities counts towards thresholds and intensities. If economic use is purely ancillary (same inputs, and at most 20% of the infrastructure's annual capacity), the funding may fall outside State aid rules altogether.</p>
+  <ul>
+   <li><b>Scope</b> ${G("26(1)")}: aid for the <b>construction or upgrade</b> of research infrastructures that <b>perform economic activities</b>, if the conditions of Article 26 <i>and</i> Chapter I are met</li>
+   <li><b>Separate accounts</b> ${G("26(2)")}: where there are economic and non-economic activities, financing, costs and revenues of each are accounted for separately, on consistently applied and objectively justifiable cost accounting principles</li>
+   <li><b>Market price</b> ${G("26(3)")}: the price for operating or using the infrastructure corresponds to a market price</li>
+   <li><b>Open access</b> ${G("26(4)")}: open to several users, on a transparent and non-discriminatory basis. Undertakings that financed <b>at least 10%</b> of the investment costs may get preferential access on more favourable terms, proportional to their contribution, with the conditions made public</li>
+   <li><b>Eligible costs</b> ${G("26(5)")}: investment costs in intangible and tangible assets (see ${G("2(29)")} and ${G("2(30)")})</li>
+   <li><b>Intensity</b> ${G("26(6)")}: up to <b>50%</b>; up to <b>60%</b> if at least two Member States provide the public funding, or the infrastructure is evaluated and selected at Union level</li>
+   <li><b>Claw-back</b> ${G("26(7)")}: where both economic and non-economic activities receive public funding, a monitoring and claw-back mechanism ensures the intensity is not exceeded if the economic share grows beyond what was envisaged</li>
+   <li><b>Threshold</b>: EUR 35 million per infrastructure ${G("4(1)(j)")}</li>
+  </ul>`,
+  cards:[
+  {id:"gf1", type:"mc", q:"What does Article 26(1) exempt?",
+   opts:["Aid to build or upgrade infrastructures with economic activities","Operating aid covering the running costs of research infrastructures","Aid for research projects carried out by users at an infrastructure","State funding of research infrastructures used purely non-economically"], a:0,
+   why:"Article 26 is investment aid: construction or upgrade of research infrastructures that perform economic activities. Funding of purely non-economic activities is not State aid at all (recital 49), and running costs are not covered.",
+   cite:[["GBER","Art. 26(1)"],["GBER","recital 49"]]},
+  {id:"gf2", type:"mc", q:"What is the basic maximum aid intensity under Article 26(6)?",
+   opts:["50% of the eligible costs","60% of the eligible costs","40% of the eligible costs","80% of the eligible costs"], a:0,
+   why:"50% is the basic ceiling. It can rise to 60% only in the two cases in the second sentence of Article 26(6): funding from at least two Member States, or selection at Union level.",
+   cite:[["GBER","Art. 26(6)"]]},
+  {id:"gf3", type:"mc", q:"When can the aid intensity for a research infrastructure rise to 60%?",
+   opts:["If two or more States fund it, or it is selected at Union level","If the infrastructure is owned and operated by a small enterprise","If the infrastructure is located in an assisted regional aid area","If more than half of its capacity is used for non-economic research"], a:0,
+   why:"Article 26(6): 'subject to at least two Member States providing the public funding, or for a research infrastructure evaluated and selected at Union level'. There is no SME or regional bonus under Article 26.",
+   cite:[["GBER","Art. 26(6)"]]},
+  {id:"gf4", type:"tf", q:"Where a research infrastructure has both economic and non-economic activities, the financing, costs and revenues of each must be accounted for separately.", a:true,
+   why:"Article 26(2), on consistently applied and objectively justifiable cost accounting principles. Without separation, nobody can show that public money for non-economic research is not subsidising the economic side.",
+   cite:[["GBER","Art. 26(2)"]]},
+  {id:"gf5", type:"cloze", text:"The [price] charged for the operation or use of the infrastructure shall correspond to a [market] price.",
+   extra:["cost","reduced","regulated"],
+   why:"Article 26(3). Charging market prices to users stops the aid from passing on to them as a further advantage.",
+   cite:[["GBER","Art. 26(3)"]]},
+  {id:"gf6", type:"mc", q:"Who may get preferential access to an aided research infrastructure on more favourable terms?",
+   opts:["Undertakings funding at least 10% of the investment costs","The university or institute that hosts the infrastructure","Any SME established in the Member State granting the aid","Users committing to use it for at least five years in a row"], a:0,
+   why:"Article 26(4): undertakings that financed at least 10% of the investment costs. The access must be proportional to their contribution, and the conditions must be made publicly available, to avoid overcompensation.",
+   cite:[["GBER","Art. 26(4)"]]},
+  {id:"gf7", type:"tf", q:"Preferential access must be proportional to the undertaking's contribution to the investment costs, and its conditions must be made public.", a:true,
+   why:"Article 26(4), 'in order to avoid overcompensation'. A 15% contributor cannot get the run of the facility.",
+   cite:[["GBER","Art. 26(4)"]]},
+  {id:"gf8", type:"tf", q:"Access to an aided research infrastructure may be limited to a single user, provided that user pays a market price.", a:false,
+   why:"Article 26(4) requires access to be open to several users, on a transparent and non-discriminatory basis. Market pricing (Article 26(3)) is a separate, additional condition.",
+   cite:[["GBER","Art. 26(4)"]]},
+  {id:"gf9", type:"mc", q:"What are the eligible costs under Article 26(5)?",
+   opts:["Investment costs in intangible and tangible assets","Operating costs for the first five years","Salaries of researchers using the infrastructure","Costs of research projects run at the infrastructure"], a:0,
+   why:"Only investment costs, in tangible assets (land, buildings, plant, machinery and equipment) and intangible assets (such as patents, licences and know-how). See Article 2(29) and (30).",
+   cite:[["GBER","Art. 26(5)"],["GBER","Art. 2(29)–(30)"]]},
+  {id:"gf10", type:"mc", q:"Why does Article 26(7) require a monitoring and claw-back mechanism?",
+   opts:["So the intensity isn't exceeded if economic use grows beyond plan","So that any unused aid is returned at the end of each year","So that the prices charged to users keep up with inflation","So that the infrastructure is closed down if it keeps making losses"], a:0,
+   why:"The aid is sized on the economic share expected when it is granted. If the economic share then grows, more of the public funding becomes aid, so the mechanism recovers the excess to keep within the applicable intensity.",
+   cite:[["GBER","Art. 26(7)"]]},
+  {id:"gf11", type:"tf", q:"Under recital 49, funding of a mainly non-economic research infrastructure may fall outside State aid rules entirely if economic use is purely ancillary, for example at most 20% of annual capacity.", a:true,
+   why:"Recital 49: the economic use must be directly related to and necessary for the operation of the infrastructure (or intrinsically linked to its main non-economic use), consume the same inputs, and take at most 20% of overall annual capacity.",
+   cite:[["GBER","recital 49"]]},
+  {id:"gf12", type:"match", q:"Match each paragraph of Article 26 with its condition.",
+   pairs:[["Article 26(2)","Separate accounts for economic and non-economic activities"],["Article 26(3)","Market price for use of the infrastructure"],["Article 26(4)","Open, transparent and non-discriminatory access"],["Article 26(7)","Monitoring and claw-back mechanism"]],
+   why:"Together these keep the aid where it belongs: separate accounts show which money is aid, market prices and open access stop it passing to users, and claw-back guards against later drift into economic use.",
+   cite:[["GBER","Art. 26"]]},
+  {id:"gf13", type:"tf", q:"Because Article 26 is a Chapter III provision, the Chapter I conditions such as the incentive effect do not apply to it.", a:false,
+   why:"Article 26(1) itself requires the conditions 'laid down in this Article and in Chapter I' to be fulfilled, so the written application before start of works, the EUR 35 million threshold, transparency and cumulation rules all apply.",
+   cite:[["GBER","Art. 26(1)"],["GBER","Art. 3"]]},
+  {id:"gf14", type:"mc", q:"A research infrastructure will use 75% of its capacity for non-economic research and 25% for economic activities. Under recital 49, which public funding falls under State aid rules?",
+   opts:["Only the part covering costs of the economic activities","All of the funding, because economic use exceeds 20%","None of it, because non-economic use clearly dominates","Only the part of the funding above EUR 35 million"], a:0,
+   why:"Funding of non-economic costs is not aid. At 25%, economic use is above the 20% 'ancillary' limit, so the funding of the economic part is within State aid rules and counts towards the thresholds and intensities.",
+   cite:[["GBER","recital 49"]]},
+  {id:"gf15", type:"tf", q:"Under Article 2(91), a research infrastructure may be 'single-sited' or 'distributed', meaning an organised network of resources.", a:true,
+   why:"Article 2(91), following the ERIC Regulation's definition. A distributed infrastructure spread across several sites can still be one research infrastructure.",
+   cite:[["GBER","Art. 2(91)"]]},
+  ]},
+];
+
+const GBER_LABS = [
+{ id:"g-imaging", title:"The university imaging centre", pattern:"Article 26 · Chapter I",
+  intro:"A university builds a new imaging centre for EUR 24 million. It will mainly serve the university's own research, but will also sell imaging services to companies. The ministry plans a grant under the GBER.",
+  facts:[
+   {t:"The grant covers 50% of the eligible investment costs.", b:"for", why:"Within the basic maximum intensity of 50% in Article 26(6).", cite:[["GBER","Art. 26(6)"]]},
+   {t:"The aid amounts to EUR 12 million.", b:"for", why:"Below the EUR 35 million notification threshold per research infrastructure.", cite:[["GBER","Art. 4(1)(j)"]]},
+   {t:"The university applied in writing three months before ordering the microscopes.", b:"for", why:"The application came before the first legally binding commitment to order equipment, which is the start of works. The incentive effect is met.", cite:[["GBER","Art. 6(2)"],["GBER","Art. 2(23)"]]},
+   {t:"A pharma company that paid 15% of the investment costs gets priority booking in proportion to its share, under published conditions.", b:"for", why:"Allowed: at least 10% of the investment costs, access proportional to the contribution, and conditions made public.", cite:[["GBER","Art. 26(4)"]]},
+   {t:"Companies pay the same rates as comparable private facilities charge.", b:"for", why:"The price charged for using the infrastructure corresponds to a market price, so the aid does not pass on to the companies using it.", cite:[["GBER","Art. 26(3)"]]},
+   {t:"The centre will also be used for the university's own non-economic research.", b:"neutral", why:"Mixed use is allowed. It triggers the duties to keep separate accounts and to have a claw-back mechanism, but is not a problem in itself.", cite:[["GBER","Art. 26(2)"],["GBER","recital 49"]]},
+   {t:"The grant agreement has no mechanism to recover aid if commercial use grows beyond the plan.", b:"against", why:"With public funding for both economic and non-economic activities, a monitoring and claw-back mechanism is mandatory.", cite:[["GBER","Art. 26(7)"]]},
+  ],
+  verdicts:["Not yet exempt: the claw-back mechanism is missing","Exempt: the intensity and threshold are respected","Not exempt: preferential access is never allowed"], a:0,
+  vwhy:"Every condition is met except Article 26(7). Add a monitoring and claw-back mechanism to the grant agreement (and make sure the accounts are separated under Article 26(2)), and the grant can be block-exempted.",
+  vcite:[["GBER","Art. 26(2)"],["GBER","Art. 26(7)"]]},
+
+{ id:"g-early", title:"The early order", pattern:"Article 6 · Article 2(23) · Article 8",
+  intro:"A research institute wants GBER aid to upgrade its particle detector facility, which it rents out to companies part of the time. The ministry's call opened in February.",
+  facts:[
+   {t:"The institute signed a binding order for the main detector in January.", b:"against", why:"A legally binding commitment to order equipment is the start of works.", cite:[["GBER","Art. 2(23)"]]},
+   {t:"It submitted its written aid application in March.", b:"against", why:"The application came after work started, so there is no incentive effect.", cite:[["GBER","Art. 6(2)"]]},
+   {t:"It had bought the site and obtained a building permit back in 2025.", b:"neutral", why:"Buying land and obtaining permits are not start of works, so these steps did not harm the incentive effect.", cite:[["GBER","Art. 2(23)"]]},
+   {t:"The aid would be a direct grant.", b:"for", why:"Grants are transparent aid, so the aid amount can be calculated in advance. That condition is met, but it cannot cure the timing problem.", cite:[["GBER","Art. 5(2)(a)"]]},
+   {t:"The project also has a Horizon Europe grant managed centrally by the EU.", b:"neutral", why:"Centrally managed EU funding is not counted as State aid for the thresholds and intensities, provided total public funding stays within the most favourable EU funding rate.", cite:[["GBER","Art. 8(2)"]]},
+  ],
+  verdicts:["Not exempt: work started before the written application","Exempt: buying land is not start of works, so timing is fine","Exempt: a direct grant is always transparent aid"], a:0,
+  vwhy:"The January order was the start of works, and the March application came too late. Research infrastructure aid is not on the Article 6(5) list of exceptions, so without an incentive effect the GBER cannot be used. The aid would have to be notified, or the project redesigned.",
+  vcite:[["GBER","Art. 6(2)"],["GBER","Art. 2(23)"],["GBER","Art. 6(5)"]]},
+];
+
+const GBER_EXPLAINS = [
+{ id:"gx1", title:"The Article 26 checklist",
+  q:"A ministry plans a EUR 20 million grant for a new research infrastructure that will also sell measurement services to companies. List what must be checked for the grant to be block-exempted under Article 26 and Chapter I.",
+  model:"First, scope: Article 26 covers construction or upgrade of research infrastructures performing economic activities (Art. 26(1)), and the Chapter I exclusions must not apply. The scheme or grant must exclude undertakings with outstanding recovery orders (Art. 1(4)(a)–(b)), the beneficiary must not be in difficulty (Art. 1(4)(c)), and there must be no non-severable breach of Union law (Art. 1(5)). The aid must stay below EUR 35 million per infrastructure (Art. 4(1)(j)), without artificial splitting (Art. 4(2)), and be transparent (Art. 5). It needs an incentive effect: a written application before the start of works, meaning before construction or the first binding equipment order (Art. 6(2); Art. 2(23)). Eligible costs are investment costs in tangible and intangible assets (Art. 26(5)). The intensity is at most 50%, or 60% with funding from at least two States or selection at Union level (Art. 26(6)), taking cumulation into account (Art. 8). With mixed use there must be separate accounts (Art. 26(2)) and a monitoring and claw-back mechanism (Art. 26(7)). Prices for use must be market prices (Art. 26(3)), and access open, transparent and non-discriminatory, with preferential access only for contributors of at least 10%, proportional and public (Art. 26(4)). Finally, publication (Art. 9), summary information within 20 working days (Art. 11) and records for 10 years (Art. 12).",
+  points:["Scope: construction or upgrade, with economic activities (Art. 26(1))","Chapter I exclusions: recovery orders, undertakings in difficulty, Art. 1(5)","EUR 35m threshold, no artificial splitting (Art. 4(1)(j), 4(2))","Incentive effect: written application before start of works (Art. 6(2), 2(23))","Eligible costs and intensity 50%/60%, with cumulation (Art. 26(5)–(6), 8)","Separate accounts and claw-back for mixed use (Art. 26(2), 26(7))","Market price and open access; preferential access only at 10%+ (Art. 26(3)–(4))","Publication, summary information and records (Art. 9, 11, 12)"]},
+{ id:"gx2", title:"Economic and non-economic use",
+  q:"Explain how the split between economic and non-economic activities works for an aided research infrastructure, from recital 49 to Article 26(2) and (7).",
+  model:"Public funding of the costs linked to a research infrastructure's non-economic activities is not State aid; State aid rules cover only the funding of its economic activities, and only that part counts towards the notification threshold and the maximum intensity (recital 49). If the economic use is purely ancillary, meaning directly related to and necessary for the operation of the infrastructure or intrinsically linked to its main non-economic use, consuming the same inputs, and taking at most 20% of its overall annual capacity, the funding may fall outside State aid rules altogether (recital 49). Where the infrastructure pursues both kinds of activity, the financing, costs and revenues of each must be accounted for separately on consistently applied and objectively justifiable cost accounting principles (Art. 26(2)). Because the aid is sized on the economic share expected at the time of granting, a monitoring and claw-back mechanism must ensure that the applicable intensity is not exceeded if the economic share grows (Art. 26(7)).",
+  points:["Funding of non-economic activities is not State aid (recital 49)","Only the economic part counts for thresholds and intensity (recital 49)","Ancillary economic use: same inputs, linked to the main use (recital 49)","Ancillary limit: at most 20% of annual capacity (recital 49)","Separate accounts on consistent, justifiable principles (Art. 26(2))","Claw-back if the economic share grows beyond plan (Art. 26(7))"]},
+];
+
+const COURSES = {
+  imp:{title:"Imputability Trainer", sub:"Article 61(1) EEA: is the measure the State's?", mark:"¶", short:"Imputability",
+    labHead:"Apply the indicators to facts",
+    labIntro:"Each scenario is fictional but built on the pattern of a real judgment. Sort every fact: does it support imputability, point against it, or is it not decisive on its own? Then give your verdict.",
+    gradeTopic:"the IMPUTABILITY condition of Article 61(1) EEA / Article 107(1) TFEU",
+    gradeTraps:"for example treating ownership as sufficient, requiring proof of instructions, or confusing imputability with State resources"},
+  gber:{title:"GBER Trainer", sub:"General provisions and Article 26: research infrastructures", mark:"§", short:"GBER",
+    labHead:"Check a measure against the GBER",
+    labIntro:"Fictional grants to test against Regulation 651/2014. Sort every fact: does it support block exemption, count against it, or is it not decisive on its own? Then give your verdict.",
+    gradeTopic:"block exemption under the General Block Exemption Regulation (Commission Regulation (EU) No 651/2014, as consolidated on 1 July 2023), in particular Chapter I and Article 26 on research infrastructures",
+    gradeTraps:"for example wrong thresholds or intensities, treating land purchase or permits as start of works, ignoring Chapter I, or assuming funding of non-economic activities is aid"},
+};
+let UNITS = IMP_UNITS, LABS = IMP_LABS, EXPLAINS = IMP_EXPLAINS;
 
 /* ============================================================
    STATE + PERSISTENCE
@@ -1242,8 +1582,8 @@ const LADDER = LADDER_RAW.map((c, lvl) => {
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
 const LS_KEY = "imputability-trainer-v1";
-const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{done:[], tries:{}}, updatedAt:0};
-const ALL_CARDS = [...UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards])];
+const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{done:[], tries:{}}, course:"imp", updatedAt:0};
+const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
 const CARD = Object.fromEntries([...ALL_CARDS, ...LADDER.map(c => c.brief)].map(c => [c.id, c]));
 
 /* Fuller explanations: every answer says why it is right, in context. */
@@ -1314,7 +1654,7 @@ const LAB_WHY_FIX = {
  "chp:1": "Who pays decides whether State resources are used, not whether the State adopted the measure. For imputability this fact is neutral."
 };
 LABS.forEach(l => l.facts.forEach((f, i) => { const w = LAB_WHY_FIX[l.id + ":" + i]; if(w) f.why = w; }));
-const UNIT_TITLE = Object.fromEntries([...UNITS.map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
+const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
 
 function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
 function loadLocal(){ try{ const s = localStorage.getItem(LS_KEY); return s ? Object.assign(fresh(), JSON.parse(s)) : null; }catch(e){ return null; } }
@@ -1351,7 +1691,7 @@ async function initRemote(){
     dbRef = ref;
     if(snap.exists){
       const r = JSON.parse(JSON.stringify(snap.data()));
-      if((r.updatedAt || 0) > (S.updatedAt || 0)){ S = Object.assign(fresh(), r); saveLocal(); if(view !== "lesson") render(); }
+      if((r.updatedAt || 0) > (S.updatedAt || 0)){ S = Object.assign(fresh(), r); applyCourse(); saveLocal(); if(view !== "lesson") render(); }
       else if((S.updatedAt || 0) > (r.updatedAt || 0)) queueSave();
     } else if(S.updatedAt) queueSave();
     setSync("cloud");
@@ -1396,7 +1736,18 @@ function ladderDone(){
 function ladderPassed(){ return ladderDone().size; }
 function currentLevel(){ const d = ladderDone(); const i = LADDER.findIndex(c => !d.has(c.id)); return i < 0 ? LADDER.length : i; }
 function inMix(c){ return c.unit !== "ladder" || ladderDone().has(LADDER[c.lvl].id); }
-function mixCards(){ return ALL_CARDS.filter(inMix); }
+function mixCards(){ return ALL_CARDS.filter(c => c.course === curCourse() && inMix(c)); }
+function curCourse(){ return S.course === "gber" ? "gber" : "imp"; }
+function courseCards(){ return ALL_CARDS.filter(c => c.course === curCourse()); }
+function applyCourse(){
+  const g = curCourse() === "gber";
+  UNITS = g ? GBER_UNITS : IMP_UNITS; LABS = g ? GBER_LABS : IMP_LABS; EXPLAINS = g ? GBER_EXPLAINS : IMP_EXPLAINS;
+}
+function setCourse(c){
+  if(curCourse() === c) return;
+  S.course = c; applyCourse(); touch();
+  noteUnit = null; LAB = null; EXP = null; view = "home"; render(); window.scrollTo(0, 0);
+}
 function dueCards(){ const now = Date.now(); return mixCards().filter(c => { const r = rec(c.id); return r && r.due <= now; }); }
 function ladderMastery(){ const cs = LADDER.flatMap(c => c.cards); return Math.round(100 * cs.reduce((a, c) => a + Math.min((rec(c.id) || {box:0}).box, 5), 0) / (cs.length * 5)); }
 function ladderMix(n = 12){
@@ -1450,7 +1801,7 @@ function h(tag, props, ...kids){
   for(const k of kids.flat(Infinity)){ if(k == null || k === false) continue; el.append(k instanceof Node ? k : document.createTextNode(String(k))); }
   return el;
 }
-function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? " ¶" + p : "")))); }
+function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? (/^(Art|recital)/.test(p) ? " " + p : " ¶" + p) : "")))); }
 const ICON = {
   flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2C17.6 10.7 19 13 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.5 9.5 8 12 2z"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
@@ -1477,7 +1828,9 @@ function go(v){ view = v; LAB = null; EXP = null; render(); window.scrollTo(0, 0
 function topBar(){
   const s = liveStreak();
   return h("header", {class:"top"},
-    h("div", {class:"brand"}, h("div", {class:"mark", "aria-hidden":"true"}, "¶"), h("div", null, h("h1", null, "Imputability Trainer"), h("small", null, "Article 61(1) EEA: is the measure the State's?"))),
+    h("div", {class:"brand"}, h("div", {class:"mark", "aria-hidden":"true"}, COURSES[curCourse()].mark), h("div", null, h("h1", null, COURSES[curCourse()].title), h("small", null, COURSES[curCourse()].sub))),
+    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber"].map(k =>
+      h("button", {"aria-pressed": curCourse() === k ? "true" : "false", onclick:() => setCourse(k)}, COURSES[k].short))),
     h("div", {class:"stat flame", title:"Day streak", html:ICON.flame + `<span>${s}</span><span class="lbl">day${s === 1 ? "" : "s"}</span>`}),
     h("div", {class:"stat", title:"XP today", style:"color:var(--accent)", html:ICON.bolt + `<span>${todayXp()}</span><span class="lbl">/ ${S.goal} XP</span>`})
   );
@@ -1513,7 +1866,7 @@ function homeView(){
 
   const units = h("section", {class:"units", "aria-label":"Units"}, UNITS.map((u, i) => {
     const m = unitMastery(u);
-    const n = i === 0 ? 1 : i + 2;
+    const n = (curCourse() === "gber" || i === 0) ? i + 1 : i + 2;
     const el = h("div", {class:"card unit" + (u === next ? " next" : "") + (m >= 80 ? " mastered" : "")},
       h("div", {class:"num"}, String(n).padStart(2, "0")),
       h("div", {style:"min-width:0"},
@@ -1524,7 +1877,7 @@ function homeView(){
       h("div", {class:"acts"},
         h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise"),
         h("button", {class:"btn small ghost", onclick:() => { noteUnit = u.id; go("notes"); }}, "Notes")));
-    return i === 0 ? [el, ladderCard()] : el;
+    return i === 0 && curCourse() === "imp" ? [el, ladderCard()] : el;
   }));
 
   const tiles = h("section", {class:"tiles"},
@@ -1588,9 +1941,9 @@ function ladderView(){
 /* ---------- review ---------- */
 function reviewView(){
   const due = dueCards();
-  const seen = ALL_CARDS.filter(c => rec(c.id)).length;
+  const seen = mixCards().filter(c => rec(c.id)).length;
   const now = Date.now();
-  const upcoming = ALL_CARDS.filter(c => rec(c.id) && rec(c.id).due > now).sort((a, b) => rec(a.id).due - rec(b.id).due)[0];
+  const upcoming = mixCards().filter(c => rec(c.id) && rec(c.id).due > now).sort((a, b) => rec(a.id).due - rec(b.id).due)[0];
   return h("main", {class:"stack"},
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Spaced review"),
@@ -1901,8 +2254,8 @@ function labView(){
   return h("main", {class:"stack"},
     h("section", {class:"card stack", style:"gap:6px"},
       h("div", {class:"eyebrow"}, "Case Lab"),
-      h("h2", null, "Apply the indicators to facts"),
-      h("p", {class:"muted", style:"margin:0"}, "Each scenario is fictional but built on the pattern of a real judgment. Sort every fact: does it support imputability, point against it, or is it not decisive on its own? Then give your verdict.")),
+      h("h2", null, COURSES[curCourse()].labHead),
+      h("p", {class:"muted", style:"margin:0"}, COURSES[curCourse()].labIntro)),
     LABS.map(s => {
       const best = S.labs[s.id];
       return h("button", {class:"card tile", onclick:() => { LAB = {s, picks:{}, verdict:null, checked:false}; render(); window.scrollTo(0, 0); }},
@@ -2013,7 +2366,7 @@ function saveExplain(x, score){
 async function gradeWithClaude(){
   const {x} = EXP; if(!sampleFn) return;
   EXP.busy = true; EXP.error = null; render();
-  const prompt = `You are a strict but fair examiner in EU/EEA State aid law, grading a short written answer by a State aid case handler on the IMPUTABILITY condition of Article 61(1) EEA / Article 107(1) TFEU.
+  const prompt = `You are a strict but fair examiner in EU/EEA State aid law, grading a short written answer by a State aid case handler on ${COURSES[curCourse()].gradeTopic}.
 
 QUESTION:
 ${x.q}
@@ -2029,7 +2382,7 @@ CANDIDATE'S ANSWER:
 ${EXP.text.slice(0, 6000)}
 """
 
-Grade the candidate's answer. A key point counts as covered if the substance is there, even in different words; case names and paragraph numbers are a bonus, not required. Flag any statement that is legally wrong or misleading (for example treating ownership as sufficient, requiring proof of instructions, or confusing imputability with State resources). Ignore spelling.
+Grade the candidate's answer. A key point counts as covered if the substance is there, even in different words; case names and paragraph numbers are a bonus, not required. Flag any statement that is legally wrong or misleading (${COURSES[curCourse()].gradeTraps}). Ignore spelling.
 
 Reply with ONLY this JSON object:
 {"score": <integer 0-100 reflecting coverage and accuracy>, "covered": [<indices of key points covered>], "errors": [<short strings, each a legal error or imprecision to correct; empty if none>], "feedback": "<2-3 sentences of specific, encouraging feedback on what to add or fix>"}`;
@@ -2076,14 +2429,14 @@ function notesView(){
   const sel = noteUnit;
   return h("main", {class:"stack notes"},
     h("nav", {class:"chips", "aria-label":"Units"}, UNITS.map(u => h("button", {class:"chip", style: sel === u.id ? "background:var(--accent);color:var(--accent-ink)" : null, onclick:() => { noteUnit = u.id; render(); document.getElementById("n-" + u.id)?.scrollIntoView({behavior:"smooth"}); }}, u.title)),
-      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, "Case deck")),
+      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, curCourse() === "gber" ? "Key numbers" : "Case deck")),
     h("p", {class:"muted", style:"margin:0"}, "Tip: try a unit's questions before reading its notes. Guessing first, then reading, beats reading first (the pretesting effect)."),
     UNITS.map((u, i) => h("section", {class:"card", id:"n-" + u.id},
-      h("div", {class:"eyebrow"}, "Unit " + String(i === 0 ? 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
+      h("div", {class:"eyebrow"}, "Unit " + String((curCourse() === "gber" || i === 0) ? i + 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
       h("h3", null, u.title),
       h("div", {html:u.primer}),
       h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise this unit"))),
-    h("section", {class:"card", id:"n-deck"},
+    curCourse() === "gber" ? gberKeyNumbers() : h("section", {class:"card", id:"n-deck"},
       h("div", {class:"eyebrow"}, "Case deck"),
       h("h3", null, "The cases, one line each"),
       h("p", {class:"muted", style:"margin:0 0 8px"}, "To learn the cases properly, names included, climb the ", h("button", {class:"chip", onclick:() => go("ladder")}, "Case Ladder"), " one level at a time."),
@@ -2093,31 +2446,54 @@ function notesView(){
       h("p", {class:"muted", style:"font-size:.85rem"}, "NoA references are to ESA's Guidelines on the notion of State aid (Decision 3/17/COL), which follow the Commission Notice's numbering for the imputability section. Each chip links to the official text.")));
 }
 
+function gberKeyNumbers(){
+  const rows = [
+    ["EUR 35 million", "Notification threshold per research infrastructure", "Art. 4(1)(j)"],
+    ["50% / 60%", "Max. intensity; 60% if two or more States fund it or it is selected at Union level", "Art. 26(6)"],
+    ["10%", "Share of investment costs needed for preferential access", "Art. 26(4)"],
+    ["20%", "Ancillary economic use: max. share of annual capacity (recital 49)", "recital 49"],
+    ["EUR 150 million", "Average annual budget above which certain schemes (incl. R&D&I) need an evaluation plan", "Art. 1(2)(a)"],
+    ["EUR 100 000", "Individual awards above this are published (general rule)", "Art. 9(1)(c)"],
+    ["6 months", "To publish award information after the grant", "Art. 9(4)"],
+    ["20 working days", "To send summary information after a measure enters into force", "Art. 11(1)(a)"],
+    ["10 years", "To keep records after the last aid under a scheme", "Art. 12(1)"],
+    ["31 December 2026", "End of application of Regulation 651/2014", "Art. 59"],
+    ["6 months", "Adjustment period for exempted schemes after expiry", "Art. 58(4)"],
+  ];
+  return h("section", {class:"card", id:"n-deck"},
+    h("div", {class:"eyebrow"}, "Key numbers"),
+    h("h3", null, "The GBER numbers to know"),
+    h("div", {class:"tablewrap"}, h("table", null,
+      h("thead", null, h("tr", null, h("th", null, "Number"), h("th", null, "What it is"), h("th", null, "Source"))),
+      h("tbody", null, rows.map(([n, t, a]) => h("tr", null, h("td", null, h("b", null, n)), h("td", null, t), h("td", null, chips([["GBER", a]]))))))),
+    h("p", {class:"muted", style:"font-size:.85rem"}, "Regulation 651/2014 as consolidated on 1 July 2023. A new GBER is planned from 1 January 2027; check the new text once it is adopted."));
+}
+
 /* ============================================================
    PROGRESS
    ============================================================ */
 function progressView(){
-  const seen = ALL_CARDS.filter(c => rec(c.id));
+  const CC = courseCards(); const seen = CC.filter(c => rec(c.id));
   const mastered = seen.filter(c => rec(c.id).box >= 4).length;
-  const boxCounts = [0, 0, 0, 0, 0, 0, 0]; ALL_CARDS.forEach(c => boxCounts[(rec(c.id) || {box:0}).box]++);
+  const boxCounts = [0, 0, 0, 0, 0, 0, 0]; CC.forEach(c => boxCounts[(rec(c.id) || {box:0}).box]++);
   const maxB = Math.max(1, ...boxCounts);
   const leeches = seen.filter(c => rec(c.id).wrong >= 2 && inMix(c)).sort((a, b) => rec(b.id).wrong - rec(a.id).wrong).slice(0, 8);
   const labels = ["new", "1d", "3d", "7d", "14d", "30d", "60d"];
   let resetArmed = false;
   const resetBtn = h("button", {class:"btn ghost small", onclick:() => {
     if(!resetArmed){ resetArmed = true; resetBtn.textContent = "Tap again to erase all progress"; resetBtn.classList.add("badb"); setTimeout(() => { resetArmed = false; resetBtn.textContent = "Reset progress"; resetBtn.classList.remove("badb"); }, 4000); return; }
-    S = fresh(); touch(); toast("Progress reset"); render();
+    S = fresh(); applyCourse(); touch(); toast("Progress reset"); render();
   }}, "Reset progress");
   return h("main", {class:"stack"},
     h("div", {class:"statgrid"},
       h("div", null, h("b", null, S.xp), h("span", null, "total XP")),
       h("div", null, h("b", null, liveStreak()), h("span", null, "day streak")),
-      h("div", null, h("b", null, `${seen.length}/${ALL_CARDS.length}`), h("span", null, "cards seen")),
+      h("div", null, h("b", null, `${seen.length}/${CC.length}`), h("span", null, "cards seen")),
       h("div", null, h("b", null, mastered), h("span", null, "cards at 14d+"))),
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Mastery by unit"),
       UNITS.map(u => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, u.title), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, unitMastery(u) + "%")), h("div", {class:"bar"}, h("i", {style:`width:${unitMastery(u)}%`})))),
-      h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, `Case Ladder (${ladderPassed()}/${LADDER.length} cases unlocked)`), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, ladderMastery() + "%")), h("div", {class:"bar gold"}, h("i", {style:`width:${ladderMastery()}%`})))),
+      curCourse() === "gber" ? null : h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, `Case Ladder (${ladderPassed()}/${LADDER.length} cases unlocked)`), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, ladderMastery() + "%")), h("div", {class:"bar gold"}, h("i", {style:`width:${ladderMastery()}%`})))),
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Cards by review interval"),
       h("div", {class:"boxes", role:"img", "aria-label":"Number of cards in each review interval"}, boxCounts.map((n, i) => h("div", null, h("em", null, n), h("i", {style:`height:${Math.round(80 * n / maxB)}%`}), h("span", null, labels[i]))))),
@@ -2136,6 +2512,7 @@ function progressView(){
 /* ============================================================
    BOOT
    ============================================================ */
+applyCourse();
 render();
 initRemote();
 </script>
