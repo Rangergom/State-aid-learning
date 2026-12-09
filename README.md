@@ -31,6 +31,23 @@ The same app has a second course, reached with the **Imputability / GBER** switc
 
 Regulation 651/2014 applies until 31 December 2026 (Art. 59). The Commission consulted on a draft new GBER (25 February to 23 April 2026) and plans entry into force on 1 January 2027, so the content will need updating once the new text is adopted.
 
+## Air Transport Trainer
+
+A third course, **Air transport** in the header switch, teaches the Commission services' 2026 draft *Guidelines on State aid to the air transport sector* and how they differ from the 2014 *Guidelines on State aid to airports and airlines*, with the EEA implementation angle:
+
+- **7 units, 66 cards:**
+  - the big picture;
+  - scope, definitions and the new 150 km / 90 minutes catchment area;
+  - investment aid (up to 3 million passengers; 75% / 50% plus bonuses; green conditions for new capacity; notification triggers);
+  - operating aid (up to 1 million passengers, until 3 April 2032; losses plus reasonable profit with claw-back);
+  - what disappears (start-up aid, the existence-of-aid section, the 3–5 million band) and what replaces it;
+  - SGEI, social aid and common rules;
+  - bringing it into the EEA (ESA's corresponding guidelines, Treaty equivalences, remote regions in Norway and Iceland).
+- **3 Case Lab scenarios** (a terminal extension, an operating grant, an island route), **3 Explain-it prompts**, and a **2014 vs 2026** comparison table in the notes.
+- Each answer cites the draft's point numbers and the 2014 point it replaces. The ESA decisions adopting the 2014 Guidelines (216/14/COL) and prolonging the transitional period (152/23/COL) are linked.
+
+The draft has not been adopted by the Commission. Figures in [brackets] (for example [500 000] passengers, the [5]-year decarbonisation plan, the [3]-year payback) and the [●] deadline are still open, so check the final text once it is adopted.
+
 **Sources**: ESA Guidelines on the notion of State aid (Decision 3/17/COL) ¶38–46, and the judgments cited in the app. Paragraph references were checked against the full texts.
 
 **Learning design**: retrieval practice and distributed practice, the two "high utility" techniques in Dunlosky et al. (2013), *Improving Students' Learning With Effective Learning Techniques*, Psychological Science in the Public Interest 14(1). The app adds interleaving, elaborative feedback, the hypercorrection effect and application to fact patterns.

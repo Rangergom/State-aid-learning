@@ -271,6 +271,11 @@ const SRC = {
   PREUSSEN:{s:"PreussenElektra C-379/98", u:EL("61998CJ0379")},
   STEIN:{s:"Steinike & Weinlig 78/76", u:EL("61976CJ0078")},
   GBER:{s:"GBER", full:"Commission Regulation (EU) No 651/2014, consolidated version of 1 July 2023", u:EL("02014R0651-20230701")},
+  AIR26:{s:"Draft 2026", full:"Draft Communication from the Commission: Guidelines on State aid to the air transport sector (Commission services draft, 2026; not adopted). Link: the Commission's consultation page", u:"https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/13915-State-aid-in-the-aviation-sector-Commission-guidelines-on-airports-and-airlines-revision-/public-consultation_en"},
+  AIR14:{s:"2014 Guidelines", full:"Communication from the Commission: Guidelines on State aid to airports and airlines (OJ C 99, 4.4.2014, p. 3)", u:EL("52014XC0404(01)")},
+  ESA14:{s:"ESA 216/14/COL", full:"ESA Decision No 216/14/COL of 28 May 2014 adopting new Guidelines on State aid to airports and airlines", u:EL("E2014C0216")},
+  ESA23:{s:"ESA 152/23/COL", full:"ESA Decision No 152/23/COL of 22 November 2023 extending the transitional period for regional airports to 3 April 2027", u:EL("E2023C0152")},
+  ESARAG:{s:"ESA RAG 2022–2027", full:"ESA Decision No 269/21/COL introducing revised Guidelines on Regional State Aid for 2022-2027", u:EL("E2021C0269")},
   SACEGC:{s:"SACE (GC) T-305/13", u:EL("62013TJ0305")},
   MILANOGC:{s:"Comune di Milano (GC) T-167/13", u:EL("62013TJ0167")},
   POSTNORD:{s:"PostNord T-525/20", u:EL("62020TJ0525")},
@@ -1202,6 +1207,449 @@ const GBER_EXPLAINS = [
   points:["Funding of non-economic activities is not State aid (recital 49)","Only the economic part counts for thresholds and intensity (recital 49)","Ancillary economic use: same inputs, linked to the main use (recital 49)","Ancillary limit: at most 20% of annual capacity (recital 49)","Separate accounts on consistent, justifiable principles (Art. 26(2))","Claw-back if the economic share grows beyond plan (Art. 26(7))"]},
 ];
 
+/* ============================================================
+   AIR TRANSPORT COURSE: draft Guidelines on State aid to the air transport sector (2026)
+   compared with the 2014 Guidelines on State aid to airports and airlines
+   ============================================================ */
+const A = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.AIR26.u}">Draft pt ${p}</a>`;
+const A14 = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.AIR14.u}">2014 pt ${p}</a>`;
+const AIR_UNITS = [
+{ id:"a-big", title:"The big picture", sub:"What the revision does, and why",
+  primer:`<p class="research-note">This course uses the <b>Commission services' draft</b> of the new Guidelines on State aid to the air transport sector (2026). The draft says it has not been adopted or endorsed by the Commission. Figures in [square brackets] in the draft (for example [500 000] passengers, [5] years, [3] years) and the [●] deadline are still open, so expect changes in the final text.</p>
+  <p><b>Where we come from.</b> The 2014 Guidelines on State aid to airports and airlines had three pillars ${A("3")}:</p>
+  <ul>
+   <li><b>Operating aid</b> to airports up to 3 million passengers for a 10-year transitional period to 4 April 2024, later prolonged to 3 April 2027 because of COVID-19 and the energy crisis ${A("3(a), 5(b)")}</li>
+   <li><b>Investment aid</b> to airports up to 5 million passengers (above that only in very exceptional cases), with intensities by airport size ${A("3(b)")}</li>
+   <li><b>Start-up aid</b> to airlines opening new routes from regional airports ${A("3(c)")}</li>
+  </ul>
+  <p><b>What the draft does.</b></p>
+  <ul>
+   <li><b>Operating aid:</b> only airports up to 1 million passengers, for an exceptional additional transitional period of 5 years, to 3 April 2032. Above 1 million, airports should cover their operating costs ${A("13–14")}</li>
+   <li><b>Investment aid:</b> limited to airports up to 3 million passengers; above that only in very exceptional circumstances ${A("17–18")}</li>
+   <li><b>Start-up aid:</b> removed. It was rarely used (20 approvals) and not effective; routes have opened without it ${A("22–25")}</li>
+   <li><b>No section on the existence of aid:</b> whether airport-airline agreements are aid is left to the 2016 Notice on the notion of State aid ${A("12")}</li>
+   <li><b>Catchment area:</b> a fixed 150 km / 90 minutes rule replaces the flexible 100 km / 60 minutes benchmark ${A("19–21")}</li>
+   <li><b>Decarbonisation:</b> no new aid categories; the existing horizontal rules (climate, energy and environment guidelines, GBER, Clean Industrial Deal framework, R&amp;D&amp;I framework) apply, explained in a separate guidance paper ${A("9, 27–29")}</li>
+  </ul>
+  <p><b>Why.</b> The Evaluation Study found that airport profitability is driven mainly by size: the break-even point is typically between 500 000 and 700 000 passengers, and airports above 1 million should be able to cover their operating costs ${A("13–14")}.</p>`,
+  cards:[
+  {id:"aa1", type:"mc", q:"What is the legal status of the 2026 air transport text used in this course?",
+   opts:["A draft by Commission services, not adopted or endorsed","Guidelines adopted by the Commission but not yet published","A regulation adopted by the Council on the Commission's proposal","Guidelines already adopted by ESA for the EEA EFTA States"], a:0,
+   why:"The cover note says the draft has not been adopted or endorsed by the Commission and reflects the preliminary views of its services. Bracketed figures such as [500 000] and the [●] deadline show that parts are still open.",
+   cite:[["AIR26",""]]},
+  {id:"aa2", type:"match", q:"Match each 2014 pillar with what the draft does to it.",
+   pairs:[["Operating aid to airports","Only up to 1 million passengers, to 3 April 2032"],["Investment aid to airports","Only up to 3 million passengers, save very exceptional cases"],["Start-up aid to airlines","Removed: no compatibility criteria at all"],["Section on the existence of aid","Left to the 2016 Notice on the notion of aid"]],
+   why:"Points 13–14 cut operating aid to airports up to 1 million passengers until 3 April 2032. Points 17–18 limit investment aid to 3 million. Point 25 drops start-up aid. Point 12 removes the 2014 section on the presence of aid.",
+   cite:[["AIR26","pt 12–25"]]},
+  {id:"aa3", type:"tf", q:"Like the 2014 Guidelines, the draft has its own section on whether agreements between airports and airlines involve State aid.", a:false,
+   why:"Point 12 says the draft, unlike the 2014 Guidelines, no longer has a section on the existence of aid. Whether airport-airline agreements meet market conditions is now assessed under the 2016 Notice on the notion of State aid (MEO test).",
+   cite:[["AIR26","pt 12"],["AIR14","pt 53–66"]]},
+  {id:"aa4", type:"mc", q:"According to the Evaluation Study, where does an airport's break-even point typically lie?",
+   opts:["Between 500 000 and 700 000 passengers a year","Between 200 000 and 300 000 passengers a year","Between 1 million and 3 million passengers a year","Between 3 million and 5 million passengers a year"], a:0,
+   why:"Point 14(a): the break-even point (above which operators can generally cover operating costs without public support) is typically between 500 000 and 700 000 passengers. That is why airports up to 500 000 are left to the GBER and the extra period stops at 1 million.",
+   cite:[["AIR26","pt 14(a)"]]},
+  {id:"aa5", type:"tf", q:"The draft creates new aid categories specifically for decarbonising aviation, such as aid for sustainable aviation fuels.", a:false,
+   why:"Points 27–28: existing horizontal instruments are enough (climate, energy and environment guidelines, GBER, the Clean Industrial Deal framework, R&D&I framework). The draft only adds a guidance paper explaining them (point 29) and green conditions inside investment aid.",
+   cite:[["AIR26","pt 9, 27–29"]]},
+  {id:"aa6", type:"order", q:"Put these operating-aid dates in time order.",
+   items:["4 April 2014: the 2014 transitional period starts","3 April 2024: the original transitional period was to end","3 April 2027: the prolonged period ends and the new guidelines apply","3 April 2032: the exceptional extra period ends"],
+   why:"The 2014 Guidelines gave 10 years from 4 April 2014 (to 2024). The 2023 amendment prolonged that to 3 April 2027. The draft applies to decisions after 3 April 2027 and adds 5 years for airports up to 1 million passengers, to 3 April 2032.",
+   cite:[["AIR26","pt 3, 5, 14(b), 86, 127"]]},
+  {id:"aa7", type:"mc", q:"Why does the draft drop start-up aid to airlines?",
+   opts:["It was rarely used and routes opened without it","EU law on air services now forbids it outright","It was replaced by a new block exemption for routes","Airlines are too large to receive State aid at all"], a:0,
+   why:"Points 22–25: only 20 start-up aid measures were approved, the sector opened many routes without it, and market-conform airport-airline agreements already give incentives. Vital routes can use PSOs, and passengers can get social aid.",
+   cite:[["AIR26","pt 22–26"]]},
+  {id:"aa8", type:"cloze", text:"The draft allows operating aid only to airports with up to [1 million] passengers a year, and investment aid only to airports with up to [3 million] passengers, save very exceptional cases.",
+   extra:["5 million", "700 000"],
+   why:"Points 13–14 and 91 set the operating-aid ceiling at 1 million (2014: 3 million). Points 17–18 and 64 set the investment-aid ceiling at 3 million (2014: 5 million, with 3–5 million at up to 25%).",
+   cite:[["AIR26","pt 14, 18, 64, 91"]]},
+  ]},
+
+{ id:"a-scope", title:"Scope, definitions and catchment area", sub:"What is covered, and who counts as a neighbour",
+  primer:`<ul>
+   <li><b>What it covers:</b> compatibility under Article 107(3)(c) of investment aid and operating aid to airport operators; clarifications on SGEI compensation under Article 106(2); and social aid under Article 107(2)(a) ${A("30–33")}</li>
+   <li><b>Not covered:</b> decarbonisation, climate, environmental and energy aid (except what Section 3.2.1 covers), and aid for ground handling <i>services</i>. Investment aid for <b>centralised ground handling infrastructure</b> is covered ${A("34–35")}. Freight airports: the common principles of Section 3 ${A("36")}</li>
+   <li><b>Outstanding recovery orders:</b> the Commission takes account of the aid still to be recovered (Deggendorf) ${A("38")}</li>
+   <li><b>Airport infrastructure</b> now expressly includes airport <b>cybersecurity</b> and <b>security</b> infrastructure and centralised ground handling infrastructure, but not infrastructure mainly for non-aeronautical activities ${A("39(11), (15)–(17)")}</li>
+   <li><b>Traffic:</b> 'average annual passenger traffic' is inbound plus outbound passengers over the two financial years before notification or grant ${A("39(23)")}</li>
+   <li><b>Remote regions:</b> outermost regions, Malta, Cyprus, Ceuta, Melilla, islands, and sparsely populated areas (NUTS 2 below 8 inhabitants/km², or NUTS 3 below 12.5) ${A("39(27)–(28)")}</li>
+   <li><b>Start of works:</b> start of construction or the first firm commitment to order equipment (or other irreversible commitment); buying land, permits and feasibility studies do not count ${A("39(29)")}</li>
+  </ul>
+  <p><b>Catchment area: the big change.</b> 2014: around 100 km or 60 minutes, adjustable to the airport's business model and destinations ${A14("25(12)")}. Draft: all airports with <b>scheduled air services</b> within <b>150 km</b>, unless travel time by road, sea and rail exceeds <b>90 minutes</b>. An airport is outside the catchment area if the trip necessarily involves a ferry with <b>less than daily</b> return frequencies, or a flight ${A("39(30)")}. The Evaluation Study found competition up to 200 km / 120 minutes; business models are too flexible to be durable indicators ${A("19–21")}. An airport in the catchment area is a <b>neighbouring airport</b> ${A("39(24)")}.</p>`,
+  cards:[
+  {id:"ab1", type:"mc", q:"How does the draft define an airport's catchment area?",
+   opts:["Airports with scheduled services within 150 km, unless over 90 minutes away","Any airport within around 100 km or 60 minutes, adjusted to its business model","Any airport within 200 km or 120 minutes by road, rail or high-speed train","Airports with scheduled services within 150 km or 120 minutes by any means"], a:0,
+   why:"Point 39(30): 150 km, unless travel time by road, sea and rail exceeds 90 minutes, counting only airports operating scheduled air services. The 100 km / 60 minutes benchmark was the 2014 rule; 200 km / 120 minutes is what the Evaluation Study found.",
+   cite:[["AIR26","pt 39(30)"],["AIR14","pt 25(12)"]]},
+  {id:"ab2", type:"tf", q:"Under the draft, an airport that can only be reached by a ferry sailing three times a week is not in the same catchment area.", a:true,
+   why:"Point 39(30): where the route between the airports necessarily involves maritime transport with less than daily return frequencies, or air transport, the airports are not in the same catchment area. For daily ferries, the 90 minutes include check-in and transit time.",
+   cite:[["AIR26","pt 39(30)"]]},
+  {id:"ab3", type:"tf", q:"The 2014 catchment area was a benchmark that could be adapted to the airport's business model; the draft replaces it with a fixed distance-and-time rule.", a:true,
+   why:"The 2014 definition was 'normally' around 100 km / 60 minutes but had to take account of each airport's business model, location and destinations. The draft fixes 150 km / 90 minutes, noting business models are too flexible to be durable indicators (footnote 29).",
+   cite:[["AIR14","pt 25(12)"],["AIR26","pt 19–21, 39(30)"]]},
+  {id:"ab4", type:"mc", q:"Which infrastructure does the draft add expressly to the definition of 'airport infrastructure'?",
+   opts:["Airport cybersecurity and security infrastructure","Car parks, hotels and shops serving passengers","Vehicles and buses used for ground handling services","Air traffic control towers and navigation aids"], a:0,
+   why:"Point 39(11) now names airport cybersecurity infrastructure, airport security infrastructure and centralised ground handling infrastructure. Infrastructure mainly for non-aeronautical activities, like car parks and hotels, stays excluded.",
+   cite:[["AIR26","pt 39(11), (15)–(17)"]]},
+  {id:"ab5", type:"tf", q:"The draft covers aid for ground handling services when the airport operator provides them itself.", a:false,
+   why:"Point 35: the draft covers investment aid for centralised ground handling infrastructure, but not aid for ground handling services, whoever provides them (airport operator, air carrier or independent supplier).",
+   cite:[["AIR26","pt 35"]]},
+  {id:"ab6", type:"mc", q:"When is an area 'sparsely populated' under the draft's definition of remote regions?",
+   opts:["NUTS 2 below 8, or NUTS 3 below 12.5 inhabitants per km²","NUTS 2 below 12.5, or NUTS 3 below 8 inhabitants per km²","NUTS 3 below 25 inhabitants per km², on average over 5 years","Any region listed as an 'a' area on the regional aid map"], a:0,
+   why:"Point 39(28) uses the regional aid thresholds: NUTS 2 regions with fewer than 8 inhabitants per km², or NUTS 3 regions with fewer than 12.5. Remote regions get the extra 20 percentage points for investment aid and wider social aid.",
+   cite:[["AIR26","pt 39(27)–(28)"]]},
+  {id:"ab7", type:"mc", q:"An airport operator still has to repay aid under an earlier recovery decision. How does the draft deal with new aid to it?",
+   opts:["It takes account of the aid still to be recovered","The operator is excluded from all aid under the guidelines","The new aid is automatically offset against the old debt","The outstanding recovery is irrelevant for compatibility"], a:0,
+   why:"Point 38 (citing TWD/Deggendorf): the Commission takes account of the amount of aid still to be recovered. Unlike the GBER, there is no automatic exclusion clause.",
+   cite:[["AIR26","pt 38"]]},
+  {id:"ab8", type:"tf", q:"'Average annual passenger traffic' is counted over the two financial years before the aid is notified or granted.", a:true,
+   why:"Point 39(23): inbound and outbound passengers during the two preceding financial years. For a new airport, the forecast for its first two years of operation is used.",
+   cite:[["AIR26","pt 39(23)"]]},
+  {id:"ab9", type:"cloze", text:"In the draft, a catchment area covers airports within [150 km] of the aided airport, unless travel time exceeds [90 minutes].",
+   extra:["100 km", "60 minutes"],
+   why:"Point 39(30). The 2014 benchmark was around 100 km or 60 minutes. The larger area pulls more neighbours into the assessment, which is why points 78 and 100 add presumptions of no significant distortion.",
+   cite:[["AIR26","pt 39(30)"],["AIR14","pt 25(12)"]]},
+  ]},
+
+{ id:"a-inv", title:"Investment aid to airport operators", sub:"Thresholds, intensities, green conditions, notification",
+  primer:`<p>The draft uses the two-condition test of Article 107(3)(c): (1) the aid facilitates an economic activity (activity, incentive effect, no breach of EU law) and (2) it does not adversely affect trading conditions contrary to the common interest (necessity, appropriateness, proportionality, no undue effects, balancing) ${A("41, 44")}. The 2014 Guidelines used a list of common principles starting with 'objective of common interest' ${A14("79")}.</p>
+  <ul>
+   <li><b>Incentive effect:</b> counterfactual and a funding gap ${A("59")}; written application before start of works ${A("60")}. Aid to meet EU standards has no incentive effect, unless the standard is adopted but not in force and the investment is finished at least <b>18 months</b> before ${A("61")}</li>
+   <li><b>Necessity:</b> airports up to <b>3 million</b> passengers ${A("64")}</li>
+   <li><b>Appropriateness:</b> direct grants are in principle appropriate ${A("66")}. Aid for <b>new capacity</b> only if: (a) a credible plan to decarbonise scope 1 and 2 emissions within [5] years, submitted with the application; (b) the State monitors that energy-audit recommendations with a payback of up to [3] years are implemented; (c) zero-carbon technology where available, or state-of-the-art low-carbon technology ${A("67")}</li>
+   <li><b>Proportionality:</b> the lower of the funding gap and the intensity amount ${A("68")}. Funding gap = NPV of factual minus counterfactual, discounted at the WACC ${A("70–71")}. A WACC up to the swap rate + <b>100 basis points</b> is reasonable ${A("72")}. Ex post claw-back possible in uncertain cases ${A("69")}</li>
+   <li><b>Intensities:</b> below 1 million: up to <b>75%</b>; 1–3 million: up to <b>50%</b> ${A("73")}. +20 pp in remote regions; +20 pp for infrastructure for zero-tailpipe-CO2 aircraft or fixed electrical ground power and pre-conditioned air; never above 100% ${A("74")}. Relocation or cessation: the whole funding gap ${A("75")}. Above 3 million: very exceptional, max <b>15%</b> ${A("76")}</li>
+   <li><b>Competition:</b> presumption of no significant effect if (a) no new capacity, or (b) all neighbouring airports differ in core characteristics ${A("78")}. Traffic counterfactual over at least 5 years ${A("79")}; significant diversion from a neighbour is a negative effect ${A("81")}. Open to all carriers ${A("82")}</li>
+   <li><b>Schemes:</b> preferred; max <b>5 years</b> ${A("83")}. Always individual notification: airport above <b>2 million</b>; relocation; new airport; airport with a neighbouring airport ${A("84")}</li>
+  </ul>
+  <p><b>2014 for comparison:</b> up to 5 million (3–5 million: 25%), +20% for remote regions, and below 1 million above 75% possible in peripheral regions ${A14("101–105")}. Individual notification above 3 million, for mixed freight above 200 000 tonnes, and within 100 km / 60 minutes of an existing airport ${A14("111")}.</p>`,
+  cards:[
+  {id:"ac1", type:"match", q:"Match the airport or project with its maximum investment aid intensity under the draft.",
+   pairs:[["Below 1 million passengers","Up to 75%"],["1 to 3 million passengers","Up to 50%"],["Above 3 million, very exceptional","Up to 15%"],["Relocation or cessation of an airport","Up to the whole funding gap"]],
+   why:"Point 73 sets 75% and 50%. Point 76 allows aid above 3 million only in very exceptional circumstances, capped at 15% of eligible costs. Point 75 lets aid for relocation or cessation cover the entire funding gap, even above those intensities.",
+   cite:[["AIR26","pt 73, 75–76"]]},
+  {id:"ac2", type:"mc", q:"A 600 000-passenger airport in a sparsely populated area builds fixed electrical ground power for parked aircraft. What is the maximum intensity?",
+   opts:["100%","95%","115%","75%"], a:0,
+   why:"75% (below 1 million) + 20 points (remote region) + 20 points (fixed electrical ground power) = 115%, but point 74 caps every intensity at 100%. The aid is still limited to the funding gap if that is lower (point 68).",
+   cite:[["AIR26","pt 73–74, 68"]]},
+  {id:"ac3", type:"tf", q:"Investment aid is proportionate if it does not exceed the funding gap or the amount allowed by the aid intensity, whichever is lower.", a:true,
+   why:"Point 68. The intensity is a ceiling, not an entitlement: if the funding gap is smaller, the aid must be smaller. In exceptional cases with high uncertainty, an ex post claw-back can be added (point 69).",
+   cite:[["AIR26","pt 68–69"]]},
+  {id:"ac4", type:"cloze", text:"The funding gap is the difference between the [net present values] of the factual and counterfactual scenarios, discounted at the beneficiary's [WACC].",
+   extra:["nominal cash flows", "reference rate"],
+   why:"Points 70–71. A WACC not exceeding the relevant swap rate plus 100 basis points is considered reasonable (point 72). The reference rate is used for soft loans and instalments, not for the funding gap.",
+   cite:[["AIR26","pt 70–72"]]},
+  {id:"ac5", type:"mc", q:"For investment aid that creates new capacity, which condition does the draft add?",
+   opts:["A credible plan to decarbonise scope 1 and 2 emissions","A minimum share of sustainable fuel used at the airport","A commitment that the new capacity is used by one airline","A cap on night flights for five years after completion"], a:0,
+   why:"Point 67(a)–(c): a credible scope 1 and 2 decarbonisation plan within [5] years, submitted with the application; State monitoring of energy-audit recommendations with a payback of up to [3] years; and zero-carbon or state-of-the-art low-carbon technology.",
+   cite:[["AIR26","pt 67"]]},
+  {id:"ac6", type:"tf", q:"Aid to meet an EU standard that is adopted but not yet in force can have an incentive effect if the investment is finished at least 18 months before the standard enters into force.", a:true,
+   why:"Point 61. Otherwise aid to comply with EU standards has, in principle, no incentive effect: only aid to go beyond them does. The 2014 Guidelines had no such rule for airports.",
+   cite:[["AIR26","pt 61"]]},
+  {id:"ac7", type:"mc", q:"Under the draft, which investment aid must always be notified individually, even under a scheme?",
+   opts:["Aid to an airport with over 2 million passengers","Aid at 50% intensity to a 1.5 million airport","Any aid for airport security and cybersecurity infrastructure","Aid to an airport with over 500 000 passengers"], a:0,
+   why:"Point 84: always individually: (i) airports above 2 million passengers, (ii) relocation, (iii) a new airport, (iv) an airport with a neighbouring airport. In 2014 the size trigger was 3 million, plus mixed freight above 200 000 tonnes.",
+   cite:[["AIR26","pt 84"],["AIR14","pt 111"]]},
+  {id:"ac8", type:"tf", q:"The draft presumes that investment aid has no significant negative effect on competition if it does not create new capacity.", a:true,
+   why:"Point 78(a), absent evidence to the contrary. Point 78(b) gives the other route: all neighbouring airports have significantly different core characteristics (e.g. freight only, runway too short, general aviation only).",
+   cite:[["AIR26","pt 78"]]},
+  {id:"ac9", type:"mc", q:"For how long can the Commission approve an investment aid scheme for airports under the draft?",
+   opts:["At most 5 years from the decision","At most 3 years from the decision","Until 3 April 2032 at the latest","Without any limit on its duration"], a:0,
+   why:"Point 83: investment schemes for at most 5 years; a longer scheme needs a new notification. Operating aid schemes are limited to 3 years and cannot run beyond 3 April 2032 (point 104).",
+   cite:[["AIR26","pt 83, 104"]]},
+  {id:"ac10", type:"tf", q:"As in 2014, a 400 000-passenger airport outside any remote region can exceptionally get more than 75% for an ordinary terminal upgrade.", a:false,
+   why:"2014 point 103 allowed above 75% in exceptional cases for small airports in peripheral regions. The draft drops that: above 75% only through the point 74 bonuses (remote region, zero-emission or ground-power infrastructure) or relocation and cessation (point 75).",
+   cite:[["AIR14","pt 103"],["AIR26","pt 73–75"]]},
+  {id:"ac11", type:"mc", q:"Which WACC does the draft accept as reasonable without further proof?",
+   opts:["Up to the relevant swap rate plus 100 basis points","Up to the reference rate plus 100 basis points","Up to the relevant swap rate plus 200 basis points","Any rate matching the airport's past returns"], a:0,
+   why:"Point 72: the funding gap can include a reasonable profit reflected in the WACC, judged against typical returns in the sector; a WACC not above the swap rate plus 100 basis points is in any event reasonable.",
+   cite:[["AIR26","pt 72"]]},
+  {id:"ac12", type:"cloze", text:"Investment aid above [3 million] passengers is possible only in very exceptional circumstances, and is then capped at [15%] of eligible costs.",
+   extra:["5 million", "25%"],
+   why:"Point 76 and footnote 28. In 2014, airports of 3–5 million could get up to 25%, and only above 5 million was aid limited to very exceptional circumstances. Larger airports can still use dedicated rules such as the climate and energy guidelines.",
+   cite:[["AIR26","pt 76, fn 28"],["AIR14","pt 101, 105"]]},
+  ]},
+
+{ id:"a-op", title:"Operating aid to airport operators", sub:"The last transitional period: to 3 April 2032",
+  primer:`<ul>
+   <li><b>Period:</b> a transitional period of five years from 3 April 2027, i.e. until <b>3 April 2032</b>. No aid for losses incurred after that date; then only horizontal rules (SGEI, GBER) ${A("86")}. After 2032, airports above [500 000] passengers should cover their own costs ${A("15")}</li>
+   <li><b>Incentive effect:</b> without the aid, activity at the airport would be significantly reduced (same test as 2014) ${A("89")}</li>
+   <li><b>Necessity:</b> average traffic up to <b>1 million</b> passengers ${A("90–91")} (2014: 3 million ${A14("119")})</li>
+   <li><b>Appropriateness:</b> direct grants are in principle appropriate ${A("93")}</li>
+   <li><b>Proportionality:</b> total aid at most the <b>operating losses plus a reasonable profit</b> over the aid period ${A("95")}; a <b>monitoring and claw-back</b> mechanism ${A("96")}; <b>no payment for any year</b> in which traffic exceeds 1 million ${A("97")}; aid not conditional on deals with specific air carriers on charges or marketing ${A("98")}</li>
+   <li><b>Competition:</b> presumption of no undue effects if <b>all</b> neighbouring airports either (a) get GBER operating aid in the period, or (b) have significantly different core characteristics ${A("100")}. Counterfactual: could neighbours fully take over the traffic if the airport exited? ${A("101")}. Open to all carriers ${A("103")}</li>
+   <li><b>Schemes:</b> preferred; max <b>3 years</b>, never beyond 3 April 2032 ${A("104")}. Always individual notification for an airport with a <b>neighbouring airport</b> ${A("105")}</li>
+  </ul>
+  <p><b>2014 for comparison:</b> an ex ante fixed sum based on the business plan ${A14("121")}; at most <b>50% of the initial operating funding gap</b> (average 2009–2013) over 10 years ${A14("122, 128")}, 80% for 5 years for airports up to 700 000 ${A14("130")}; a business plan to full operating cost coverage ${A14("126")}; in a shared catchment area, all airports had to reach full cost coverage ${A14("132")}.</p>`,
+  cards:[
+  {id:"ad1", type:"mc", q:"Which airports can receive operating aid under the draft?",
+   opts:["Airports with average traffic up to 1 million","Airports with average traffic up to 3 million","Airports with average traffic up to 700 000","Any airport located in a remote region"], a:0,
+   why:"Points 90–91: average annual traffic must not exceed 1 million passengers. The 2014 limit was 3 million (point 119). The Evaluation Study shows airports above 1 million should cover their operating costs.",
+   cite:[["AIR26","pt 90–91"],["AIR14","pt 119"]]},
+  {id:"ad2", type:"tf", q:"Operating aid may be paid for a year in which the airport's traffic exceeds 1 million, as long as the two-year average stays below 1 million.", a:false,
+   why:"Point 97: operating aid shall not be paid out for any year during which traffic exceeds 1 million passengers. Eligibility uses the average (point 91), but payment is blocked year by year.",
+   cite:[["AIR26","pt 97, 91"]]},
+  {id:"ad3", type:"mc", q:"What is the maximum amount of operating aid under the draft?",
+   opts:["Operating losses plus a reasonable profit over the period","50% of the initial operating funding gap over ten years","80% of the initial operating funding gap over five years","A fixed amount per passenger, agreed in advance with the airport"], a:0,
+   why:"Point 95, with no aid for losses after 3 April 2032. The 50% and 80% caps based on the 2009–2013 initial funding gap were the 2014 method (points 128 and 130).",
+   cite:[["AIR26","pt 95"],["AIR14","pt 128, 130"]]},
+  {id:"ad4", type:"tf", q:"The draft requires a monitoring and claw-back mechanism so that operating aid does not exceed losses plus a reasonable profit.", a:true,
+   why:"Point 96. The 2014 approach was different: an ex ante fixed sum, with no ex post increase, to give incentives for efficient management (point 121).",
+   cite:[["AIR26","pt 96"],["AIR14","pt 121"]]},
+  {id:"ad5", type:"mc", q:"When does the draft presume that operating aid has no undue negative effects on competition?",
+   opts:["When all neighbours get GBER aid or differ in core features","When the aided airport has fewer than 500 000 passengers a year","When the airport is the only one in its NUTS 2 region","When the aid is granted under a scheme rather than ad hoc"], a:0,
+   why:"Point 100: all neighbouring airports must either receive operating aid under the GBER in the period, or have significantly different core characteristics (point 78(b)). In 2014 every airport in the catchment area had to show it would reach full cost coverage (point 132).",
+   cite:[["AIR26","pt 100"],["AIR14","pt 132"]]},
+  {id:"ad6", type:"tf", q:"A municipality may make its operating aid conditional on the airport signing a marketing agreement with a particular airline.", a:false,
+   why:"Point 98: operating aid must not be conditional on arrangements with specific air carriers on airport charges, marketing payments or other financial aspects of their operations. Point 103 adds that the airport must be open to all carriers.",
+   cite:[["AIR26","pt 98, 103"]]},
+  {id:"ad7", type:"mc", q:"What must the counterfactual analysis for operating aid show?",
+   opts:["Whether neighbours could fully take over the traffic if it exited","Whether the airport will cover its full costs by the year 2032","Whether passenger traffic doubles within five years of the aid","Whether the airport's charges match those of its neighbours"], a:0,
+   why:"Point 101: whether the aided airport's traffic could not be fully taken over by neighbouring airports if it left the market or significantly reduced activity. It must rest on sound and reasonable projections (point 102).",
+   cite:[["AIR26","pt 101–102"]]},
+  {id:"ad8", type:"mc", q:"Which operating aid must always be notified individually under the draft?",
+   opts:["Aid to an airport that has a neighbouring airport","Aid to a mixed airport handling 200 000 tonnes of freight","Aid to any airport between 700 000 and 1 million","Aid exceeding EUR 1 million a year to one airport"], a:0,
+   why:"Point 105. The 2014 list was a mixed passenger/freight airport above 200 000 tonnes, or another airport within 100 km / 60 minutes (point 136). With the wider 150 km catchment, the neighbour test now catches more airports.",
+   cite:[["AIR26","pt 105"],["AIR14","pt 136"]]},
+  {id:"ad9", type:"tf", q:"After 3 April 2032, public support for airport operating costs should in principle be granted only under horizontal rules, such as SGEI or the GBER.", a:true,
+   why:"Points 15 and 86. The overall management of the airport must then qualify as an SGEI (Section 4.2), or the aid must fit the GBER. The draft GBER would exempt operating aid to airports up to 500 000 passengers (footnote 24).",
+   cite:[["AIR26","pt 15, 86, fn 24"]]},
+  {id:"ad10", type:"cloze", text:"Operating aid schemes can be approved for at most [3 years], and in any case not beyond [3 April 2032].",
+   extra:["5 years", "3 April 2027"],
+   why:"Point 104. Investment aid schemes get up to 5 years (point 83). 3 April 2027 is when the prolonged 2014 period ends and the new guidelines start to apply.",
+   cite:[["AIR26","pt 104, 83"]]},
+  {id:"ad11", type:"mc", q:"Under the 2014 method, an airport's average operating funding gap in 2009–2013 was EUR 2 million. What was the most it could get?",
+   opts:["EUR 10 million over ten years","EUR 20 million over ten years","EUR 16 million over ten years","EUR 5 million over ten years"], a:0,
+   why:"2014 point 128: 50% × initial funding gap × 10 years = 50% × 2m × 10 = EUR 10 million. Airports up to 700 000 could get 80% for five years (point 130). The draft drops this formula for 'losses plus reasonable profit'.",
+   cite:[["AIR14","pt 122, 128, 130"]]},
+  ]},
+
+{ id:"a-gone", title:"What disappears, and what replaces it", sub:"Start-up aid, the existence-of-aid section, the 3–5 million band",
+  primer:`<p><b>Start-up aid (2014 Section 5.2) is gone</b> ${A("25")}. In 2014 it could cover <b>up to 50% of airport charges for up to 3 years</b> for new routes from airports below 3 million passengers (remote regions: any size; 3–5 million: exceptionally; above 5 million: never) ${A14("142–145, 150")}. It needed a business plan for profitability after 3 years or a commitment to operate the route ${A14("147")}, was excluded where high-speed rail or an airport in the same catchment already served the connection ${A14("140, 151")}, and had to be publicised in advance ${A14("152")}.</p>
+  <p><b>What to use instead</b> ${A("23–26")}:</p>
+  <ul>
+   <li>Commercial airport-airline agreements in line with market conditions are not aid at all ${A("23")}</li>
+   <li>Public service obligations under Regulation 1008/2008 for routes vital to a region, with SGEI compensation ${A("26, 109")}</li>
+   <li>Social aid to passengers under Article 107(2)(a) ${A("26, 114")}</li>
+  </ul>
+  <p><b>The existence-of-aid section is gone</b> ${A("12")}. The 2014 Guidelines dealt with airports as economic activity (from Aéroports de Paris, 12 December 2000), the public-policy remit (air traffic control, police, customs, firefighting, security), the MEO test for funding airports, and airport-airline arrangements, preferring an <b>ex ante incremental profitability</b> analysis ${A14("28–29, 35, 61–63")}. Now: the 2016 Notice on the notion of aid. Deals failing the MEO test can be aid to the airline, to be recovered if incompatible (footnote 19).</p>
+  <p><b>Other things that go:</b> the 3–5 million investment band at 25% ${A14("101")}; the 2009–2013 initial funding gap method and the 700 000 regime ${A14("122, 128, 130")}; the 200 000-tonne freight trigger ${A14("111(d), 136(a)")}. <b>One thing stays:</b> unlawful operating aid granted before 4 April 2014 is still assessed under the 2014 Guidelines if it does not meet the GBER ${A("128")}.</p>`,
+  cards:[
+  {id:"ae1", type:"mc", q:"Under the 2014 Guidelines, how much start-up aid could an airline get for a new route?",
+   opts:["Up to 50% of airport charges for up to 3 years","Up to 30% of airport charges for up to 5 years","Up to 50% of all route costs for up to 2 years","Up to 100% of airport charges for the first year"], a:0,
+   why:"2014 point 150: eligible costs were the airport charges for the route, covered at up to 50% for a maximum of three years. The draft has no start-up aid criteria at all (point 25).",
+   cite:[["AIR14","pt 150"],["AIR26","pt 25"]]},
+  {id:"ae2", type:"tf", q:"The draft keeps start-up aid for routes from airports in remote regions.", a:false,
+   why:"Point 25: the draft 'no longer set[s] out any compatibility criteria for start-up aid', with no exception for remote regions. The 2014 Guidelines had treated remote-region routes more flexibly (points 143 and 15).",
+   cite:[["AIR26","pt 25"],["AIR14","pt 143"]]},
+  {id:"ae3", type:"mc", q:"A region wants a new year-round air link that is vital for its economy. Which tool does the draft point to?",
+   opts:["A public service obligation with SGEI compensation","Start-up aid limited to the airport charges for 3 years","Operating aid to the airport, passed on to the airline","Investment aid to the airline for new aircraft"], a:0,
+   why:"Point 26: support for specific unprofitable routes vital for a region can take the form of PSOs under Regulation 1008/2008, compensated under the SGEI rules. Social aid to passengers is the other route.",
+   cite:[["AIR26","pt 26, 109"]]},
+  {id:"ae4", type:"tf", q:"Under the draft, a 4-million-passenger airport can still get up to 25% investment aid, as under the 2014 Guidelines.", a:false,
+   why:"2014 point 101 allowed up to 25% for airports of 3–5 million. The draft limits investment aid to 3 million; above that only in very exceptional circumstances and at most 15% (point 76).",
+   cite:[["AIR14","pt 101"],["AIR26","pt 76"]]},
+  {id:"ae5", type:"mc", q:"Where does the draft send the question whether an airport's deal with an airline is State aid?",
+   opts:["To the 2016 Notice on the notion of State aid","To a new section on airport-airline agreements","To Regulation 1008/2008 on air services","To the Airport Charges Directive alone"], a:0,
+   why:"Point 12: the existence of aid, in particular whether airport-airline agreements are in line with market conditions, is now addressed under the 2016 Notice. The 2014 Guidelines did this themselves, preferring ex ante incremental profitability (points 61–63).",
+   cite:[["AIR26","pt 12"],["AIR14","pt 61–63"]]},
+  {id:"ae6", type:"match", q:"Match each 2014 rule with what replaces it in the draft.",
+   pairs:[["Initial funding gap 2009–2013 method","Operating losses plus reasonable profit, with claw-back"],["Same catchment: all airports reach full cost coverage","Presumption if neighbours get GBER aid or differ"],["Start-up aid at 50% of airport charges","PSO routes or social aid to passengers"],["Catchment of about 100 km / 60 minutes","Fixed 150 km / 90 minutes rule"]],
+   why:"Operating aid: points 95–96 replace 2014 points 122–130. Competition: point 100 replaces point 132. Routes: point 26 replaces Section 5.2. Catchment: point 39(30) replaces point 25(12).",
+   cite:[["AIR26","pt 26, 39(30), 95–100"],["AIR14","pt 25(12), 128, 132"]]},
+  {id:"ae7", type:"tf", q:"Unlawful operating aid granted to an airport before 4 April 2014 is still assessed under the 2014 Guidelines if it does not meet the GBER.", a:true,
+   why:"Point 128. Normally unlawful aid is assessed under the rules in force when granted, but the 2005 Guidelines had no operating aid rules, so the 2014 Guidelines kept these cases. The draft continues that.",
+   cite:[["AIR26","pt 128"],["AIR14","pt 172"]]},
+  {id:"ae8", type:"mc", q:"How does the draft treat airports dedicated to freight?",
+   opts:["The common compatibility principles of Section 3 apply","They fall outside the guidelines and need the GBER","Only airports above 200 000 tonnes are covered","They are treated as non-economic infrastructure"], a:0,
+   why:"Point 36. The 2014 Guidelines had a special trigger instead: individual notification for mixed passenger/freight airports above 200 000 tonnes (points 111(d) and 136(a)). That trigger is not in the draft.",
+   cite:[["AIR26","pt 36"],["AIR14","pt 111, 136"]]},
+  {id:"ae9", type:"cloze", text:"In 2014, an airport-airline deal passed the MEO test if, from an [ex ante] standpoint, it contributed [incrementally] to the airport's profitability.",
+   extra:["ex post", "on average"],
+   why:"2014 points 61–63. This test still matters in practice, but under the 2016 Notice on the notion of aid, not the new guidelines (point 12). Deals that fail can be aid to the airline, recoverable if incompatible (footnote 19).",
+   cite:[["AIR14","pt 61–63"],["AIR26","pt 12"]]},
+  ]},
+
+{ id:"a-common", title:"SGEI, social aid and common rules", sub:"PSOs, airport SGEI, social aid, cumulation, transparency, evaluation",
+  primer:`<ul>
+   <li><b>Structure:</b> the two-condition test of Article 107(3)(c) replaces the 2014 common principles ${A("41, 44")} ${A14("79")}</li>
+   <li><b>PSO routes:</b> only under Regulation 1008/2008, for a <b>specific route</b> vital for the region, where needs cannot be met by an existing route or other transport ${A("109")}. Complying with Regulation 1008/2008 does not remove the need to check Article 107(1) ${A("110")}. Aid is assessed under the SGEI Decision (EU) 2025/2630, which replaces Decision 2012/21/EU, or the SGEI Framework ${A("107")}</li>
+   <li><b>Airport as SGEI:</b> only if part of the area served would otherwise be isolated from the rest of the EU, prejudicing its development, taking account of high-speed rail (over 200 km/h) and ferries ${A("111–113")}</li>
+   <li><b>Social aid</b> (Article 107(2)(a)): (a) effectively for final consumers; (b) social character: certain categories of passengers, or the whole population where the route links remote regions; (c) no discrimination as to the air carrier. Schemes preferred ${A("114–115")}</li>
+   <li><b>Cumulation:</b> with other aid on different costs; on the same costs only up to the maximum; centrally managed EU funding is not aid, but total public funding is capped by the most favourable EU rate ${A("45–47")}</li>
+   <li><b>Transparency:</b> publish in the transparency award module or on a State aid website; awards above <b>EUR 100 000</b> (2014: could be waived below EUR 200 000 ${A14("162")}); within <b>6 months</b> (tax: 1 year); kept 10 years ${A("50–53")}</li>
+   <li><b>Ex post evaluation:</b> investment schemes over <b>EUR 150 million</b> a year or <b>EUR 750 million</b> in total, lasting over 3 years ${A("117")}; plan within 30 working days of a trigger ${A("119")}; final report at the latest 9 months before expiry ${A("122")}; non-compliant report: immediate suspension ${A("123")}</li>
+   <li><b>Monitoring:</b> annual reports; records kept for 10 years ${A("124–125")}</li>
+  </ul>`,
+  cards:[
+  {id:"af1", type:"mc", q:"In the draft, where is the incentive effect assessed?",
+   opts:["Under the first condition: facilitating an economic activity","Under the second condition: no undue effect on trading","As a separate common principle before necessity","Only for ad hoc aid, never for aid schemes"], a:0,
+   why:"Point 44: the first condition covers the economic activity, the incentive effect and no breach of EU law; the second covers necessity, appropriateness, proportionality, undue effects and balancing. The 2014 Guidelines listed seven common principles (point 79).",
+   cite:[["AIR26","pt 41, 44"],["AIR14","pt 79"]]},
+  {id:"af2", type:"tf", q:"If a PSO route complies with Regulation 1008/2008, the compensation cannot be State aid.", a:false,
+   why:"Point 110: compliance with Regulation 1008/2008 does not remove the need to check Article 107(1). If the compensation is aid, it is assessed under the SGEI Decision or the SGEI Framework, on top of the Regulation.",
+   cite:[["AIR26","pt 110"]]},
+  {id:"af3", type:"mc", q:"When can the overall management of an airport be an SGEI?",
+   opts:["If part of the area served would otherwise be isolated","If the airport has fewer than 200 000 passengers a year","If the airport loses money in three consecutive years","If the region has no other airport within 150 km"], a:0,
+   why:"Point 113: only if part of the area would, without the airport, be isolated from the rest of the EU to an extent prejudicing its development, taking account of high-speed rail and ferries. Developing an economic area is not enough (point 112).",
+   cite:[["AIR26","pt 111–113"]]},
+  {id:"af4", type:"tf", q:"Where a route links remote regions, social aid can cover the whole population of the region, not just certain categories of passengers.", a:true,
+   why:"Point 114(b). Otherwise social aid must be limited to categories such as children, people with disabilities, low-income passengers, students or the elderly. It must also be for final consumers and not depend on which carrier operates (114(a) and (c)).",
+   cite:[["AIR26","pt 114"]]},
+  {id:"af5", type:"mc", q:"Above which amount must individual awards be published under the draft?",
+   opts:["EUR 100 000","EUR 200 000","EUR 500 000","EUR 50 000"], a:0,
+   why:"Point 50(b), using the Annex template. Under the 2014 Guidelines the requirement could be waived below EUR 200 000 (point 162). Publication is due within 6 months of the grant (tax aid: 1 year) and stays up 10 years (point 53).",
+   cite:[["AIR26","pt 50, 53"],["AIR14","pt 162"]]},
+  {id:"af6", type:"tf", q:"Centrally managed EU funding, such as a Connecting Europe Facility grant, is not State aid, but total public funding for the same costs must stay within the most favourable EU funding rate.", a:true,
+   why:"Point 47 and footnote 34. By contrast, the 2014 Guidelines said the maximum intensities applied whether or not the aid was partly financed by the Union (point 158).",
+   cite:[["AIR26","pt 47, fn 34"],["AIR14","pt 158"]]},
+  {id:"af7", type:"mc", q:"Which investment aid scheme needs an ex post evaluation under the draft?",
+   opts:["Over EUR 150m a year or EUR 750m in total, lasting over 3 years","Over EUR 100m a year, whatever the duration of the scheme","Any scheme covering more than three airports in one region","Over EUR 50m in total, if it creates new airport capacity"], a:0,
+   why:"Point 117. The plan is notified with the scheme, or within 30 working days of a trigger (point 119); the final report is due at the latest 9 months before expiry (point 122). A report that breaks the plan means immediate suspension (point 123).",
+   cite:[["AIR26","pt 117–123"]]},
+  {id:"af8", type:"cloze", text:"Social aid must benefit [final consumers] and be granted irrespective of the [air carrier] operating the service.",
+   extra:["airport operators", "airport"],
+   why:"Point 114(a) and (c). The aid can be paid to the carrier only if it is passed on in full to the eligible passengers (footnote 64).",
+   cite:[["AIR26","pt 114, fn 64"]]},
+  {id:"af9", type:"tf", q:"Member States must keep detailed records of aid under the guidelines for 10 years from the award.", a:true,
+   why:"Point 125, as in 2014 (point 164). Point 124 adds annual reports. The 2014 annual report on the phasing out of operating aid (point 165) is not repeated.",
+   cite:[["AIR26","pt 124–125"],["AIR14","pt 164–165"]]},
+  ]},
+
+{ id:"a-eea", title:"Bringing it into the EEA", sub:"How ESA adopts corresponding guidelines",
+  primer:`<p><b>How guidelines reach the EEA.</b> State aid guidelines are not incorporated by a Joint Committee decision. ESA adopts its own guidelines corresponding to the Commission's, under Article 5(2)(b) of the Surveillance and Court Agreement, after consulting the Commission and the EFTA States. Paragraph II under 'GENERAL' in Annex XV to the EEA Agreement says ESA is to adopt acts corresponding to the Commission's, to ensure homogeneity.</p>
+  <ul>
+   <li><b>2014:</b> ESA adopted its Guidelines on State aid to airports and airlines in May 2014 (Decision 216/14/COL)</li>
+   <li><b>2023:</b> ESA mirrored the Commission's prolongation of the transitional period for regional airports to 3 April 2027 (Decision 152/23/COL), noting that the aviation-sector developments apply across the EEA</li>
+   <li><b>Next:</b> once the Commission adopts the final guidelines, expect ESA to adopt corresponding guidelines in the same way</li>
+  </ul>
+  <p><b>Things to translate</b> (as in ESA's other guidelines):</p>
+  <ul>
+   <li>Article 107(3)(c) TFEU → Article 61(3)(c) EEA; Article 107(2)(a) TFEU → Article 61(2)(a) EEA; Article 106(2) TFEU → Article 59(2) EEA</li>
+   <li>Appropriate measures under Article 108(1) TFEU → Article 1(1) in Part I of Protocol 3 to the Surveillance and Court Agreement</li>
+   <li>'Member States' → 'EEA EFTA States'; 'internal market' → 'functioning of the EEA Agreement'; the Commission → ESA</li>
+  </ul>
+  <p><b>Points to watch for Norway and Iceland:</b> the remote-region bonus and the broad social aid rule depend on 'remote regions'. Outermost regions, Malta, Cyprus, Ceuta and Melilla are EU-specific, but <b>islands</b> and <b>sparsely populated areas</b> can apply ${A("39(27)–(28)")}. Ferry links count in the catchment area only if they run at least daily ${A("39(30)")}. The [●] deadline for amending existing schemes and the 2-month deadline for agreement ${A("129")} will need ESA-specific dates.</p>`,
+  cards:[
+  {id:"ag1", type:"mc", q:"How did the 2014 aviation guidelines come to apply in the EEA EFTA States?",
+   opts:["ESA adopted corresponding guidelines of its own","A Joint Committee decision added them to Annex XV","They applied directly, as Commission guidelines","Each EFTA State transposed them into national law"], a:0,
+   why:"ESA adopted its own Guidelines on State aid to airports and airlines in May 2014, corresponding to the Commission's. ESA did the same for the 2023 prolongation to 3 April 2027.",
+   cite:[["ESA14",""],["ESA23",""]]},
+  {id:"ag2", type:"mc", q:"Which provision empowers ESA to issue State aid guidelines?",
+   opts:["Article 5(2)(b) of the Surveillance and Court Agreement","Article 24 of the Surveillance and Court Agreement","Article 61(3)(c) of the EEA Agreement","Article 1(1) in Part I of Protocol 3"], a:0,
+   why:"Article 5(2)(b) SCA: ESA issues notices or guidelines where the EEA Agreement or the SCA so provides or ESA considers it necessary. Article 24 SCA is the general duty to give effect to the EEA State aid rules; Protocol 3 Part I Article 1(1) is the basis for appropriate measures.",
+   cite:[["ESA23",""]]},
+  {id:"ag3", type:"cloze", text:"Before adopting guidelines corresponding to the Commission's, [ESA] consults the [Commission] and the EFTA States.",
+   extra:["EFTA Court", "EEA Joint Committee"],
+   why:"ESA's decision prolonging the transitional period records 'Having consulted the Commission, Having consulted the EFTA States'. Paragraph II under 'GENERAL' in Annex XV says ESA adopts corresponding acts after consulting the Commission, to keep the rules homogeneous.",
+   cite:[["ESA23",""]]},
+  {id:"ag4", type:"match", q:"Match each Treaty reference in the draft with its EEA counterpart.",
+   pairs:[["Article 107(3)(c) TFEU","Article 61(3)(c) EEA"],["Article 107(2)(a) TFEU","Article 61(2)(a) EEA"],["Article 106(2) TFEU","Article 59(2) EEA"],["Appropriate measures, Article 108(1) TFEU","Article 1(1), Part I of Protocol 3 SCA"]],
+   why:"These are the standard equivalences in ESA's guidelines. For example, ESA's regional aid guidelines propose appropriate measures 'pursuant to Article 1(1) in Part I of Protocol 3'.",
+   cite:[["ESARAG","200"]]},
+  {id:"ag5", type:"tf", q:"The prolongation of the operating-aid transitional period to 3 April 2027 also applies in the EEA EFTA States.", a:true,
+   why:"ESA mirrored the Commission's 2023 amendment, finding it relevant for the EEA because the aviation-sector developments it describes apply across the EEA, and uniform application must be ensured.",
+   cite:[["ESA23",""]]},
+  {id:"ag6", type:"mc", q:"Which parts of the draft's 'remote regions' definition can matter for airports in Norway or Iceland?",
+   opts:["Islands and sparsely populated areas","Outermost regions under the Treaty","Only areas on the regional aid map","None: the bonus is reserved for the EU"], a:0,
+   why:"Point 39(27) lists outermost regions, Malta, Cyprus, Ceuta, Melilla, islands and sparsely populated areas. Only the last two can apply in the EEA EFTA States. Being remote gives +20 points for investment aid and wider social aid.",
+   cite:[["AIR26","pt 39(27)–(28), 74, 114"]]},
+  {id:"ag7", type:"tf", q:"Under the draft's appropriate measures, a State that does not reply within 2 months is assumed to agree.", a:false,
+   why:"Point 129(b): without a reply, the Commission assumes the State does not agree. The deadline to amend existing schemes is still [●] in the draft (point 129(a)). ESA's version will set its own dates for the EEA EFTA States.",
+   cite:[["AIR26","pt 129"],["AIR14","pt 169–170"]]},
+  {id:"ag8", type:"mc", q:"To which aid will the Commission apply the new guidelines?",
+   opts:["To decisions after 3 April 2027, even if notified earlier","Only to aid notified after 3 April 2027","To all aid granted after the guidelines are published","To decisions after 3 April 2032 only"], a:0,
+   why:"Point 127. Unlawful aid is assessed under the rules in force when granted, except unlawful operating aid granted before 4 April 2014 (still the 2014 Guidelines, point 128). States must update pending notifications on request (footnote 68).",
+   cite:[["AIR26","pt 127–128"]]},
+  ]},
+];
+
+const AIR_LABS = [
+{ id:"a-terminal", title:"The fjord airport terminal", pattern:"Investment aid · points 60–84",
+  intro:"A regional airport in a sparsely populated area wants to extend its terminal and install fixed electrical ground power for parked aircraft. The State plans a grant of 95% of the eligible costs.",
+  facts:[
+   {t:"Average traffic over the last two financial years was 450 000 passengers.", b:"for", why:"Below 3 million, so investment aid may be necessary; below 1 million, the base intensity is up to 75%.", cite:[["AIR26","pt 64, 73"]]},
+   {t:"The terminal extension adds new capacity.", b:"neutral", why:"Not a problem in itself, but it triggers the green conditions of point 67 and removes the point 78(a) presumption.", cite:[["AIR26","pt 67, 78(a)"]]},
+   {t:"The operator submitted a plan to decarbonise its scope 1 and 2 emissions within five years with its application.", b:"for", why:"Meets point 67(a) for aid that creates new capacity.", cite:[["AIR26","pt 67(a)"]]},
+   {t:"The nearest airport with scheduled flights is 140 km away, but over two hours by road.", b:"for", why:"Travel time above 90 minutes puts it outside the catchment area, so there is no neighbouring airport and no traffic diversion to fear.", cite:[["AIR26","pt 39(24), 39(30)"]]},
+   {t:"The works contract was signed after the written aid application.", b:"for", why:"Start of works came after the application, so the incentive effect is not lost on timing.", cite:[["AIR26","pt 60, 39(29)"]]},
+   {t:"95% fits the bonuses: 75% + 20 points for the remote region (and more for ground power).", b:"neutral", why:"The intensity ceiling is respected (capped at 100%), but the ceiling is not the whole proportionality test.", cite:[["AIR26","pt 73–74"]]},
+   {t:"The funding gap is only 80% of the eligible costs.", b:"against", why:"Aid is limited to the lower of the funding gap and the intensity amount, so 95% is too much.", cite:[["AIR26","pt 68"]]},
+  ],
+  verdicts:["Approvable only if cut to the funding gap","Approvable at 95%: within the remote bonus","Not approvable: new capacity can't get aid"], a:0,
+  vwhy:"Everything works except proportionality. The intensity cap would allow 95%, but point 68 limits aid to the lower of the funding gap and the intensity amount. Reduce the grant to 80% of eligible costs and, with the point 67 conditions met, it can be approved.",
+  vcite:[["AIR26","pt 67–68, 73–74"]]},
+
+{ id:"a-operating", title:"The lakeside operating grant", pattern:"Operating aid · points 86–105",
+  intro:"A town wants to cover its airport's operating losses for 2027–2031 through an ad hoc grant. Traffic has recovered slowly since the pandemic.",
+  facts:[
+   {t:"Average traffic over the last two years was 820 000 passengers.", b:"for", why:"Below the 1 million ceiling, so operating aid may be necessary to keep the airport running.", cite:[["AIR26","pt 91"]]},
+   {t:"The grant covers projected operating losses plus a reasonable profit, ending before 3 April 2032.", b:"for", why:"Within the maximum amount and the transitional period.", cite:[["AIR26","pt 95, 86"]]},
+   {t:"The grant agreement has no monitoring or claw-back mechanism.", b:"against", why:"The State must put an adequate monitoring and claw-back mechanism in place.", cite:[["AIR26","pt 96"]]},
+   {t:"Payment depends on the airport signing a marketing deal with one low-cost carrier.", b:"against", why:"Operating aid must not be conditional on arrangements with specific air carriers.", cite:[["AIR26","pt 98"]]},
+   {t:"An airport 70 km away, 50 minutes by road, also gets GBER operating aid.", b:"neutral", why:"It is a neighbouring airport, so individual notification is needed; but because it gets GBER operating aid, the point 100 presumption can apply.", cite:[["AIR26","pt 100, 105"]]},
+   {t:"Traffic is forecast to reach 1.05 million in 2030.", b:"neutral", why:"Not fatal, but no aid may be paid for that year; the grant must build this in.", cite:[["AIR26","pt 97"]]},
+  ],
+  verdicts:["Not yet: claw-back missing, airline condition","Approvable: traffic is below 1 million and losses are covered","Not approvable: operating aid ended in 2027"], a:0,
+  vwhy:"The airport is eligible and the amount is within losses plus reasonable profit, but points 96 and 98 are breached. Add a claw-back mechanism, drop the airline condition, stop payment for any year above 1 million, and notify individually because of the neighbouring airport.",
+  vcite:[["AIR26","pt 96–98, 105"]]},
+
+{ id:"a-route", title:"The island air link", pattern:"After start-up aid · points 25–26, 109, 114",
+  intro:"A coastal municipality wants to pay an airline 50% of the airport charges for three years so it opens a route between its island airport and the capital. The island's ferry sails four times a week.",
+  facts:[
+   {t:"The plan is designed as start-up aid for a new route.", b:"against", why:"The draft sets no compatibility criteria for start-up aid any more.", cite:[["AIR26","pt 25"]]},
+   {t:"It copies the 2014 limit of 50% of airport charges for three years.", b:"neutral", why:"That was the 2014 rule; it no longer gives a basis for compatibility.", cite:[["AIR14","pt 150"],["AIR26","pt 25"]]},
+   {t:"The route is vital for the island's economy and no other route or transport meets the need.", b:"for", why:"This could support a public service obligation under Regulation 1008/2008, with SGEI compensation.", cite:[["AIR26","pt 26, 109"]]},
+   {t:"The island counts as a remote region.", b:"for", why:"For a route linking remote regions, social aid can cover the island's whole population, paid irrespective of the carrier.", cite:[["AIR26","pt 39(27), 114(b)"]]},
+   {t:"The municipality has picked one airline without any call.", b:"against", why:"A PSO must follow the tender rules of Regulation 1008/2008, and social aid must not discriminate between carriers.", cite:[["AIR26","pt 109, 114(c)"]]},
+  ],
+  verdicts:["Not as start-up aid: use a PSO or social aid instead","Approvable: routes from island airports keep start-up aid","Approvable as operating aid to the island airport"], a:0,
+  vwhy:"Start-up aid is gone (point 25). The municipality can impose a PSO on the vital route under Regulation 1008/2008 and compensate it under the SGEI rules, or give social aid to the island's residents regardless of the carrier (points 26, 109, 114).",
+  vcite:[["AIR26","pt 25–26, 109, 114"]]},
+];
+
+const AIR_EXPLAINS = [
+{ id:"ax1", title:"What changes from 2014",
+  q:"Your colleague asks: 'What are the main differences between the 2014 aviation guidelines and the 2026 draft?' Give the key changes in a short paragraph.",
+  model:"The draft narrows aid to airports and drops aid to airlines. Operating aid is only for airports up to 1 million passengers (2014: 3 million) and only for an exceptional extra transitional period from 3 April 2027 to 3 April 2032; it is capped at operating losses plus a reasonable profit, with claw-back and no payment for years above 1 million, replacing the 2014 method of 50% of the 2009–2013 initial funding gap (pts 14, 86, 91, 95–97). Investment aid is limited to airports up to 3 million passengers (2014: 5 million), at 75% below 1 million and 50% for 1–3 million, with +20 points for remote regions and for zero-emission or ground-power infrastructure, capped at 100%, and only 15% above 3 million in very exceptional cases (pts 64, 73–76). New capacity needs a decarbonisation plan, energy-audit follow-up and low-carbon technology (pt 67). The catchment area becomes 150 km / 90 minutes instead of about 100 km / 60 minutes (pt 39(30)), with new presumptions of no significant distortion (pts 78, 100). Start-up aid is abolished (pt 25), and the section on the existence of aid is replaced by the 2016 Notice (pt 12). Publication now starts at EUR 100 000 (pt 50).",
+  points:["Operating aid only up to 1 million passengers (2014: 3 million)","Operating aid ends 3 April 2032 (extra 5 years from 2027)","Operating aid capped at losses plus reasonable profit, with claw-back","Investment aid only up to 3 million (2014: 5 million); 15% above in exceptional cases","Intensities 75% / 50%, +20 pp remote, +20 pp zero-emission or ground power, cap 100%","Green conditions for new capacity (decarbonisation plan, audits, technology)","Catchment area 150 km / 90 minutes (2014: about 100 km / 60 minutes)","Start-up aid abolished; existence of aid left to the 2016 Notice"]},
+{ id:"ax2", title:"Operating aid checklist",
+  q:"An EEA EFTA State wants to notify operating aid for a regional airport for 2027–2031. List what the aid must satisfy under the draft.",
+  model:"The airport must have average traffic of up to 1 million passengers (pts 90–91), and the aid must have an incentive effect: without it, activity at the airport would be significantly reduced (pt 89). Direct grants are appropriate (pt 93). The total must not exceed operating losses plus a reasonable profit over the aid period, and cannot cover losses after 3 April 2032 (pt 95). The State needs a monitoring and claw-back mechanism (pt 96), no aid may be paid for a year in which traffic exceeds 1 million (pt 97), and the aid must not be conditional on deals with specific carriers (pt 98). On competition, the State provides a counterfactual on whether neighbours could take over the traffic (pt 101); undue effects are presumed absent if every neighbouring airport gets GBER operating aid or has significantly different core characteristics (pt 100). The airport must be open to all carriers (pt 103). Schemes last at most 3 years and never beyond 3 April 2032 (pt 104), and aid to an airport with a neighbouring airport (within 150 km / 90 minutes) must be notified individually (pt 105).",
+  points:["Average traffic up to 1 million (pt 91)","Incentive effect: activity would be significantly reduced (pt 89)","Max operating losses plus reasonable profit; nothing after 3 April 2032 (pt 95)","Monitoring and claw-back (pt 96)","No payment for any year above 1 million (pt 97)","No conditions tied to specific air carriers (pt 98)","Counterfactual on neighbours; presumption in pt 100 (pts 100–101)","Open to all carriers; schemes max 3 years; individual notification with a neighbour (pts 103–105)"]},
+{ id:"ax3", title:"Bringing it into the EEA",
+  q:"Explain how the revised air transport guidelines will apply in the EEA EFTA States, and name the main adaptations ESA's version will need.",
+  model:"Commission guidelines do not apply in the EEA EFTA States by themselves, and they are not incorporated through the EEA Joint Committee. ESA adopts corresponding guidelines of its own under Article 5(2)(b) of the Surveillance and Court Agreement, after consulting the Commission and the EFTA States, as foreseen in paragraph II under 'GENERAL' in Annex XV to the EEA Agreement, to ensure homogeneous application of the State aid rules. ESA did this for the 2014 Guidelines and for the 2023 prolongation of the transitional period to 3 April 2027. The adaptations follow ESA's usual pattern: Treaty references become EEA references (Article 107(3)(c) TFEU to Article 61(3)(c) EEA, Article 107(2)(a) to Article 61(2)(a), Article 106(2) to Article 59(2)); appropriate measures under Article 108(1) TFEU become measures under Article 1(1) in Part I of Protocol 3 to the Surveillance and Court Agreement; 'Member States' becomes 'EEA EFTA States', the 'internal market' the functioning of the EEA Agreement, and the Commission ESA. Dates such as the [●] deadline to amend existing schemes and the 2-month deadline for agreement need ESA-specific values. Substantively, the 'remote regions' definition matters: islands and sparsely populated areas can apply in Norway and Iceland, while outermost regions and the named Member State territories do not.",
+  points:["Not via the Joint Committee: ESA adopts corresponding guidelines","Legal basis: Article 5(2)(b) SCA, after consulting the Commission and EFTA States","Homogeneity: Annex XV, 'GENERAL' paragraph II","Precedents: 2014 Guidelines and the 2023 prolongation","Treaty references: Art. 61(3)(c), 61(2)(a), 59(2) EEA","Appropriate measures: Art. 1(1), Part I of Protocol 3 SCA","ESA-specific deadlines for amending schemes and agreement","Remote regions: islands and sparsely populated areas apply in the EEA EFTA States"]},
+];
+
+function airCompare(){
+  const rows = [
+    ["Operating aid: who", "Airports up to 3 million passengers", "Airports up to 1 million passengers", [["AIR14","pt 119"],["AIR26","pt 91"]]],
+    ["Operating aid: until", "4 April 2024, prolonged to 3 April 2027", "3 April 2032 (losses after that: no aid)", [["AIR14","pt 112"],["AIR26","pt 86, 95"]]],
+    ["Operating aid: how much", "50% of initial funding gap (2009–2013) over 10 years; 80% for 5 years up to 700 000", "Operating losses + reasonable profit, claw-back, nothing in years above 1 million", [["AIR14","pt 128, 130"],["AIR26","pt 95–97"]]],
+    ["Operating aid schemes", "10-year transitional period", "Max 3 years, not beyond 3 April 2032", [["AIR14","pt 134"],["AIR26","pt 104"]]],
+    ["Investment aid: who", "Up to 5 million (above: very exceptional)", "Up to 3 million (above: very exceptional, max 15%)", [["AIR14","pt 101, 105"],["AIR26","pt 64, 76"]]],
+    ["Investment intensities", "<1m: 75%; 1–3m: 50%; 3–5m: 25%; +20% remote", "<1m: 75%; 1–3m: 50%; +20 pp remote; +20 pp zero-emission or ground power; cap 100%", [["AIR14","pt 101–102"],["AIR26","pt 73–74"]]],
+    ["New capacity", "Must meet medium-term demand; no duplication", "Decarbonisation plan in [5] years, energy audits ([3]-year payback), low-carbon tech", [["AIR14","pt 85"],["AIR26","pt 67"]]],
+    ["Investment schemes", "Encouraged below 3 million", "Max 5 years", [["AIR14","pt 109"],["AIR26","pt 83"]]],
+    ["Always notify individually (investment)", "Above 3m; >75% below 1m (not remote); relocation; freight >200 000 t; new airport; within 100 km / 60 min", "Above 2m; relocation; new airport; any neighbouring airport", [["AIR14","pt 111"],["AIR26","pt 84"]]],
+    ["Catchment area", "About 100 km / 60 min, flexible", "150 km unless over 90 min; scheduled-service airports only", [["AIR14","pt 25(12)"],["AIR26","pt 39(30)"]]],
+    ["Start-up aid", "50% of airport charges, 3 years", "Removed", [["AIR14","pt 150"],["AIR26","pt 25"]]],
+    ["Existence of aid", "Own section (MEO, incremental profitability)", "2016 Notice on the notion of aid", [["AIR14","pt 53–66"],["AIR26","pt 12"]]],
+    ["Publication of awards", "Waiver possible below EUR 200 000", "Above EUR 100 000, within 6 months", [["AIR14","pt 162"],["AIR26","pt 50, 53"]]],
+    ["Ex post evaluation", "Large or novel schemes", "Investment schemes > EUR 150m a year or EUR 750m in total, over 3 years", [["AIR14","pt 166–167"],["AIR26","pt 117"]]],
+    ["Applies to", "From 4 April 2014", "Decisions after 3 April 2027", [["AIR14","pt 171"],["AIR26","pt 127"]]],
+  ];
+  return h("section", {class:"card", id:"n-deck"},
+    h("div", {class:"eyebrow"}, "2014 vs 2026"),
+    h("h3", null, "The changes side by side"),
+    h("div", {class:"tablewrap"}, h("table", null,
+      h("thead", null, h("tr", null, h("th", null, "Topic"), h("th", null, "2014 Guidelines"), h("th", null, "2026 draft"), h("th", null, "Source"))),
+      h("tbody", null, rows.map(([t, o, n, ci]) => h("tr", null, h("td", null, h("b", null, t)), h("td", null, o), h("td", null, n), h("td", null, chips(ci))))))),
+    h("p", {class:"muted", style:"font-size:.85rem"}, "Draft figures in [brackets] are still open. The draft has not been adopted by the Commission; ESA is expected to adopt corresponding guidelines for the EEA EFTA States once the final text exists, as it did in 2014 and 2023."));
+}
+
 const COURSES = {
   imp:{title:"Imputability Trainer", sub:"Article 61(1) EEA: is the measure the State's?", mark:"¶", short:"Imputability",
     labHead:"Apply the indicators to facts",
@@ -1213,6 +1661,11 @@ const COURSES = {
     labIntro:"Fictional grants to test against Regulation 651/2014. Sort every fact: does it support block exemption, count against it, or is it not decisive on its own? Then give your verdict.",
     gradeTopic:"block exemption under the General Block Exemption Regulation (Commission Regulation (EU) No 651/2014, as consolidated on 1 July 2023), in particular Chapter I and Article 26 on research infrastructures",
     gradeTraps:"for example wrong thresholds or intensities, treating land purchase or permits as start of works, ignoring Chapter I, or assuming funding of non-economic activities is aid"},
+  air:{title:"Air Transport Trainer", sub:"The 2026 draft guidelines, and what changes from 2014", mark:"✈︎", short:"Air transport",
+    labHead:"Test a measure against the draft",
+    labIntro:"Fictional aid measures to test against the 2026 draft Guidelines on State aid to the air transport sector. Sort every fact: does it support compatibility, count against it, or is it not decisive on its own? Then give your verdict.",
+    gradeTopic:"the Commission services' 2026 draft Guidelines on State aid to the air transport sector, compared with the 2014 Guidelines on State aid to airports and airlines, and their adoption in the EEA by the EFTA Surveillance Authority",
+    gradeTraps:"for example applying 2014 thresholds (3 million for operating aid, 5 million for investment aid, 100 km / 60 minutes), assuming start-up aid still exists, or forgetting that operating aid ends on 3 April 2032"},
 };
 let UNITS = IMP_UNITS, LABS = IMP_LABS, EXPLAINS = IMP_EXPLAINS;
 
@@ -2007,7 +2460,7 @@ const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
 const LS_KEY = "imputability-trainer-v1";
 const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{done:[], tries:{}}, course:"imp", updatedAt:0};
-const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
+const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...AIR_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"air"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
 const CARD = Object.fromEntries([...ALL_CARDS, ...LADDER.map(c => c.brief)].map(c => [c.id, c]));
 
 /* Fuller explanations: every answer says why it is right, in context. */
@@ -2078,7 +2531,7 @@ const LAB_WHY_FIX = {
  "chp:1": "Who pays decides whether State resources are used, not whether the State adopted the measure. For imputability this fact is neutral."
 };
 LABS.forEach(l => l.facts.forEach((f, i) => { const w = LAB_WHY_FIX[l.id + ":" + i]; if(w) f.why = w; }));
-const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
+const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS, ...AIR_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
 
 function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
 function loadLocal(){ try{ const s = localStorage.getItem(LS_KEY); return s ? Object.assign(fresh(), JSON.parse(s)) : null; }catch(e){ return null; } }
@@ -2161,11 +2614,11 @@ function ladderPassed(){ return ladderDone().size; }
 function currentLevel(){ const d = ladderDone(); const i = LADDER.findIndex(c => !d.has(c.id)); return i < 0 ? LADDER.length : i; }
 function inMix(c){ return c.unit !== "ladder" || ladderDone().has(LADDER[c.lvl].id); }
 function mixCards(){ return ALL_CARDS.filter(c => c.course === curCourse() && inMix(c)); }
-function curCourse(){ return S.course === "gber" ? "gber" : "imp"; }
+function curCourse(){ return COURSES[S.course] ? S.course : "imp"; }
 function courseCards(){ return ALL_CARDS.filter(c => c.course === curCourse()); }
 function applyCourse(){
-  const g = curCourse() === "gber";
-  UNITS = g ? GBER_UNITS : IMP_UNITS; LABS = g ? GBER_LABS : IMP_LABS; EXPLAINS = g ? GBER_EXPLAINS : IMP_EXPLAINS;
+  const c = curCourse();
+  UNITS = {imp:IMP_UNITS, gber:GBER_UNITS, air:AIR_UNITS}[c]; LABS = {imp:IMP_LABS, gber:GBER_LABS, air:AIR_LABS}[c]; EXPLAINS = {imp:IMP_EXPLAINS, gber:GBER_EXPLAINS, air:AIR_EXPLAINS}[c];
 }
 function setCourse(c){
   if(curCourse() === c) return;
@@ -2225,7 +2678,7 @@ function h(tag, props, ...kids){
   for(const k of kids.flat(Infinity)){ if(k == null || k === false) continue; el.append(k instanceof Node ? k : document.createTextNode(String(k))); }
   return el;
 }
-function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? (/^(Art|recital)/.test(p) ? " " + p : " ¶" + p) : "")))); }
+function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? (/^(Art|recital|pt|fn)/.test(p) ? " " + p : " ¶" + p) : "")))); }
 const ICON = {
   flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2C17.6 10.7 19 13 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.5 9.5 8 12 2z"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
@@ -2253,7 +2706,7 @@ function topBar(){
   const s = liveStreak();
   return h("header", {class:"top"},
     h("div", {class:"brand"}, h("div", {class:"mark", "aria-hidden":"true"}, COURSES[curCourse()].mark), h("div", null, h("h1", null, COURSES[curCourse()].title), h("small", null, COURSES[curCourse()].sub))),
-    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber"].map(k =>
+    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber", "air"].map(k =>
       h("button", {"aria-pressed": curCourse() === k ? "true" : "false", onclick:() => setCourse(k)}, COURSES[k].short))),
     h("div", {class:"stat flame", title:"Day streak", html:ICON.flame + `<span>${s}</span><span class="lbl">day${s === 1 ? "" : "s"}</span>`}),
     h("div", {class:"stat", title:"XP today", style:"color:var(--accent)", html:ICON.bolt + `<span>${todayXp()}</span><span class="lbl">/ ${S.goal} XP</span>`})
@@ -2290,7 +2743,7 @@ function homeView(){
 
   const units = h("section", {class:"units", "aria-label":"Units"}, UNITS.map((u, i) => {
     const m = unitMastery(u);
-    const n = (curCourse() === "gber" || i === 0) ? i + 1 : i + 2;
+    const n = (curCourse() !== "imp" || i === 0) ? i + 1 : i + 2;
     const el = h("div", {class:"card unit" + (u === next ? " next" : "") + (m >= 80 ? " mastered" : "")},
       h("div", {class:"num"}, String(n).padStart(2, "0")),
       h("div", {style:"min-width:0"},
@@ -2853,14 +3306,14 @@ function notesView(){
   const sel = noteUnit;
   return h("main", {class:"stack notes"},
     h("nav", {class:"chips", "aria-label":"Units"}, UNITS.map(u => h("button", {class:"chip", style: sel === u.id ? "background:var(--accent);color:var(--accent-ink)" : null, onclick:() => { noteUnit = u.id; render(); document.getElementById("n-" + u.id)?.scrollIntoView({behavior:"smooth"}); }}, u.title)),
-      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, curCourse() === "gber" ? "Key numbers" : "Case deck")),
+      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, {gber:"Key numbers", air:"2014 vs 2026"}[curCourse()] || "Case deck")),
     h("p", {class:"muted", style:"margin:0"}, "Tip: try a unit's questions before reading its notes. Guessing first, then reading, beats reading first (the pretesting effect)."),
     UNITS.map((u, i) => h("section", {class:"card", id:"n-" + u.id},
-      h("div", {class:"eyebrow"}, "Unit " + String((curCourse() === "gber" || i === 0) ? i + 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
+      h("div", {class:"eyebrow"}, "Unit " + String((curCourse() !== "imp" || i === 0) ? i + 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
       h("h3", null, u.title),
       h("div", {html:u.primer}),
       h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise this unit"))),
-    curCourse() === "gber" ? gberKeyNumbers() : h("section", {class:"card", id:"n-deck"},
+    curCourse() === "gber" ? gberKeyNumbers() : curCourse() === "air" ? airCompare() : h("section", {class:"card", id:"n-deck"},
       h("div", {class:"eyebrow"}, "Case deck"),
       h("h3", null, "The cases, one line each"),
       h("p", {class:"muted", style:"margin:0 0 8px"}, "To learn the cases properly, names included, climb the ", h("button", {class:"chip", onclick:() => go("ladder")}, "Case Ladder"), " one level at a time."),
@@ -2917,7 +3370,7 @@ function progressView(){
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Mastery by unit"),
       UNITS.map(u => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, u.title), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, unitMastery(u) + "%")), h("div", {class:"bar"}, h("i", {style:`width:${unitMastery(u)}%`})))),
-      curCourse() === "gber" ? null : h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, `Case Ladder (${ladderPassed()}/${LADDER.length} cases unlocked)`), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, ladderMastery() + "%")), h("div", {class:"bar gold"}, h("i", {style:`width:${ladderMastery()}%`})))),
+      curCourse() !== "imp" ? null : h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"row", style:"justify-content:space-between"}, h("span", null, `Case Ladder (${ladderPassed()}/${LADDER.length} cases unlocked)`), h("span", {class:"muted", style:"font-variant-numeric:tabular-nums"}, ladderMastery() + "%")), h("div", {class:"bar gold"}, h("i", {style:`width:${ladderMastery()}%`})))),
     h("section", {class:"card stack"},
       h("div", {class:"eyebrow"}, "Cards by review interval"),
       h("div", {class:"boxes", role:"img", "aria-label":"Number of cards in each review interval"}, boxCounts.map((n, i) => h("div", null, h("em", null, n), h("i", {style:`height:${Math.round(80 * n / maxB)}%`}), h("span", null, labels[i]))))),
