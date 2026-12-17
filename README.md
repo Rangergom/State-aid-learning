@@ -48,6 +48,29 @@ A third course, **Air transport** in the header switch, teaches the Commission s
 
 The draft has not been adopted by the Commission. Figures in [brackets] (for example [500 000] passengers, the [5]-year decarbonisation plan, the [3]-year payback) and the [●] deadline are still open, so check the final text once it is adopted.
 
+## Terminology Trainer
+
+A fourth course, **Terminology** in the header switch, teaches the working vocabulary of ESA's Competition and State Aid Directorate: what each term is called and what it means in practice.
+
+- **8 units, 66 cards:**
+  - before notification (pre-notification, the standstill obligation, comfort letters, the simplified procedure, a complete notification);
+  - the preliminary examination (phase 1 decisions, the two-month period, requests for information, deemed authorisation);
+  - the formal investigation (the opening decision, publication in the EEA Supplement, interested parties, positive, conditional and negative decisions);
+  - unlawful aid and recovery (misuse of aid, suspension and recovery injunctions, recovery interest, the 10-year limitation period);
+  - existing aid, schemes and monitoring (appropriate measures, annual reports, evaluation plans);
+  - complaints, confidentiality and national courts;
+  - inside ESA (the College, written and delegation procedures, COL numbering, Protocols 3 and 4 to the SCA);
+  - competition: antitrust and mergers (dawn raids, the statement of objections, access to the file, the hearing officer, commitments, leniency, fines, how cases are allocated between ESA and the Commission).
+- **2 Case Lab scenarios** (a ski lift and a ferry operator), **3 Explain-it prompts**, and a **filterable glossary of 74 terms** in the notes.
+- Informal terms ("phase 1", "comfort letter", "dawn raid") are taught alongside the formal ones in Protocol 3 and Protocol 4.
+
+**Sources**:
+- Protocols 3 and 4 to the Surveillance and Court Agreement (SCA), the EEA Agreement and Protocol 24 to it.
+- ESA's guidance: Best Practice Guidelines (534/09/COL), simplified procedure (533/09/COL), professional secrecy, recovery interest, national courts (81/23/COL), the complaints, network and leniency notices, and the hearing officer's terms of reference (442/12/COL).
+- ESA decisions and comfort letters.
+
+Internal jargon that does not appear in public documents could not be checked.
+
 **Sources**: ESA Guidelines on the notion of State aid (Decision 3/17/COL) ¶38–46, and the judgments cited in the app. Paragraph references were checked against the full texts.
 
 **Learning design**: retrieval practice and distributed practice, the two "high utility" techniques in Dunlosky et al. (2013), *Improving Students' Learning With Effective Learning Techniques*, Psychological Science in the Public Interest 14(1). The app adds interleaving, elaborative feedback, the hypercorrection effect and application to fact patterns.

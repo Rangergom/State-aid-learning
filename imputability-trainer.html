@@ -50,6 +50,7 @@ h1,h2,h3{font-family:var(--f-display); line-height:1.15; text-wrap:balance; marg
 .switch{display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
 .switch button{border:0; background:transparent; padding:6px 12px; border-radius:999px; font-weight:700; font-size:.85rem; color:var(--muted)}
 .switch button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+@media (max-width:480px){.switch{flex-wrap:wrap; border-radius:16px}.switch button{padding:6px 9px; font-size:.8rem}}
 .stat{display:flex; align-items:center; gap:6px; font-weight:700; font-variant-numeric:tabular-nums; padding:6px 10px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
 .stat svg{width:18px; height:18px}
 .stat.flame{color:var(--gold)}
@@ -271,6 +272,23 @@ const SRC = {
   PREUSSEN:{s:"PreussenElektra C-379/98", u:EL("61998CJ0379")},
   STEIN:{s:"Steinike & Weinlig 78/76", u:EL("61976CJ0078")},
   GBER:{s:"GBER", full:"Commission Regulation (EU) No 651/2014, consolidated version of 1 July 2023", u:EL("02014R0651-20230701")},
+  P3:{s:"P3", full:"Protocol 3 to the Surveillance and Court Agreement (State aid). Articles are in Part II unless Part I is stated", u:"https://www.efta.int/sites/default/files/documents/legal-texts/the-surveillance-and-court-agreement/agreement-annexes-and-protocols/Protocol-3-on-the-functions-and-powers-of-the-EFTA.pdf"},
+  P4:{s:"Protocol 4 SCA", full:"Protocol 4 to the Surveillance and Court Agreement (competition); Chapter II mirrors Regulation 1/2003", u:"https://www.efta.int/sites/default/files/documents/legal-texts/eea/other-legal-documents/adopted-joint-committee-decisions/2013%20-%20English/Protocol-4-on-the-functions-and-powers-of-the-EFTA.pdf"},
+  EEA:{s:"EEA Agreement", full:"Agreement on the European Economic Area, main part", u:"https://www.efta.int/sites/default/files/media/documents/legal-texts/eea/the-eea-agreement/Main%20Text%20of%20the%20Agreement/EEAagreement.pdf"},
+  P24:{s:"Protocol 24 EEA", full:"Protocol 24 to the EEA Agreement on cooperation in the field of control of concentrations", u:"https://www.efta.int/sites/default/files/documents/legal-texts/eea/the-eea-agreement/Protocols%20to%20the%20Agreement/protocol24.pdf"},
+  BP:{s:"ESA best practice", full:"ESA Guidelines on best practice for the conduct of State aid control procedures (Decision 534/09/COL)", u:EL("E2009C0534")},
+  SIMP:{s:"ESA simplified procedure", full:"ESA Guidelines on a simplified procedure for treatment of certain types of State aid (Decision 533/09/COL)", u:EL("E2009C0533")},
+  SECR:{s:"ESA professional secrecy", full:"ESA Guidelines on professional secrecy in State aid decisions (Decision 15/04/COL)", u:EL("E2004C0015")},
+  NCRT:{s:"ESA national courts", full:"ESA Guidelines on the enforcement of State aid rules by national courts (Decision 81/23/COL)", u:EL("E2023C0081")},
+  REC:{s:"ESA 195/04/COL", full:"ESA Decision 195/04/COL on the implementing provisions under Article 27 of Part II of Protocol 3 (notification forms, reports, recovery interest)", u:EL("E2004C0195")},
+  RAG:{s:"ESA RAG", full:"ESA Guidelines on Regional State Aid for 2022-2027 (Decision 269/21/COL)", u:EL("E2021C0269")},
+  LEN:{s:"ESA leniency notice", full:"ESA Notice on immunity from fines and reduction of fines in cartel cases (2009)", u:"https://csa-search.eu/doc/E2009C1203(01)"},
+  COMPL:{s:"ESA complaints notice", full:"ESA Notice on the handling of complaints under Articles 53 and 54 EEA (2007)", u:"https://csa-search.eu/doc/E2007C1129(01)"},
+  NET:{s:"ESA network notice", full:"ESA Notice on cooperation within the EFTA Network of Competition Authorities (2006)", u:"https://csa-search.eu/doc/E2006C0921(01)"},
+  HO:{s:"ESA hearing officer", full:"ESA Decision 442/12/COL on the function and terms of reference of the hearing officer", u:EL("E2012C0442")},
+  ELK:{s:"Elkjøp commitments notice", full:"ESA notice under Article 27(4) of Chapter II of Protocol 4 on commitments offered by Elkjøp (2025)", u:"https://csa-search.eu/doc/E2025C06068"},
+  MIN:{s:"ESA College minutes", full:"Minutes of ESA College meetings (e.g. 8 July 2026)", u:"https://csa-search.eu/doc/ESAPUB%3Acollege-meeting-minutes-13-4"},
+  COMFORT:{s:"ESA comfort letter", full:"Example: ESA letter concluding pre-notification contacts, Narvikfjellet ski resort (2024)", u:"https://csa-search.eu/doc/ESALT%3ALetter_concluding_pre-notification_contacts_-_Narvikfjellet_ski_resort_-final-.pdf"},
   AIR26:{s:"Draft 2026", full:"Draft Communication from the Commission: Guidelines on State aid to the air transport sector (Commission services draft, 2026; not adopted). Link: the Commission's consultation page", u:"https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/13915-State-aid-in-the-aviation-sector-Commission-guidelines-on-airports-and-airlines-revision-/public-consultation_en"},
   AIR14:{s:"2014 Guidelines", full:"Communication from the Commission: Guidelines on State aid to airports and airlines (OJ C 99, 4.4.2014, p. 3)", u:EL("52014XC0404(01)")},
   ESA14:{s:"ESA 216/14/COL", full:"ESA Decision No 216/14/COL of 28 May 2014 adopting new Guidelines on State aid to airports and airlines", u:EL("E2014C0216")},
@@ -1650,6 +1668,520 @@ function airCompare(){
     h("p", {class:"muted", style:"font-size:.85rem"}, "Draft figures in [brackets] are still open. The draft has not been adopted by the Commission; ESA is expected to adopt corresponding guidelines for the EEA EFTA States once the final text exists, as it did in 2014 and 2023."));
 }
 
+/* ============================================================
+   TERMINOLOGY COURSE: working vocabulary of ESA's Competition and State Aid Directorate
+   Sources: Protocols 3 and 4 SCA, the EEA Agreement and ESA's procedural guidelines and notices
+   ============================================================ */
+const P3 = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.P3.u}">P3 ${p}</a>`;
+const BPc = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.BP.u}">Best practice ¶${p}</a>`;
+const TERM_UNITS = [
+{ id:"t-pre", title:"Before notification", sub:"Pre-notification, standstill and the simplified procedure",
+  primer:`<p class="research-note">This course teaches the words used in ESA's State aid and competition work and what each one means in practice. Every term is tied to its legal source: Part I and Part II of Protocol 3 SCA for State aid, Protocol 4 SCA and Articles 53–57 EEA for competition, and ESA's procedural guidelines. 'P3 Art. 4(5)' means Article 4(5) of Part II of Protocol 3, unless 'Part I' is stated.</p>
+  <ul>
+   <li><b>Notification obligation / Article 1(3) notification:</b> plans to grant or alter aid must be notified to ESA in time for it to comment (Article 1(3) of Part I) ${P3("Part I Art. 1(3)")} ${P3("Art. 2(1)")}</li>
+   <li><b>Standstill obligation:</b> notifiable aid must not be put into effect before ESA has taken, or is deemed to have taken, a decision authorising it ${P3("Art. 3")}</li>
+   <li><b>Pre-notification (contacts):</b> informal, confidential and voluntary discussions with the EFTA State before notifying, based on a <b>draft notification form</b>. ESA normally holds a first contact within 2 weeks; contacts should normally last no more than 2 months ${BPc("10–14, 17")}</li>
+   <li><b>Informal preliminary assessment:</b> ESA's non-binding view at the end of pre-notification on completeness and prima facie compatibility. It is not an official position ${BPc("16")}</li>
+   <li><b>Comfort letter:</b> the informal name for ESA's letter concluding pre-notification contacts, typically saying that the pre-notified measure 'appears not to constitute state aid' ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.COMFORT.u}">Comfort letter</a>`}</li>
+   <li><b>Mutually agreed planning:</b> structured cooperation on the expected course and timing of a novel, complex, sensitive or urgent case ${BPc("19–24")}</li>
+   <li><b>Simplified procedure / short-form decision:</b> for standard measures that only need checking against existing rules, ESA aims to adopt a short-form decision within <b>20 working days</b> of notification ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SIMP.u}">Simplified procedure ¶1–2, 22</a>`}</li>
+   <li><b>Complete notification:</b> a notification containing all the information ESA needs to decide. The 2-month clock starts the day after a complete notification ${P3("Art. 2(2), 4(5)")}</li>
+  </ul>`,
+  cards:[
+  {id:"ta1", type:"mc", q:"What do we call the informal, confidential talks between ESA and an EFTA State about a planned measure before it is formally notified?",
+   opts:["Pre-notification","Preliminary examination","Mutually agreed planning","State of play contacts"], a:0,
+   why:"Pre-notification contacts let ESA and the EFTA State discuss the legal and economic aspects informally and in confidence before notification, improving the quality and completeness of the notification. The preliminary examination only starts once the measure is notified.",
+   cite:[["BP","10, 17"]]},
+  {id:"ta2", type:"mc", q:"What is the 'standstill obligation'?",
+   opts:["Notifiable aid may not be put into effect before ESA authorises it","ESA may not decide while national court proceedings are still pending","The EFTA State must freeze a scheme while ESA reviews it","Interested parties must wait one month before commenting"], a:0,
+   why:"Article 3 of Part II of Protocol 3 (and the last sentence of Article 1(3) of Part I): aid notifiable under Article 2(1) must not be put into effect before ESA has taken, or is deemed to have taken, a decision authorising it. Aid paid in breach is 'unlawful aid'.",
+   cite:[["P3","Art. 3"],["P3","Part I Art. 1(3)"]]},
+  {id:"ta3", type:"tf", q:"ESA's informal preliminary assessment at the end of pre-notification is a binding position that the EFTA State can rely on.", a:false,
+   why:"The best practice guidelines say the assessment is non-binding and not an official position of ESA. It is informal guidance on the completeness of the draft notification and the prima facie compatibility of the project.",
+   cite:[["BP","16"]]},
+  {id:"ta4", type:"mc", q:"What is a 'comfort letter' in ESA practice?",
+   opts:["A letter concluding pre-notification, giving ESA's informal view","A formal decision that a measure involves no State aid","A letter of formal notice in infringement proceedings","A guarantee that ESA will never open a formal investigation later"], a:0,
+   why:"ESA publishes 'comfort letters' that close pre-notification contacts with an informal preliminary assessment, for example that the measure 'appears not to constitute state aid'. A formal no-aid finding is a decision under Article 4(2) of Part II of Protocol 3.",
+   cite:[["COMFORT",""],["P3","Art. 4(2)"]]},
+  {id:"ta5", type:"cloze", text:"Under the simplified procedure, ESA aims to adopt a [short-form decision] within [20 working days] of notification.",
+   extra:["formal decision", "2 months"],
+   why:"The simplified procedure is for measures that only need checking against existing rules and practice, without discretion. Without it, the ordinary deadline for the preliminary examination is 2 months from a complete notification.",
+   cite:[["SIMP","2, 22"],["P3","Art. 4(5)"]]},
+  {id:"ta6", type:"mc", q:"A notifying EFTA State and ESA agree on priority treatment, the information to be supplied and the likely timetable of a very novel case. What is this called?",
+   opts:["Mutually agreed planning","Agreed suspension","Pre-notification","Simplified procedure"], a:0,
+   why:"Mutually agreed planning is structured cooperation on the likely course and timeframe of a particularly novel, technically complex, sensitive or urgent case. It normally takes place at the end of pre-notification and is followed by formal notification.",
+   cite:[["BP","19–23"]]},
+  {id:"ta7", type:"tf", q:"As a general rule, pre-notification contacts should last no longer than 2 months and be followed by a complete notification.", a:true,
+   why:"Paragraph 14 of the best practice guidelines. Complex cases (rescue aid, large R&D or individual aid, large schemes) may take longer, so EFTA States should start early. ESA normally holds the first contact within 2 weeks of receiving a draft notification form.",
+   cite:[["BP","13–14"]]},
+  {id:"ta8", type:"match", q:"Match each pre-notification term with its meaning.",
+   pairs:[["Draft notification form","The basis for pre-notification discussions"],["Informal preliminary assessment","ESA's non-binding view at the end of pre-notification"],["Comfort letter","Letter closing pre-notification, e.g. 'appears not to be aid'"],["Complete notification","All the information ESA needs to take a decision"]],
+   why:"Pre-notification runs on a draft notification form, ends with ESA's informal preliminary assessment (published as a comfort letter in some no-aid cases) and should lead to a complete notification, which starts the 2-month clock.",
+   cite:[["BP","13, 16"],["P3","Art. 2(2)"]]},
+  ]},
+
+{ id:"t-prelim", title:"The preliminary examination", sub:"The first two months after notification",
+  primer:`<ul>
+   <li><b>Preliminary examination (phase 1):</b> ESA examines the notification as soon as it is received ${P3("Art. 4(1)")}. It ends with one of three decisions within <b>2 months</b> of a complete notification ${P3("Art. 4(5)")}:
+    <ul><li><b>No-aid decision</b>: the measure is not aid ${P3("Art. 4(2)")}</li>
+    <li><b>Decision not to raise objections</b>: no doubts, the aid is compatible ${P3("Art. 4(3)")}</li>
+    <li><b>Decision to initiate the formal investigation procedure</b> (opening decision): ESA has doubts ${P3("Art. 4(4)")}</li></ul></li>
+   <li><b>Request for information (RFI):</b> if the notification is incomplete, ESA asks for what is missing ${P3("Art. 5(1)")}; normally one comprehensive request 4–6 weeks after notification, and generally no more than two rounds of questions before opening ${BPc("25–26")}</li>
+   <li><b>Reminder, then deemed withdrawn:</b> if the answer does not come in time, ESA sends a reminder; if it still does not come, the notification is deemed withdrawn, unless the State states with reasons that it is complete ${P3("Art. 5(2)–(3)")}</li>
+   <li><b>Agreed suspension:</b> the preliminary examination can be paused for an agreed period, for example so the State can amend its project ${BPc("27")}</li>
+   <li><b>State of play contacts:</b> on request, ESA tells the notifying State where the case stands ${BPc("28")}</li>
+   <li><b>Lapse of time / deemed authorisation:</b> if ESA misses the 2 months, the aid is deemed authorised; the State may implement after giving <b>prior notice</b>, unless ESA decides within <b>15 working days</b> ${P3("Art. 4(6)")}</li>
+   <li><b>Withdrawal of the notification:</b> the State may withdraw before ESA decides ${P3("Art. 8")}</li>
+  </ul>`,
+  cards:[
+  {id:"tb1", type:"match", q:"Match each phase 1 outcome with its name.",
+   pairs:[["The measure is not aid","No-aid decision, Art. 4(2)"],["No doubts as to compatibility","Decision not to raise objections, Art. 4(3)"],["Doubts as to compatibility","Opening decision, Art. 4(4)"],["ESA misses the 2-month deadline","Deemed authorisation, Art. 4(6)"]],
+   why:"Article 4 of Part II of Protocol 3 lists the three decisions ending the preliminary examination. If ESA takes none within the 2-month period, the aid is deemed authorised, and the State may implement after prior notice unless ESA decides within 15 working days.",
+   cite:[["P3","Art. 4(2)–(6)"]]},
+  {id:"tb2", type:"mc", q:"What is a 'decision not to raise objections'?",
+   opts:["A phase 1 decision that notified aid is compatible","A decision that the measure is not State aid at all","A decision closing a complaint as a non-priority","A decision to close the formal investigation"], a:0,
+   why:"Article 4(3) of Part II: after the preliminary examination, no doubts are raised as to compatibility, so ESA declares the measure compatible. It must state which exception under the EEA Agreement it applied (e.g. Article 61(3)(c)).",
+   cite:[["P3","Art. 4(3)"]]},
+  {id:"tb3", type:"mc", q:"When does the 2-month period for the preliminary examination start?",
+   opts:["The day after receipt of a complete notification","The day the draft notification form is received","The day ESA acknowledges receipt of the notification","The day the State publishes its aid scheme"], a:0,
+   why:"Article 4(5): the period begins on the day following receipt of a complete notification. A notification counts as complete if ESA does not ask for further information within 2 months of receiving it or the last answer.",
+   cite:[["P3","Art. 4(5)"]]},
+  {id:"tb4", type:"tf", q:"If an EFTA State fails to answer a request for information even after a reminder, the notification is deemed withdrawn.", a:true,
+   why:"Article 5(3), unless the period was extended by agreement or the State explains, with reasons, that it considers the notification complete. In that case the 2-month period starts the day after ESA receives that statement.",
+   cite:[["P3","Art. 5(2)–(3)"],["BP","26"]]},
+  {id:"tb5", type:"mc", q:"ESA has not decided within 2 months of a complete notification. What can the EFTA State do?",
+   opts:["Implement after prior notice, unless ESA decides within 15 working days","Implement at once: the aid is final and can never again be reviewed by ESA","Nothing: it must wait for ESA, however long it takes","Ask the EFTA Court to declare the aid compatible"], a:0,
+   why:"Article 4(6): the aid is deemed authorised, but the State must first give ESA prior notice; ESA can still decide within 15 working days of that notice. Aid authorised this way becomes existing aid (Article 1(b)(iii)).",
+   cite:[["P3","Art. 4(6)"],["P3","Art. 1(b)(iii)"]]},
+  {id:"tb6", type:"cloze", text:"ESA normally sends [one comprehensive] request for information 4–6 weeks after notification, and opens the formal investigation generally after [two rounds] of questions at most.",
+   extra:["three rounds", "a weekly"],
+   why:"Paragraphs 25–26 of the best practice guidelines. Grouping questions keeps phase 1 short; follow-up questions do not by themselves mean ESA has serious difficulties.",
+   cite:[["BP","25–26"]]},
+  {id:"tb7", type:"tf", q:"The preliminary examination can be suspended by common agreement, for example to let the EFTA State bring its project into line with the State aid rules.", a:true,
+   why:"Paragraph 27 of the best practice guidelines: suspension is only for a period agreed in advance. If no complete, prima facie compatible project arrives by then, ESA resumes where it stopped: the notification is deemed withdrawn, or the formal investigation is opened.",
+   cite:[["BP","27"]]},
+  {id:"tb8", type:"mc", q:"What do colleagues usually mean by 'phase 1'?",
+   opts:["The preliminary examination of a notified measure","The pre-notification contacts before notification","The formal investigation procedure","The recovery of unlawful aid"], a:0,
+   why:"'Phase 1' is the preliminary examination under Article 4 of Part II, ending in a no-aid decision, a decision not to raise objections, or an opening decision. 'Phase 2' is the formal investigation procedure under Articles 6–7.",
+   cite:[["P3","Art. 4"],["P3","Art. 6–7"]]},
+  ]},
+
+{ id:"t-fip", title:"The formal investigation", sub:"Opening decision, comments and final decisions",
+  primer:`<ul>
+   <li><b>Formal investigation procedure (FIP, 'phase 2'):</b> the in-depth procedure of Article 1(2) of Part I, opened by a <b>decision to initiate the formal investigation procedure</b> (the 'opening decision') ${P3("Art. 4(4)")}</li>
+   <li><b>Opening decision:</b> summarises the facts and law, gives ESA's preliminary assessment of the aid character and sets out its <b>doubts</b> as to compatibility. It calls on the State and interested parties to comment, normally within <b>1 month</b> ${P3("Art. 6(1)")}</li>
+   <li><b>Invitation to submit comments:</b> the opening decision is published in the EEA Section of the Official Journal and the <b>EEA Supplement</b>, in its authentic language with a <b>meaningful summary</b> in the other languages ${P3("Art. 26(2)")}</li>
+   <li><b>Interested party:</b> any EEA State and anyone whose interests might be affected by the aid: the beneficiary, competitors and trade associations ${P3("Art. 1(h)")}. A party may ask for its identity to be withheld from the State ${P3("Art. 6(2)")}</li>
+   <li><b>Final decisions</b> ${P3("Art. 7")}: <b>no-aid</b> (7(2)); <b>positive</b>: doubts removed, aid compatible (7(3)); <b>conditional</b>: positive decision with conditions and monitoring obligations (7(4)); <b>negative</b>: aid incompatible, not to be put into effect (7(5))</li>
+   <li><b>18 months:</b> ESA endeavours to decide within 18 months of opening, extendable by agreement; after that the State may ask for a decision within 2 months <b>on the information available</b> ${P3("Art. 7(6)–(7)")}. ESA aims to decide within 4 months of the last information ${BPc("44")}</li>
+   <li><b>Revocation:</b> a decision based on incorrect, determining information can be revoked after opening the FIP ${P3("Art. 9")}</li>
+  </ul>`,
+  cards:[
+  {id:"tc1", type:"match", q:"Match each final decision under Article 7 of Part II with its meaning.",
+   pairs:[["Positive decision","Doubts removed: the aid is compatible"],["Conditional decision","Compatible, subject to conditions and monitoring"],["Negative decision","Incompatible: the aid may not be put into effect"],["No-aid decision","The measure turns out not to be aid"]],
+   why:"Article 7(2)–(5) of Part II of Protocol 3. Where the aid was already paid (unlawful aid), a negative decision is combined with an order to recover it (Article 14).",
+   cite:[["P3","Art. 7(2)–(5)"],["P3","Art. 14(1)"]]},
+  {id:"tc2", type:"mc", q:"What must an opening decision contain?",
+   opts:["The facts and law, a preliminary assessment and ESA's doubts","ESA's final finding that the measure is incompatible aid","Only the name of the beneficiary and the amount of aid","An order to suspend the aid until the whole procedure has ended"], a:0,
+   why:"Article 6(1) of Part II: it summarises the relevant issues of fact and law, includes ESA's preliminary assessment of the aid character and sets out the doubts as to compatibility, and invites comments normally within one month.",
+   cite:[["P3","Art. 6(1)"]]},
+  {id:"tc3", type:"mc", q:"Who counts as an 'interested party' in State aid procedure?",
+   opts:["Anyone whose interests might be affected, e.g. competitors","Only the EFTA State that granted the aid","Only the beneficiary of the aid","Only undertakings that lodged a formal complaint"], a:0,
+   why:"Article 1(h) of Part II: any EEA Contracting Party and any person, undertaking or association whose interests might be affected, in particular the beneficiary, competitors and trade associations. Interested parties may comment in the formal investigation (Article 20(1)).",
+   cite:[["P3","Art. 1(h)"],["P3","Art. 20(1)"]]},
+  {id:"tc4", type:"cloze", text:"The opening decision is published in the EEA Section of the Official Journal and the [EEA Supplement], with a [meaningful summary] in languages other than the authentic one.",
+   extra:["EFTA Bulletin", "press release"],
+   why:"Article 26(2) of Part II. ESA aims to publish the opening decision, with the meaningful summaries, within 2 months of adoption if the State does not ask for confidential information to be removed.",
+   cite:[["P3","Art. 26(2)"],["BP","30"]]},
+  {id:"tc5", type:"tf", q:"ESA must close the formal investigation within 18 months, or the aid is deemed authorised.", a:false,
+   why:"Article 7(6) is a best-endeavours target ('as far as possible'), extendable by agreement. There is no deemed authorisation in phase 2; instead the State may ask for a decision within 2 months on the information available (Article 7(7)). Deemed authorisation exists only in phase 1 (Article 4(6)).",
+   cite:[["P3","Art. 7(6)–(7)"],["P3","Art. 4(6)"]]},
+  {id:"tc6", type:"mc", q:"What is a 'conditional decision'?",
+   opts:["A positive decision with conditions and monitoring obligations","A decision that applies only if the EFTA Court agrees","An opening decision that lapses if no one comments","A negative decision that can be cured by repaying the aid with interest"], a:0,
+   why:"Article 7(4) of Part II: ESA may attach to a positive decision conditions for compatibility and obligations to monitor compliance. Using aid in breach of those conditions is 'misuse of aid' (Article 1(g)).",
+   cite:[["P3","Art. 7(4)"],["P3","Art. 1(g)"]]},
+  {id:"tc7", type:"tf", q:"An interested party that comments in the formal investigation can ask for its identity to be withheld from the EFTA State, on grounds of potential damage.", a:true,
+   why:"Article 6(2) of Part II. Its comments are still sent to the State, which may reply normally within one month. ESA sends non-confidential versions of comments to the State (best practice guidelines paragraph 34).",
+   cite:[["P3","Art. 6(2)"],["BP","34"]]},
+  {id:"tc8", type:"mc", q:"What do we call a decision taken 'on the basis of the information available'?",
+   opts:["A decision taken when the State fails to provide information","A decision taken without opening a formal investigation","A short-form decision under the simplified procedure","A decision taken by a single College Member"], a:0,
+   why:"Articles 7(7) and 13(1) of Part II: if the State does not reply (or ignores an information injunction), ESA decides on what it has; if that does not establish compatibility, the decision is negative. The best practice guidelines apply this after one reminder.",
+   cite:[["P3","Art. 7(7), 13(1)"],["BP","37–38"]]},
+  ]},
+
+{ id:"t-unlawful", title:"Unlawful aid and recovery", sub:"Non-notified aid, injunctions and getting the money back",
+  primer:`<ul>
+   <li><b>New aid:</b> all aid that is not existing aid, including <b>alterations</b> to existing aid ${P3("Art. 1(c)")}</li>
+   <li><b>Unlawful aid:</b> new aid put into effect in breach of the standstill obligation (Article 1(3) of Part I). Lawfulness is about <b>procedure</b>, compatibility about <b>substance</b> ${P3("Art. 1(f)")}</li>
+   <li><b>Misuse of aid:</b> aid used by the beneficiary in breach of a decision not to raise objections, a positive or a conditional decision ${P3("Art. 1(g)")}</li>
+   <li><b>Ex officio case:</b> ESA examines information 'from whatever source' about alleged unlawful aid ${P3("Art. 10(1)")}</li>
+   <li><b>Information injunction:</b> a decision requiring the State to provide information after a reminder failed ${P3("Art. 10(3)")}</li>
+   <li><b>Suspension injunction:</b> a decision requiring the State to suspend unlawful aid until ESA decides on compatibility ${P3("Art. 11(1)")}</li>
+   <li><b>Recovery injunction:</b> provisional recovery of unlawful aid, only if (i) the aid character is clear from established practice, (ii) there is urgency, and (iii) there is a serious risk of substantial and irreparable damage to a competitor ${P3("Art. 11(2)")}</li>
+   <li><b>Recovery decision:</b> a negative decision on unlawful aid ordering the State to recover it, unless contrary to a general principle of EEA law ${P3("Art. 14(1)")}</li>
+   <li><b>Recovery interest:</b> interest at a rate fixed by ESA from the date the aid was at the beneficiary's disposal until it is recovered ${P3("Art. 14(2)")}; compounded annually ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.REC.u}">195/04/COL recital 17</a>`}. National courts recovering without an ESA decision apply <b>illegality interest</b> under national law ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.NCRT.u}">National courts ¶81</a>`}</li>
+   <li><b>Limitation period:</b> ESA's power to recover lapses after <b>10 years</b>, interrupted by any action by ESA; after that the aid is existing aid ${P3("Art. 15")}</li>
+   <li><b>Direct referral:</b> if a State does not comply with a decision or an injunction, ESA can bring the matter straight to the EFTA Court, skipping the infringement steps ${P3("Part I Art. 1(2)")} ${P3("Art. 12, 23")}</li>
+  </ul>`,
+  cards:[
+  {id:"td1", type:"mc", q:"What makes aid 'unlawful' in State aid procedure?",
+   opts:["It was put into effect without ESA's authorisation","It was found incompatible after a formal investigation","It was granted to a firm in difficulty","It exceeds the GBER notification thresholds"], a:0,
+   why:"Article 1(f) of Part II: new aid put into effect in contravention of Article 1(3) of Part I (the standstill obligation). Unlawful aid may still be compatible; 'unlawful' is about procedure, 'incompatible' about substance.",
+   cite:[["P3","Art. 1(f)"]]},
+  {id:"td2", type:"tf", q:"Unlawful aid is always incompatible aid.", a:false,
+   why:"Unlawfulness (breach of the standstill obligation) and compatibility are separate questions. ESA can find unlawful aid compatible; then there is no recovery decision, although national courts may still order illegality interest for the period of early payment.",
+   cite:[["P3","Art. 1(f), 14(1)"],["NCRT","81"]]},
+  {id:"td3", type:"mc", q:"A beneficiary uses aid approved by a conditional decision for something the decision did not allow. What is this called?",
+   opts:["Misuse of aid","Unlawful aid","New aid","Aid deemed withdrawn"], a:0,
+   why:"Article 1(g) of Part II: aid used by the beneficiary in contravention of a decision under Article 4(3) or 7(3)–(4). ESA can open the formal investigation in cases of misuse (Article 16).",
+   cite:[["P3","Art. 1(g), 16"]]},
+  {id:"td4", type:"match", q:"Match each injunction with what it orders.",
+   pairs:[["Information injunction","Provide the information ESA asked for"],["Suspension injunction","Stop paying the unlawful aid for now"],["Recovery injunction","Provisionally claw back unlawful aid"],["Recovery decision","Recover incompatible unlawful aid with interest"]],
+   why:"Articles 10(3), 11(1), 11(2) and 14 of Part II of Protocol 3. The first three are interim steps during the examination; the recovery decision ends the case with a negative finding.",
+   cite:[["P3","Art. 10(3), 11, 14"]]},
+  {id:"td5", type:"mc", q:"Which is NOT one of the conditions for a recovery injunction?",
+   opts:["The beneficiary is an undertaking in difficulty","Established practice leaves no doubt about the aid character","There is an urgency to act","There is a serious risk of irreparable damage to a competitor"], a:0,
+   why:"Article 11(2) of Part II sets three cumulative conditions: no doubt about the aid character under established practice, urgency, and a serious risk of substantial and irreparable damage to a competitor. The beneficiary's financial health is not one of them.",
+   cite:[["P3","Art. 11(2)"]]},
+  {id:"td6", type:"cloze", text:"ESA's power to recover aid is subject to a limitation period of [10 years], after which the aid is deemed to be [existing aid].",
+   extra:["5 years", "unlawful aid"],
+   why:"Article 15 of Part II. The period starts when the aid is awarded and is interrupted by any action of ESA (or the State at ESA's request), starting afresh. It is suspended while ESA's decision is before the EFTA Court.",
+   cite:[["P3","Art. 15"]]},
+  {id:"td7", type:"tf", q:"Recovery interest runs from the date the unlawful aid was at the beneficiary's disposal until the date it is recovered.", a:true,
+   why:"Article 14(2) of Part II. ESA fixes the rate in Decision 195/04/COL; it is compounded annually, to remove the advantage of having the money early.",
+   cite:[["P3","Art. 14(2)"],["REC","17"]]},
+  {id:"td8", type:"mc", q:"An EFTA State ignores a recovery decision. What can ESA do?",
+   opts:["Refer the matter directly to the EFTA Court","Recover the aid itself from the beneficiary","Fine the beneficiary for non-compliance","Ask the EEA Joint Committee to enforce it"], a:0,
+   why:"Article 1(2) of Part I and Article 23 of Part II: ESA may bring the matter directly before the EFTA Court, in derogation from the usual infringement steps (Articles 31–32 SCA). Recovery itself is done by the State under national law (Article 14(3)).",
+   cite:[["P3","Part I Art. 1(2)"],["P3","Art. 23, 14(3)"]]},
+  {id:"td9", type:"mc", q:"What does 'ex officio' mean in a State aid case?",
+   opts:["ESA examines possible unlawful aid on its own initiative","ESA acts only after a formal complaint is lodged","The EFTA State notifies on its own initiative","A College Member decides alone, by delegation"], a:0,
+   why:"Article 10(1) of Part II: ESA examines information about alleged unlawful aid 'from whatever source', without delay. A case can start from a complaint, press reports, or ESA's own monitoring.",
+   cite:[["P3","Art. 10(1)"]]},
+  ]},
+
+{ id:"t-existing", title:"Existing aid, schemes and monitoring", sub:"Constant review, appropriate measures and reporting",
+  primer:`<ul>
+   <li><b>Existing aid</b> ${P3("Art. 1(b)")}: (i) aid in place before the EEA Agreement entered into force; (ii) aid authorised by ESA (or by the EFTA States by common accord); (iii) aid deemed authorised under Article 4(6); (iv) aid for which the 10-year limitation period expired; (v) measures that became aid only through the evolution of the EEA market</li>
+   <li><b>Aid scheme vs individual aid vs ad hoc aid:</b> a scheme is an act under which awards can be made without further implementing measures to undertakings defined in general and abstract terms ${P3("Art. 1(d)")}. Individual aid is aid not under a scheme, plus notifiable awards under a scheme ${P3("Art. 1(e)")}. 'Ad hoc aid' is the everyday term for aid not granted under a scheme</li>
+   <li><b>Constant review:</b> ESA keeps all existing aid schemes under constant review in cooperation with the EFTA States ${P3("Part I Art. 1(1)")}. It sends its <b>preliminary view</b> with a month to comment ${P3("Art. 17")}</li>
+   <li><b>Appropriate measures:</b> a <b>recommendation</b> to amend a scheme, add procedural requirements or abolish it ${P3("Art. 18")}. If the State <b>accepts</b>, it is bound; if not, ESA may open the formal investigation ${P3("Art. 19")}</li>
+   <li><b>Annual reports:</b> EFTA States report each year on all existing aid schemes ${P3("Art. 21")}</li>
+   <li><b>On-site monitoring visits:</b> where ESA has serious doubts about compliance with decisions on individual aid ${P3("Art. 22")}</li>
+   <li><b>Block exemption (GBER):</b> exempted aid is not notified, but the State sends <b>summary information</b> within 20 working days and publishes awards above EUR 100 000 (e.g. in the Commission's <b>transparency award module</b>, TAM)</li>
+   <li><b>Ex post evaluation / evaluation plan:</b> large or novel schemes must be evaluated by an independent expert on the basis of a plan approved by ESA ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.RAG.u}">RAG ¶142–149</a>`}</li>
+  </ul>`,
+  cards:[
+  {id:"te1", type:"mc", q:"Which of these is existing aid?",
+   opts:["Aid deemed authorised because ESA missed the phase 1 deadline","Aid paid before ESA's decision on the notification","An alteration to an existing scheme put into effect last year","Aid notified to ESA but not yet decided"], a:0,
+   why:"Article 1(b)(iii) of Part II: aid deemed authorised under Article 4(6) is existing aid. Aid paid before a decision is unlawful (new) aid, and an alteration to existing aid is new aid (Article 1(c)).",
+   cite:[["P3","Art. 1(b)–(c)"]]},
+  {id:"te2", type:"tf", q:"An alteration to an existing aid scheme is new aid, so it must be notified.", a:true,
+   why:"Article 1(c) of Part II defines new aid as all aid that is not existing aid, 'including alterations to existing aid'. It is notifiable under Article 1(3) of Part I unless an exemption, such as the GBER, applies.",
+   cite:[["P3","Art. 1(c)"],["P3","Part I Art. 1(3)"]]},
+  {id:"te3", type:"mc", q:"What are 'appropriate measures' in State aid procedure?",
+   opts:["ESA's recommendation to change or abolish an existing aid scheme","Conditions that ESA attaches to a positive decision on new aid schemes","Interim measures ordered in a competition case","Steps the beneficiary takes to repay aid"], a:0,
+   why:"Article 18 of Part II (and Article 1(1) of Part I): after reviewing an existing scheme, ESA recommends substantive amendment, procedural requirements or abolition. Once accepted, they bind the State (Article 19(1)). New guidelines also propose appropriate measures to bring existing schemes into line.",
+   cite:[["P3","Art. 18–19"],["P3","Part I Art. 1(1)"]]},
+  {id:"te4", type:"tf", q:"If the EFTA State refuses ESA's proposed appropriate measures, ESA can open the formal investigation procedure.", a:true,
+   why:"Article 19(2) of Part II: if ESA, having considered the State's arguments, still finds the measures necessary, it opens proceedings under Article 4(4). Existing aid cannot be recovered; ESA can only act for the future.",
+   cite:[["P3","Art. 19(2)"]]},
+  {id:"te5", type:"mc", q:"What is an 'aid scheme'?",
+   opts:["An act under which awards can be made without further implementing measures","Any aid larger than the de minimis ceiling","A group of individual aid awards to the same beneficiary over time","Aid notified together with an evaluation plan"], a:0,
+   why:"Article 1(d) of Part II: an act on which individual awards can be made, without further implementing measures, to undertakings defined in a general and abstract way, or aid not linked to a specific project for an indefinite period or amount.",
+   cite:[["P3","Art. 1(d)"]]},
+  {id:"te6", type:"match", q:"Match each monitoring tool with what it is.",
+   pairs:[["Annual report","Yearly report by the State on all existing schemes"],["On-site monitoring visit","ESA checks compliance at the beneficiary's premises"],["Summary information","Short GBER notice to ESA within 20 working days"],["Evaluation plan","How an independent expert will evaluate a large scheme"]],
+   why:"Annual reports: Article 21 of Part II. On-site visits: Article 22. Summary information: Article 11 GBER. Evaluation plans: e.g. ESA's regional aid guidelines, paragraphs 142–149.",
+   cite:[["P3","Art. 21–22"],["RAG","142–149"]]},
+  {id:"te7", type:"cloze", text:"ESA keeps existing aid schemes under [constant review] and, if one is no longer compatible, issues a recommendation proposing [appropriate measures].",
+   extra:["formal investigation", "recovery"],
+   why:"Article 1(1) of Part I and Articles 17–18 of Part II. Existing aid is not recovered; the remedy is to adapt or end the scheme for the future.",
+   cite:[["P3","Part I Art. 1(1)"],["P3","Art. 17–18"]]},
+  {id:"te8", type:"tf", q:"Aid that only became State aid later, because the market was liberalised by EEA law, is existing aid after the liberalisation date.", a:false,
+   why:"Article 1(b)(v) of Part II: measures that became aid through the evolution of the EEA count as existing aid, but where a measure became aid following liberalisation by EEA law, it is not existing aid after the liberalisation date.",
+   cite:[["P3","Art. 1(b)(v)"]]},
+  ]},
+
+{ id:"t-complaints", title:"Complaints, confidentiality and courts", sub:"Complaint handling, professional secrecy and national courts",
+  primer:`<ul>
+   <li><b>Complaint:</b> any interested party may inform ESA of alleged unlawful aid or misuse ${P3("Art. 20(2)")}, using ESA's <b>complaint form</b> and a <b>non-confidential version</b> ${BPc("46")}</li>
+   <li><b>Indicative timeframe:</b> ESA aims to deal with a complaint within <b>12 months</b> (not binding) ${BPc("47")}, and to tell the complainant its <b>priority status</b> within <b>2 months</b> ${BPc("49")}</li>
+   <li><b>Priority / non-priority case:</b> ESA may prioritise by scope, size of beneficiary, sector or similar complaints. Priority cases end in an Article 4 decision; for non-priority cases ESA sends an <b>administrative letter</b> with its <b>preliminary view</b> ${BPc("48")}</li>
+   <li><b>Deemed withdrawn:</b> if the complainant does not comment within <b>1 month</b> of the preliminary view, or does not substantiate an unsubstantiated complaint, the complaint is deemed withdrawn ${BPc("48–49")}</li>
+   <li><b>Insufficient grounds:</b> ESA tells the party there are insufficient grounds for taking a view ${P3("Art. 20(2)")}</li>
+   <li><b>Professional secrecy:</b> decisions go to the State, which normally has <b>15 working days</b> to say what is confidential before publication ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SECR.u}">Professional secrecy ¶1</a>`} ${P3("Art. 24–25")}</li>
+   <li><b>National courts</b> enforce the standstill obligation and can order suspension and recovery; ESA can give them <b>information</b>, an <b>opinion</b>, or submit <b>written observations</b> (amicus curiae) ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.NCRT.u}">National courts ¶105, 133</a>`} ${BPc("50")}. The 10-year limitation period binds only ESA ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.NCRT.u}">National courts ¶82</a>`}</li>
+  </ul>`,
+  cards:[
+  {id:"tf1", type:"mc", q:"What is a 'non-priority' complaint in ESA practice?",
+   opts:["A complaint ESA postpones, sending only its preliminary view","A complaint that ESA rejects as inadmissible","A complaint about aid below the de minimis ceiling","A complaint handled by the national competition authority"], a:0,
+   why:"Paragraph 48 of the best practice guidelines: ESA may set priorities and postpone non-priority measures. For those it sends an administrative letter with a preliminary view, to which the complainant may react within one month.",
+   cite:[["BP","48–49"]]},
+  {id:"tf2", type:"cloze", text:"ESA aims to tell a complainant its [priority status] within 2 months, and to deal with the complaint within an indicative [12 months].",
+   extra:["case number", "18 months"],
+   why:"Paragraphs 47 and 49 of the best practice guidelines. The 12 months are indicative, not binding. 18 months is the target for closing a formal investigation (Article 7(6) of Part II).",
+   cite:[["BP","47, 49"]]},
+  {id:"tf3", type:"tf", q:"If a complainant does not reply within one month to ESA's preliminary view, the complaint is deemed withdrawn.", a:true,
+   why:"Paragraph 48(b) of the best practice guidelines. The administrative letter is not an official position; it gives the complainant a chance to add information within one month before the complaint is deemed withdrawn.",
+   cite:[["BP","48"]]},
+  {id:"tf4", type:"mc", q:"What is the 'administrative letter' to a complainant?",
+   opts:["ESA's preliminary view, not an official position","A formal decision rejecting the complaint","A letter forwarding the complaint to the EFTA State","A reasoned opinion against the EFTA State"], a:0,
+   why:"Paragraph 48(b): an initial administrative letter setting out ESA's preliminary views on a non-priority case, based on the information available. ESA decisions in complaint cases refer to it as the 'preliminary assessment' under paragraph 48(b).",
+   cite:[["BP","48"]]},
+  {id:"tf5", type:"mc", q:"Before ESA publishes a State aid decision, how long does the EFTA State normally have to say which information is confidential?",
+   opts:["15 working days","1 month","20 working days","2 months"], a:0,
+   why:"ESA's guidelines on professional secrecy: the State normally has 15 working days to indicate what it considers covered by professional secrecy, extendable by agreement (Article 25 of Part II).",
+   cite:[["SECR","1"],["P3","Art. 25"]]},
+  {id:"tf6", type:"match", q:"Match each way ESA helps national courts with its name.",
+   pairs:[["Telling the court whether a case is pending before ESA","Request for information"],["Giving its view on whether a measure is aid","Opinion"],["Submitting arguments to the court on its own initiative","Written observations (amicus curiae)"],["Interest on aid paid before authorisation","Illegality interest"]],
+   why:"ESA's guidelines on enforcement of State aid rules by national courts: information (¶105), opinions, written observations (¶133). Illegality interest compensates the advantage of early payment and is set under national law when there is no ESA recovery decision (¶81).",
+   cite:[["NCRT","81, 105, 133"]]},
+  {id:"tf7", type:"tf", q:"The 10-year limitation period for recovery also limits how far back a national court can order recovery of unlawful aid.", a:false,
+   why:"Paragraph 82 of ESA's national courts guidelines: the ten-year period applies only to the Commission and ESA. If national law has a longer period, the national court must order recovery even after ESA's period has expired.",
+   cite:[["NCRT","82"]]},
+  {id:"tf8", type:"mc", q:"Under Article 20(2) of Part II, what does ESA tell an interested party when the information it supplied does not allow a view on the case?",
+   opts:["That there are insufficient grounds for taking a view","That the complaint is inadmissible for lack of standing","That the aid is deemed to be existing aid","That a formal investigation has been opened"], a:0,
+   why:"Article 20(2) of Part II. In practice ESA says this within 2 months for unsubstantiated complaints, and the complaint is deemed withdrawn unless substantive comments follow within 1 month (best practice ¶49).",
+   cite:[["P3","Art. 20(2)"],["BP","49"]]},
+  ]},
+
+{ id:"t-house", title:"Inside ESA", sub:"The College, decisions, documents and the legal framework",
+  primer:`<ul>
+   <li><b>The College:</b> ESA's decision-making body of College Members. It adopts decisions at College meetings, by <b>written procedure</b>, or by <b>delegation procedure</b> (a College Member or Director acting under delegated powers) ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.MIN.u}">College minutes</a>`}</li>
+   <li><b>COL decisions:</b> College decisions are numbered 'number/year/COL', for example a decision numbered 064/26/COL is College Decision 64 of 2026</li>
+   <li><b>Competition and State Aid Directorate (CSA):</b> the directorate that handles State aid and competition cases ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.LEN.u}">Leniency notice ¶28</a>`}</li>
+   <li><b>SCA:</b> the Surveillance and Court Agreement (Agreement between the EFTA States on the Establishment of a Surveillance Authority and a Court of Justice). <b>Protocol 3</b> covers State aid: <b>Part I</b> mirrors Article 108 TFEU, <b>Part II</b> mirrors the Procedural Regulation. <b>Protocol 4</b> covers competition</li>
+   <li><b>Article 24 SCA:</b> ESA gives effect to the EEA State aid provisions. <b>Article 5(2)(b) SCA:</b> ESA issues notices and guidelines</li>
+   <li><b>Corresponding acts:</b> under point II of 'GENERAL' at the end of Annex XV EEA, ESA adopts acts corresponding to the Commission's, after consulting the Commission ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.BP.u}">534/09/COL recitals</a>`}</li>
+   <li><b>Common accord:</b> the EFTA States can, unanimously and in exceptional circumstances, declare aid compatible, the counterpart of the Council's power in Article 108(2) TFEU ${P3("Part I Art. 1(2)")}</li>
+   <li><b>EEA EFTA States</b> (Iceland, Liechtenstein, Norway) vs <b>EFTA States</b>: Switzerland is in EFTA but not in the EEA, so ESA's guidelines speak of 'EEA EFTA States'</li>
+  </ul>`,
+  cards:[
+  {id:"tg1", type:"mc", q:"How does the College adopt a decision without meeting, by circulating it for adoption?",
+   opts:["Written procedure","Delegation procedure","Simplified procedure","Common accord"], a:0,
+   why:"College minutes list 'decisions taken by written procedure since the last College meeting'. Delegation procedure is different: a College Member (or Director) adopts the decision under delegated powers. Both are noted in the next College minutes.",
+   cite:[["MIN",""]]},
+  {id:"tg2", type:"mc", q:"What does the reference '064/26/COL' tell you?",
+   opts:["College Decision number 64 of 2026","Case number 64, opened in State aid unit 26","The 64th paragraph of Protocol 26","A Commission decision adopted in 2026"], a:0,
+   why:"ESA's College decisions are numbered 'running number/two-digit year/COL'. The case number (e.g. 'Case 91969') and the document number are separate references in ESA's case management.",
+   cite:[["MIN",""]]},
+  {id:"tg3", type:"match", q:"Match each part of the legal framework with what it covers.",
+   pairs:[["Protocol 3 SCA, Part I","Mirrors Article 108 TFEU: review, notification, standstill"],["Protocol 3 SCA, Part II","Mirrors the Procedural Regulation: detailed State aid procedure"],["Protocol 4 SCA","ESA's powers in competition: antitrust and mergers"],["Article 5(2)(b) SCA","ESA's power to issue notices and guidelines"]],
+   why:"Protocol 3 Part I contains Article 1(1)–(3), the EEA counterpart of Article 108 TFEU; Part II contains the implementing rules (definitions, phase 1, formal investigation, recovery). Protocol 4 Chapter II mirrors Regulation 1/2003.",
+   cite:[["P3","Part I Art. 1"],["P4",""]]},
+  {id:"tg4", type:"mc", q:"What is the EEA counterpart of the Council's power under Article 108(2) TFEU to declare aid compatible in exceptional circumstances?",
+   opts:["A decision by the EFTA States by common accord","A decision of the EEA Joint Committee","A judgment of the EFTA Court","A decision of the College by written procedure"], a:0,
+   why:"Article 1(2), third subparagraph, of Part I of Protocol 3: on application by an EFTA State, the EFTA States may by common accord declare aid compatible if exceptional circumstances justify it. If ESA has opened proceedings, the application suspends them for up to three months.",
+   cite:[["P3","Part I Art. 1(2)"]]},
+  {id:"tg5", type:"tf", q:"In ESA documents, 'EEA EFTA States' means Iceland, Liechtenstein and Norway, because Switzerland is an EFTA State outside the EEA.", a:true,
+   why:"ESA's recent guidelines use 'EEA EFTA States' for the three EFTA States that are party to the EEA Agreement. Older texts and the Protocols themselves often just say 'EFTA States'.",
+   cite:[["RAG","200"]]},
+  {id:"tg6", type:"mc", q:"Which directorate handles State aid and competition cases at ESA?",
+   opts:["The Competition and State Aid Directorate","The Internal Market Affairs Directorate","The Legal and Executive Affairs Department","The Administration Department"], a:0,
+   why:"ESA's leniency notice, for example, refers to 'the EFTA Surveillance Authority's Competition and State Aid Directorate'. Infringement proceedings (letters of formal notice, reasoned opinions) are internal market work, not State aid procedure.",
+   cite:[["LEN","28"]]},
+  {id:"tg7", type:"tf", q:"A 'reasoned opinion' is a step in State aid procedure under Protocol 3.", a:false,
+   why:"A reasoned opinion is a step in infringement proceedings under Article 31 SCA (College minutes record reasoned opinions for non-incorporation of acts). In State aid, ESA can skip those steps and refer a State directly to the EFTA Court (Article 1(2) of Part I).",
+   cite:[["MIN",""],["P3","Part I Art. 1(2)"]]},
+  {id:"tg8", type:"cloze", text:"Under [Article 24] SCA, ESA gives effect to the EEA State aid provisions; under [Article 5(2)(b)] SCA, it issues notices and guidelines.",
+   extra:["Article 31", "Article 108(2)"],
+   why:"Both are cited in the preamble of every ESA guidelines decision, such as the best practice guidelines. Article 31 SCA is the infringement procedure; Article 108(2) EEA concerns the EFTA Court's competences.",
+   cite:[["BP",""]]},
+  ]},
+
+{ id:"t-comp", title:"Competition: antitrust and mergers", sub:"Articles 53–57 EEA and Protocol 4 SCA",
+  primer:`<ul>
+   <li><b>Article 53 / 54 EEA:</b> the EEA counterparts of Articles 101 / 102 TFEU (agreements; abuse of dominance)</li>
+   <li><b>One-stop shop / case allocation (Article 56 EEA):</b> ESA decides Article 53 cases where only trade between EFTA States is affected, and cases where the undertakings' EFTA turnover is at least <b>33%</b> of their EEA turnover, unless trade between EU Member States is affected; the Commission decides the rest ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.EEA.u}">Art. 56 EEA</a>`}</li>
+   <li><b>EFTA Network of Competition Authorities:</b> ESA and the EFTA States' authorities; an authority is <b>well placed</b> if the conduct has substantial effects on its territory, it can end the infringement and gather the evidence ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.NET.u}">Network notice</a>`} ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.COMPL.u}">Complaints notice ¶22</a>`}</li>
+   <li><b>Investigative powers</b> (Chapter II of Protocol 4): <b>sector inquiry</b> (Art. 17), <b>request for information</b> (Art. 18, simple request or by decision), <b>inspections</b> ('dawn raids', Art. 20); inspections of other premises such as homes need prior <b>national judicial authorisation</b> (Art. 21) ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.P4.u}">Protocol 4</a>`}</li>
+   <li><b>Decisions:</b> finding and termination (Art. 7), <b>interim measures</b> (Art. 8), <b>commitments</b> (Art. 9) after a <b>market test</b> notice under Art. 27(4) ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.ELK.u}">Elkjøp notice</a>`}, finding of inapplicability (Art. 10)</li>
+   <li><b>Rights of defence:</b> the <b>statement of objections</b> (SO), <b>access to the file</b> after the SO, the <b>oral hearing</b>, and the <b>hearing officer</b>, who safeguards procedural rights ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.HO.u}">Hearing officer</a>`}</li>
+   <li><b>Fines:</b> up to 10% of turnover for infringements; up to 1% for procedural breaches (e.g. misleading answers, broken seals); <b>periodic penalty payments</b> up to 5% of average daily turnover. Limitation: 3 years (procedural) / 5 years (other)</li>
+   <li><b>Leniency:</b> <b>immunity</b> from fines or a <b>reduction</b> for cartel members who come forward, through a <b>corporate statement</b> ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.LEN.u}">Leniency notice</a>`}. <b>Settlement:</b> parties acknowledge the cartel in a settlement submission for a reduced fine</li>
+   <li><b>Complaints:</b> lodged on <b>Form C</b> with a non-confidential version ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.COMPL.u}">Complaints notice ¶30</a>`}</li>
+   <li><b>Mergers (Article 57 EEA):</b> concentrations with an EU dimension go to the Commission; ESA and the EFTA States <b>cooperate</b> under Protocol 24 where, e.g., the EFTA turnover is at least <b>25%</b> of EEA turnover, or two undertakings each have over <b>EUR 250 million</b> in the EFTA States ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.P24.u}">Protocol 24 Art. 2(1)</a>`}</li>
+  </ul>`,
+  cards:[
+  {id:"th1", type:"match", q:"Match each EEA competition article with its TFEU counterpart or role.",
+   pairs:[["Article 53 EEA","Article 101 TFEU: anticompetitive agreements"],["Article 54 EEA","Article 102 TFEU: abuse of dominance"],["Article 56 EEA","Allocation of antitrust cases between ESA and the Commission"],["Article 57 EEA","Merger control and its allocation"]],
+   why:"Articles 53 and 54 EEA reproduce Articles 101 and 102 TFEU. Article 56 decides which surveillance authority handles an individual case ('one-stop shop'); Article 57, with Protocol 24, does the same for concentrations.",
+   cite:[["EEA",""],["P24",""]]},
+  {id:"th2", type:"mc", q:"Under Article 56(1)(b) EEA, when does ESA decide an Article 53 case even though EU turnover is involved?",
+   opts:["When EFTA turnover is 33% or more of EEA turnover, and EU trade is unaffected","When the undertakings are headquartered in an EFTA State","When the agreement was notified first to ESA","When EFTA turnover exceeds EUR 250 million"], a:0,
+   why:"Article 56(1)(b) EEA, with the proviso in (c): if trade between EU Member States is affected, the Commission decides. Under 56(3), ESA also decides (c) cases whose effects on EU trade or competition are not appreciable.",
+   cite:[["EEA","56(1), 56(3)"]]},
+  {id:"th3", type:"mc", q:"What is a 'dawn raid'?",
+   opts:["An unannounced inspection of business premises","A request for information sent by decision","A sector inquiry into a whole market","A leniency application filed early in the morning"], a:0,
+   why:"'Dawn raid' is the everyday name for an inspection under Article 20 of Chapter II of Protocol 4. Inspecting other premises, such as homes, needs prior authorisation from a national judicial authority (Article 21).",
+   cite:[["P4",""]]},
+  {id:"th4", type:"match", q:"Match each step in an antitrust case with its meaning.",
+   pairs:[["Statement of objections","ESA's formal written charges to the parties"],["Access to the file","Parties see the evidence after the statement of objections"],["Hearing officer","Safeguards the parties' procedural rights"],["Market test","Publishing proposed commitments for third-party comments"]],
+   why:"Access to the file is granted after the statement of objections; the oral hearing follows on request. The hearing officer safeguards the effective exercise of procedural rights. Commitments are market tested by a notice under Article 27(4) before ESA makes them binding.",
+   cite:[["P4",""],["HO","9"],["ELK","11"]]},
+  {id:"th5", type:"mc", q:"What is a 'commitments decision'?",
+   opts:["Making offered remedies binding, without finding an infringement","A decision imposing a fine reduced for cooperation","A decision approving a merger subject to conditions and obligations","A decision ordering interim measures in an urgent case"], a:0,
+   why:"Article 9 of Chapter II of Protocol 4: where ESA intends to require an infringement to end and the parties offer commitments meeting its preliminary concerns, it may make them binding. The Elkjøp notice shows the market test step.",
+   cite:[["ELK","1, 11"]]},
+  {id:"th6", type:"cloze", text:"Under the leniency notice, a cartel member that comes forward first may get [immunity] from fines; later applicants may get a [reduction] of the fine.",
+   extra:["a settlement", "a rebate"],
+   why:"ESA's Notice on immunity from fines and reduction of fines in cartel cases. An undertaking that coerced others to join or stay in the cartel cannot get immunity, but may still qualify for a reduction.",
+   cite:[["LEN","13, 28"]]},
+  {id:"th7", type:"mc", q:"What is the maximum fine for supplying misleading information in reply to a request for information?",
+   opts:["1% of total turnover","10% of total turnover","5% of daily turnover","EUR 1 million"], a:0,
+   why:"Article 23(1) of Chapter II of Protocol 4: up to 1% for procedural infringements, such as incorrect or misleading information or broken seals. Up to 10% applies to substantive infringements; 5% of average daily turnover is the cap for periodic penalty payments.",
+   cite:[["P4",""]]},
+  {id:"th8", type:"tf", q:"Mergers with an EU dimension are reviewed by the Commission, but ESA and the EFTA States cooperate where, for example, the parties' EFTA turnover is 25% or more of their EEA turnover.", a:true,
+   why:"Article 57 EEA and Protocol 24, Article 2(1): cooperation also applies where at least two undertakings each have over EUR 250 million turnover in the EFTA States, or the concentration may significantly impede competition there. ESA sits on the Advisory Committee on mergers.",
+   cite:[["P24","2(1)"]]},
+  {id:"th9", type:"mc", q:"When is a competition authority 'well placed' to deal with a case in the EFTA network?",
+   opts:["Substantial effects on its territory, and it can end the breach and gather evidence","Whenever the complainant is established in its State","Whenever it was the first authority to receive a complaint","Only when the case concerns a State-owned undertaking"], a:0,
+   why:"ESA's network notice, quoted in its complaints notice: three cumulative conditions: substantial direct effects on competition in its territory, ability to bring the whole infringement to an end, and ability to gather the evidence needed.",
+   cite:[["COMPL","22"],["NET",""]]},
+  ]},
+];
+
+const TERM_LABS = [
+{ id:"t-skilift", title:"The ski lift file", pattern:"Pre-notification · standstill · phase 1",
+  intro:"A Norwegian municipality wants to support a new ski lift. Sort each event in the file: is it correct procedure, a procedural problem, or neither on its own?",
+  facts:[
+   {t:"The municipality sent ESA a draft notification form and asked for a first meeting.", b:"for", why:"That is how pre-notification contacts start; ESA normally organises a first contact within 2 weeks.", cite:[["BP","13"]]},
+   {t:"During pre-notification, ESA said informally that the measure looked compatible.", b:"neutral", why:"An informal preliminary assessment is non-binding and not an official position. It does not authorise anything.", cite:[["BP","16"]]},
+   {t:"Relying on that view, the municipality paid the first tranche before notifying.", b:"against", why:"Paying before ESA's decision breaches the standstill obligation, so the tranche is unlawful aid.", cite:[["P3","Art. 3, 1(f)"]]},
+   {t:"After notification, ESA sent one comprehensive request for information five weeks later.", b:"for", why:"In line with best practice: one comprehensive request, normally within 4–6 weeks of notification.", cite:[["BP","25"]]},
+   {t:"The municipality answered after the deadline, but before ESA's reminder period ran out.", b:"neutral", why:"A late answer within the reminder period keeps the notification alive; it is deemed withdrawn only if nothing comes after the reminder.", cite:[["P3","Art. 5(2)–(3)"]]},
+  ],
+  verdicts:["The first tranche is unlawful aid, even if the lift is later found compatible","Everything is fine: ESA's informal view in pre-notification authorised the payment","The notification is deemed withdrawn because the answer was late"], a:0,
+  vwhy:"The early payment breached the standstill obligation, so it is unlawful aid, whatever the outcome on compatibility. If ESA approves the aid, there is no recovery decision, but a national court could still order illegality interest for the early payment.",
+  vcite:[["P3","Art. 1(f), 3"],["NCRT","81"]]},
+
+{ id:"t-ferry", title:"The ferry complaint", pattern:"Complaint · unlawful aid · recovery",
+  intro:"A ferry operator complains to ESA that a competitor has received capital injections from a county without notification. Sort each event: correct procedure, a problem, or not decisive?",
+  facts:[
+   {t:"The complainant used ESA's complaint form and enclosed a non-confidential version.", b:"for", why:"Exactly what ESA asks of complainants: its complaint form plus a non-confidential version for the State.", cite:[["BP","46"]]},
+   {t:"ESA forwarded the non-confidential version to the State for comments.", b:"for", why:"Standard practice when necessary, so the State can respond.", cite:[["BP","51"]]},
+   {t:"ESA classed the complaint as non-priority and sent a preliminary view.", b:"neutral", why:"ESA may set priorities; the administrative letter is a preliminary view, not a decision.", cite:[["BP","48"]]},
+   {t:"The complainant answered with new evidence within one month.", b:"for", why:"Replying within the month keeps the complaint alive; otherwise it would be deemed withdrawn.", cite:[["BP","48"]]},
+   {t:"The State ignored ESA's request and reminder, so ESA adopted an information injunction.", b:"for", why:"The right tool when a State does not provide information after a reminder.", cite:[["P3","Art. 10(3)"]]},
+   {t:"The first injection was paid eleven years ago, with no ESA action since.", b:"against", why:"ESA's power to recover is limited to 10 years from award; that injection is now existing aid.", cite:[["P3","Art. 15"]]},
+  ],
+  verdicts:["ESA can investigate, but can't recover the 11-year-old injection","ESA must close the case because the complaint was classed as non-priority","ESA can order recovery of every injection, however long ago it was paid"], a:0,
+  vwhy:"The complaint has been handled correctly and the information injunction moves the case forward. If ESA has doubts, it opens the formal investigation; any recovery decision can only cover aid within the 10-year limitation period. The oldest injection is existing aid (Article 15(3)).",
+  vcite:[["P3","Art. 4(4), 10(3), 15"]]},
+];
+
+const TERM_EXPLAINS = [
+{ id:"tx1", title:"The life of a notified case",
+  q:"Explain to a new colleague, using the right terms, what happens to a planned aid measure from the first contact with ESA to the final decision.",
+  model:"It usually starts with pre-notification contacts: informal, confidential and voluntary discussions based on a draft notification form, normally lasting up to 2 months and ending with ESA's non-binding informal preliminary assessment (for no-aid cases sometimes a comfort letter). Novel cases may get mutually agreed planning. The EFTA State then notifies under Article 1(3) of Part I of Protocol 3, and the standstill obligation means the aid cannot be put into effect until ESA authorises it (Article 3 of Part II). In the preliminary examination (phase 1), ESA may send requests for information; if a State does not answer after a reminder, the notification is deemed withdrawn (Article 5). Within 2 months of a complete notification, ESA adopts a no-aid decision, a decision not to raise objections, or a decision to initiate the formal investigation procedure (Article 4); if it misses the deadline, the aid is deemed authorised after prior notice (Article 4(6)). Standard cases may get a short-form decision within 20 working days under the simplified procedure. The opening decision sets out ESA's doubts and is published, with a meaningful summary, in the OJ and EEA Supplement, inviting interested parties to comment within one month (Articles 6, 26). The formal investigation ends with a no-aid, positive, conditional or negative decision (Article 7), ideally within 18 months.",
+  points:["Pre-notification on a draft notification form; informal preliminary assessment","Notification under Article 1(3) Part I and the standstill obligation","Phase 1: requests for information, deemed withdrawal","Phase 1 outcomes: no aid, no objections, opening (2 months)","Deemed authorisation if ESA misses the deadline","Simplified procedure: short-form decision in 20 working days","Opening decision, publication and comments from interested parties","Final decisions: no aid, positive, conditional, negative (18 months)"]},
+{ id:"tx2", title:"Unlawful, misused, existing, new",
+  q:"Explain the difference between new aid, existing aid, unlawful aid and misuse of aid, and what ESA can do about each.",
+  model:"New aid is all aid that is not existing aid, including alterations to existing aid (Article 1(c) of Part II); it must be notified and is subject to the standstill obligation. Existing aid covers aid predating the EEA Agreement, aid authorised by ESA or by the EFTA States by common accord, aid deemed authorised under Article 4(6), aid for which the 10-year limitation period has expired, and measures that became aid through the evolution of the market (Article 1(b)). Existing aid is kept under constant review; ESA cannot recover it but can propose appropriate measures (amendment, procedural requirements, abolition), which bind the State if accepted, or open the formal investigation if refused (Articles 17–19). Unlawful aid is new aid put into effect in breach of the standstill obligation (Article 1(f)); ESA can issue information, suspension and recovery injunctions (Articles 10–11) and, if the aid is incompatible, a recovery decision with interest (Article 14), within 10 years (Article 15). Unlawful aid may still be compatible. Misuse of aid is aid used in breach of a decision not to raise objections or a positive or conditional decision (Article 1(g)); ESA can open the formal investigation (Article 16).",
+  points:["New aid: not existing aid, incl. alterations (Art. 1(c))","Existing aid: five categories, incl. deemed authorised and time-barred (Art. 1(b))","Existing aid: constant review and appropriate measures, no recovery (Arts 17–19)","Unlawful aid: breach of the standstill obligation (Art. 1(f))","Injunctions: information, suspension, recovery (Arts 10–11)","Recovery decision with interest, within 10 years (Arts 14–15)","Unlawful is procedural; it can still be compatible","Misuse: breach of a decision; formal investigation (Arts 1(g), 16)"]},
+{ id:"tx3", title:"An antitrust case at ESA",
+  q:"Describe, using the right terms, how an antitrust case at ESA can start, how ESA investigates, and how it can end.",
+  model:"A case can start from a complaint (on Form C, with a non-confidential version), a leniency application by a cartel member seeking immunity or a reduction of fines, or ESA's own initiative, for example after a sector inquiry. ESA must first be the competent authority under Article 56 EEA (one-stop shop): it decides cases affecting only trade between EFTA States, and cases where the EFTA turnover is at least 33% of EEA turnover unless trade between EU Member States is affected; within the EFTA network, the well-placed authority deals with it. ESA investigates with requests for information (simple or by decision), interviews and inspections ('dawn raids'); inspections of other premises such as homes need prior national judicial authorisation. If it pursues the case, it issues a statement of objections, after which the parties get access to the file and may ask for an oral hearing; the hearing officer safeguards procedural rights. The case can end with a decision finding an infringement and imposing fines (up to 10% of turnover), a commitments decision making remedies binding after a market test, a settlement in cartel cases, interim measures in urgent cases, or closure. Procedural breaches can be fined up to 1%, and periodic penalty payments up to 5% of daily turnover can enforce decisions.",
+  points:["Starts: complaint (Form C), leniency, ex officio or sector inquiry","Competence: Article 56 EEA one-stop shop (33% rule)","Well-placed authority in the EFTA network","Requests for information and inspections (dawn raids); judicial authorisation for homes","Statement of objections, access to the file, oral hearing","Hearing officer safeguards procedural rights","Outcomes: infringement and fine (10%), commitments after market test, settlement","Procedural fines 1% and periodic penalty payments 5%"]},
+];
+
+const GLOSSARY = [
+ ["Pre-notification", "Informal, confidential talks with ESA before notifying, based on a draft notification form", [["BP","10–17"]]],
+ ["Informal preliminary assessment", "ESA's non-binding view at the end of pre-notification", [["BP","16"]]],
+ ["Comfort letter", "Letter closing pre-notification with an informal view, e.g. 'appears not to be aid'", [["COMFORT",""]]],
+ ["Mutually agreed planning", "Agreed timetable and information for a novel, complex or urgent case", [["BP","19–24"]]],
+ ["Simplified procedure", "Short-form decision within 20 working days for standard cases", [["SIMP","22"]]],
+ ["Notification (Article 1(3) Part I)", "Informing ESA of plans to grant or alter aid, in time to comment", [["P3","Part I Art. 1(3)"]]],
+ ["Complete notification", "All information ESA needs; starts the 2-month clock", [["P3","Art. 2(2), 4(5)"]]],
+ ["Standstill obligation", "Notifiable aid may not be paid before ESA authorises it", [["P3","Art. 3"]]],
+ ["Preliminary examination (phase 1)", "First examination of a notification, 2 months", [["P3","Art. 4"]]],
+ ["No-aid decision", "The measure is not State aid (Art. 4(2) or 7(2))", [["P3","Art. 4(2)"]]],
+ ["Decision not to raise objections", "Phase 1 decision: no doubts, aid compatible", [["P3","Art. 4(3)"]]],
+ ["Opening decision", "Decision to initiate the formal investigation procedure, setting out doubts", [["P3","Art. 4(4), 6(1)"]]],
+ ["Deemed authorisation (lapse of time)", "ESA missed 2 months: State may implement after prior notice, unless ESA decides within 15 working days", [["P3","Art. 4(6)"]]],
+ ["Request for information (RFI)", "ESA's questions on an incomplete notification", [["P3","Art. 5(1)"]]],
+ ["Deemed withdrawn (notification)", "No answer after a reminder: the notification lapses", [["P3","Art. 5(3)"]]],
+ ["Agreed suspension", "Phase 1 paused for an agreed period, e.g. to amend the project", [["BP","27"]]],
+ ["State of play contacts", "ESA updates the notifying State on where the case stands", [["BP","28"]]],
+ ["Formal investigation procedure (phase 2)", "In-depth investigation after an opening decision", [["P3","Art. 6–7"]]],
+ ["Invitation to submit comments", "Publication of the opening decision asking interested parties to comment within 1 month", [["P3","Art. 6(1), 26(2)"]]],
+ ["Meaningful summary", "Summary of the opening decision in languages other than the authentic one", [["P3","Art. 26(2)"]]],
+ ["EEA Supplement", "The Official Journal supplement where ESA publishes in the EFTA languages", [["P3","Art. 26"]]],
+ ["Interested party", "Any EEA State or anyone whose interests may be affected: beneficiary, competitors, associations", [["P3","Art. 1(h)"]]],
+ ["Positive decision", "Phase 2: doubts removed, aid compatible", [["P3","Art. 7(3)"]]],
+ ["Conditional decision", "Positive decision with conditions and monitoring obligations", [["P3","Art. 7(4)"]]],
+ ["Negative decision", "Aid incompatible and may not be put into effect", [["P3","Art. 7(5)"]]],
+ ["Decision on the information available", "ESA decides on what it has when the State does not reply", [["P3","Art. 7(7), 13(1)"]]],
+ ["Revocation", "Withdrawing a decision based on incorrect, determining information", [["P3","Art. 9"]]],
+ ["New aid", "All aid that is not existing aid, including alterations", [["P3","Art. 1(c)"]]],
+ ["Existing aid", "Pre-EEA, authorised, deemed authorised, time-barred or evolution aid", [["P3","Art. 1(b)"]]],
+ ["Aid scheme", "Act allowing awards without further implementing measures", [["P3","Art. 1(d)"]]],
+ ["Individual aid / ad hoc aid", "Aid not under a scheme, and notifiable awards under a scheme", [["P3","Art. 1(e)"]]],
+ ["Unlawful aid", "New aid put into effect in breach of the standstill obligation", [["P3","Art. 1(f)"]]],
+ ["Misuse of aid", "Aid used in breach of an approval decision", [["P3","Art. 1(g)"]]],
+ ["Ex officio case", "Case ESA opens on its own initiative from any source", [["P3","Art. 10(1)"]]],
+ ["Information injunction", "Decision requiring the State to supply information", [["P3","Art. 10(3)"]]],
+ ["Suspension injunction", "Decision requiring the State to stop unlawful aid pending ESA's decision", [["P3","Art. 11(1)"]]],
+ ["Recovery injunction", "Provisional recovery: clear aid, urgency, risk of irreparable damage", [["P3","Art. 11(2)"]]],
+ ["Recovery decision", "Negative decision ordering recovery of unlawful aid", [["P3","Art. 14(1)"]]],
+ ["Recovery interest", "Compound interest from the date the aid was available until repayment", [["P3","Art. 14(2)"],["REC","17"]]],
+ ["Illegality interest", "Interest a national court orders for early payment of aid", [["NCRT","81"]]],
+ ["Limitation period (recovery)", "10 years from award, interrupted by ESA action", [["P3","Art. 15"]]],
+ ["Direct referral", "ESA brings a State straight to the EFTA Court for non-compliance", [["P3","Part I Art. 1(2)"]]],
+ ["Constant review", "ESA's ongoing review of existing aid schemes", [["P3","Part I Art. 1(1)"]]],
+ ["Appropriate measures", "Recommendation to amend, add procedures to, or abolish an existing scheme", [["P3","Art. 18–19"]]],
+ ["Annual report", "Yearly report by the State on existing schemes", [["P3","Art. 21"]]],
+ ["On-site monitoring visit", "ESA checks compliance with individual aid decisions at the premises", [["P3","Art. 22"]]],
+ ["Summary information (GBER)", "Notice to ESA within 20 working days of a block-exempted measure", [["GBER","Art. 11(1)(a)"]]],
+ ["Transparency award module (TAM)", "Commission database where awards over EUR 100 000 are published", [["RAG","136"]]],
+ ["Evaluation plan", "Plan for an independent ex post evaluation of a large scheme", [["RAG","142–149"]]],
+ ["Complaint form", "ESA's form for State aid complaints, with a non-confidential version", [["BP","46"]]],
+ ["Priority / non-priority", "ESA's ranking of complaints; non-priority ones get a preliminary view", [["BP","48–49"]]],
+ ["Administrative letter (preliminary view)", "ESA's informal view to a complainant; 1 month to react", [["BP","48"]]],
+ ["Insufficient grounds", "ESA cannot take a view on the information supplied", [["P3","Art. 20(2)"]]],
+ ["Professional secrecy", "Confidential information is protected; the State flags it within 15 working days", [["SECR","1"],["P3","Art. 24–25"]]],
+ ["Written observations (amicus curiae)", "ESA's submissions to a national court", [["NCRT","133"]]],
+ ["College", "ESA's decision-making body of College Members", [["MIN",""]]],
+ ["Written procedure", "College adopts a decision without a meeting", [["MIN",""]]],
+ ["Delegation procedure", "A decision adopted under delegated powers", [["MIN",""]]],
+ ["COL decision", "College decision numbered number/year/COL", [["MIN",""]]],
+ ["Common accord", "EFTA States declare aid compatible in exceptional circumstances", [["P3","Part I Art. 1(2)"]]],
+ ["Corresponding acts", "ESA guidelines mirroring the Commission's, after consultation", [["BP",""]]],
+ ["One-stop shop (Article 56 EEA)", "Each antitrust case is decided by either ESA or the Commission", [["EEA","56(1)"]]],
+ ["Well-placed authority", "Network authority with effects, power to end the breach and access to evidence", [["COMPL","22"]]],
+ ["Sector inquiry", "Investigation into a whole sector or type of agreement", [["P4",""]]],
+ ["Dawn raid (inspection)", "Unannounced inspection of business premises", [["P4",""]]],
+ ["Statement of objections (SO)", "ESA's formal charges in an antitrust case", [["P4",""]]],
+ ["Access to the file", "Parties see ESA's evidence after the SO", [["P4",""]]],
+ ["Hearing officer", "Safeguards the parties' procedural rights", [["HO","9"]]],
+ ["Commitments decision", "Makes offered remedies binding, without finding an infringement", [["ELK","1"]]],
+ ["Market test", "Publishing proposed commitments for comments (Art. 27(4) notice)", [["ELK","11"]]],
+ ["Leniency (immunity / reduction)", "Lower or no fines for cartel members who come forward", [["LEN",""]]],
+ ["Periodic penalty payment", "Daily penalty (up to 5% of daily turnover) to compel compliance", [["P4",""]]],
+ ["Form C", "ESA's form for antitrust complaints", [["COMPL","30"]]],
+ ["Protocol 24 cooperation", "ESA–Commission cooperation on mergers (25% / EUR 250m triggers)", [["P24","2(1)"]]],
+];
+
+function termGlossary(){
+  const rows = GLOSSARY.map(([t, m, ci]) => h("tr", {"data-q":(t + " " + m).toLowerCase()}, h("td", null, h("b", null, t)), h("td", null, m), h("td", null, chips(ci))));
+  const tbody = h("tbody", null, rows);
+  const count = h("span", {class:"muted", style:"font-size:.85rem"}, GLOSSARY.length + " terms");
+  const input = h("input", {type:"search", placeholder:"Filter terms, e.g. recovery", "aria-label":"Filter the glossary", style:"width:100%; padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit", oninput:e => {
+    const q = e.target.value.trim().toLowerCase(); let n = 0;
+    rows.forEach(r => { const show = !q || r.dataset.q.includes(q); r.style.display = show ? "" : "none"; if(show) n++; });
+    count.textContent = n + " of " + GLOSSARY.length + " terms";
+  }});
+  return h("section", {class:"card", id:"n-deck"},
+    h("div", {class:"eyebrow"}, "Glossary"),
+    h("h3", null, "Every term, in one line"),
+    h("div", {class:"stack", style:"gap:6px; margin-bottom:8px"}, input, count),
+    h("div", {class:"tablewrap"}, h("table", null,
+      h("thead", null, h("tr", null, h("th", null, "Term"), h("th", null, "Meaning"), h("th", null, "Source"))),
+      tbody)),
+    h("p", {class:"muted", style:"font-size:.85rem"}, "'P3' is Protocol 3 SCA; article references are to Part II unless 'Part I' is stated. Informal terms (comfort letter, phase 1, dawn raid, ad hoc aid) are everyday usage, explained next to the formal term."));
+}
+
 const COURSES = {
   imp:{title:"Imputability Trainer", sub:"Article 61(1) EEA: is the measure the State's?", mark:"¶", short:"Imputability",
     labHead:"Apply the indicators to facts",
@@ -1666,6 +2198,11 @@ const COURSES = {
     labIntro:"Fictional aid measures to test against the 2026 draft Guidelines on State aid to the air transport sector. Sort every fact: does it support compatibility, count against it, or is it not decisive on its own? Then give your verdict.",
     gradeTopic:"the Commission services' 2026 draft Guidelines on State aid to the air transport sector, compared with the 2014 Guidelines on State aid to airports and airlines, and their adoption in the EEA by the EFTA Surveillance Authority",
     gradeTraps:"for example applying 2014 thresholds (3 million for operating aid, 5 million for investment aid, 100 km / 60 minutes), assuming start-up aid still exists, or forgetting that operating aid ends on 3 April 2032"},
+  terms:{title:"ESA Terminology Trainer", sub:"The working vocabulary of State aid and competition at ESA", mark:"Aa", short:"Terminology",
+    labHead:"Read the case file",
+    labIntro:"Fictional case files. Sort each event: is it correct procedure, a procedural problem, or not decisive on its own? Then name what the file adds up to.",
+    gradeTopic:"the procedural terminology used at the EFTA Surveillance Authority in State aid (Protocol 3 SCA, ESA's procedural guidelines) and competition cases (Articles 53-57 EEA, Protocol 4 SCA)",
+    gradeTraps:"for example confusing unlawful with incompatible aid, phase 1 with the formal investigation, existing with new aid, or a comfort letter with a formal decision"},
 };
 let UNITS = IMP_UNITS, LABS = IMP_LABS, EXPLAINS = IMP_EXPLAINS;
 
@@ -2460,7 +2997,7 @@ const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
 const LS_KEY = "imputability-trainer-v1";
 const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{done:[], tries:{}}, course:"imp", updatedAt:0};
-const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...AIR_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"air"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
+const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...AIR_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"air"}))), ...TERM_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"terms"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
 const CARD = Object.fromEntries([...ALL_CARDS, ...LADDER.map(c => c.brief)].map(c => [c.id, c]));
 
 /* Fuller explanations: every answer says why it is right, in context. */
@@ -2531,7 +3068,7 @@ const LAB_WHY_FIX = {
  "chp:1": "Who pays decides whether State resources are used, not whether the State adopted the measure. For imputability this fact is neutral."
 };
 LABS.forEach(l => l.facts.forEach((f, i) => { const w = LAB_WHY_FIX[l.id + ":" + i]; if(w) f.why = w; }));
-const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS, ...AIR_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
+const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS, ...AIR_UNITS, ...TERM_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
 
 function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
 function loadLocal(){ try{ const s = localStorage.getItem(LS_KEY); return s ? Object.assign(fresh(), JSON.parse(s)) : null; }catch(e){ return null; } }
@@ -2618,7 +3155,7 @@ function curCourse(){ return COURSES[S.course] ? S.course : "imp"; }
 function courseCards(){ return ALL_CARDS.filter(c => c.course === curCourse()); }
 function applyCourse(){
   const c = curCourse();
-  UNITS = {imp:IMP_UNITS, gber:GBER_UNITS, air:AIR_UNITS}[c]; LABS = {imp:IMP_LABS, gber:GBER_LABS, air:AIR_LABS}[c]; EXPLAINS = {imp:IMP_EXPLAINS, gber:GBER_EXPLAINS, air:AIR_EXPLAINS}[c];
+  UNITS = {imp:IMP_UNITS, gber:GBER_UNITS, air:AIR_UNITS, terms:TERM_UNITS}[c]; LABS = {imp:IMP_LABS, gber:GBER_LABS, air:AIR_LABS, terms:TERM_LABS}[c]; EXPLAINS = {imp:IMP_EXPLAINS, gber:GBER_EXPLAINS, air:AIR_EXPLAINS, terms:TERM_EXPLAINS}[c];
 }
 function setCourse(c){
   if(curCourse() === c) return;
@@ -2706,7 +3243,7 @@ function topBar(){
   const s = liveStreak();
   return h("header", {class:"top"},
     h("div", {class:"brand"}, h("div", {class:"mark", "aria-hidden":"true"}, COURSES[curCourse()].mark), h("div", null, h("h1", null, COURSES[curCourse()].title), h("small", null, COURSES[curCourse()].sub))),
-    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber", "air"].map(k =>
+    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber", "air", "terms"].map(k =>
       h("button", {"aria-pressed": curCourse() === k ? "true" : "false", onclick:() => setCourse(k)}, COURSES[k].short))),
     h("div", {class:"stat flame", title:"Day streak", html:ICON.flame + `<span>${s}</span><span class="lbl">day${s === 1 ? "" : "s"}</span>`}),
     h("div", {class:"stat", title:"XP today", style:"color:var(--accent)", html:ICON.bolt + `<span>${todayXp()}</span><span class="lbl">/ ${S.goal} XP</span>`})
@@ -3306,14 +3843,14 @@ function notesView(){
   const sel = noteUnit;
   return h("main", {class:"stack notes"},
     h("nav", {class:"chips", "aria-label":"Units"}, UNITS.map(u => h("button", {class:"chip", style: sel === u.id ? "background:var(--accent);color:var(--accent-ink)" : null, onclick:() => { noteUnit = u.id; render(); document.getElementById("n-" + u.id)?.scrollIntoView({behavior:"smooth"}); }}, u.title)),
-      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, {gber:"Key numbers", air:"2014 vs 2026"}[curCourse()] || "Case deck")),
+      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, {gber:"Key numbers", air:"2014 vs 2026", terms:"Glossary"}[curCourse()] || "Case deck")),
     h("p", {class:"muted", style:"margin:0"}, "Tip: try a unit's questions before reading its notes. Guessing first, then reading, beats reading first (the pretesting effect)."),
     UNITS.map((u, i) => h("section", {class:"card", id:"n-" + u.id},
       h("div", {class:"eyebrow"}, "Unit " + String((curCourse() !== "imp" || i === 0) ? i + 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
       h("h3", null, u.title),
       h("div", {html:u.primer}),
       h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise this unit"))),
-    curCourse() === "gber" ? gberKeyNumbers() : curCourse() === "air" ? airCompare() : h("section", {class:"card", id:"n-deck"},
+    curCourse() === "gber" ? gberKeyNumbers() : curCourse() === "air" ? airCompare() : curCourse() === "terms" ? termGlossary() : h("section", {class:"card", id:"n-deck"},
       h("div", {class:"eyebrow"}, "Case deck"),
       h("h3", null, "The cases, one line each"),
       h("p", {class:"muted", style:"margin:0 0 8px"}, "To learn the cases properly, names included, climb the ", h("button", {class:"chip", onclick:() => go("ladder")}, "Case Ladder"), " one level at a time."),
