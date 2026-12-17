@@ -71,6 +71,22 @@ A fourth course, **Terminology** in the header switch, teaches the working vocab
 
 Internal jargon that does not appear in public documents could not be checked.
 
+## Access to Documents Trainer
+
+A fifth course, **Access to docs** in the header switch, teaches ESA's *Rules on public access to documents* (College Decision 015/21/COL of 3 March 2021, in force 8 March 2021):
+
+- **8 units, 64 cards:**
+  - purpose, scope and definitions (any natural or legal person, no reasons, drafts excluded, homogeneity with Regulation 1049/2001);
+  - exceptions without a public interest override (Article 4(1) security, Article 4(3) public interest and privacy);
+  - exceptions with an override (Article 4(2) ESA proceedings and cooperation, 4(4)–4(7));
+  - third-party consultation, partial access and the 30-year limit (Article 4(8)–(10), Article 5);
+  - making and clarifying a request (the Registry, the list of documents, Articles 6–8);
+  - deadlines and the confirmatory application (15 and 30 working days, the College Member's Decision on Public Access, Article 36 SCA);
+  - how access is given and what ESA publishes routinely (Articles 11–16, Appendices I–III);
+  - the case law: DB Schenker (E-14/11), Risdal Touring (E-4/12), Technische Glaswerke Ilmenau (C-139/07 P), Sweden v MyTravel (C-506/08 P) and ClientEarth (T-424/14).
+- **2 Case Lab scenarios** (a journalist's request about an open State aid case, and a damages claimant asking for a closed competition file), **3 Explain-it prompts**, and an **at-a-glance table** of deadlines and exceptions in the notes.
+- The EFTA Court judgments were given under earlier versions of the Rules (407/08/COL and 300/12/COL), whose article numbers differ. The paragraphs cited were checked against the judgments.
+
 **Sources**: ESA Guidelines on the notion of State aid (Decision 3/17/COL) ¶38–46, and the judgments cited in the app. Paragraph references were checked against the full texts.
 
 **Learning design**: retrieval practice and distributed practice, the two "high utility" techniques in Dunlosky et al. (2013), *Improving Students' Learning With Effective Learning Techniques*, Psychological Science in the Public Interest 14(1). The app adds interleaving, elaborative feedback, the hypercorrection effect and application to fact patterns.

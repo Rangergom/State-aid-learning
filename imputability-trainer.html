@@ -289,6 +289,12 @@ const SRC = {
   ELK:{s:"Elkjøp commitments notice", full:"ESA notice under Article 27(4) of Chapter II of Protocol 4 on commitments offered by Elkjøp (2025)", u:"https://csa-search.eu/doc/E2025C06068"},
   MIN:{s:"ESA College minutes", full:"Minutes of ESA College meetings (e.g. 8 July 2026)", u:"https://csa-search.eu/doc/ESAPUB%3Acollege-meeting-minutes-13-4"},
   COMFORT:{s:"ESA comfort letter", full:"Example: ESA letter concluding pre-notification contacts, Narvikfjellet ski resort (2024)", u:"https://csa-search.eu/doc/ESALT%3ALetter_concluding_pre-notification_contacts_-_Narvikfjellet_ski_resort_-final-.pdf"},
+  RAD:{s:"ESA access rules", full:"ESA Rules on public access to documents, College Decision 015/21/COL of 3 March 2021 (in force 8 March 2021); Appendix II as updated by 112/21/COL", u:"https://www.eftasurv.int/"},
+  SCHENK:{s:"DB Schenker E-14/11", full:"Judgment of the EFTA Court of 21 December 2012, E-14/11, DB Schenker v ESA", u:"https://eftacourt.int/download/14-11-judgment/?wpdmdl=1214"},
+  RISDAL:{s:"Risdal Touring E-4/12", full:"Judgment of the EFTA Court of 7 October 2013, joined cases E-4/12 and E-5/12, Risdal Touring and Konkurrenten.no v ESA", u:"https://api.eftacourt.int/storage/imports/1c13a8cea407693abb2136d556afbd77.pdf"},
+  TGI:{s:"TGI C-139/07 P", full:"Judgment of the Court of Justice of 29 June 2010, C-139/07 P, Commission v Technische Glaswerke Ilmenau", u:EL("62007CJ0139")},
+  MYTRAVEL:{s:"Sweden v MyTravel C-506/08 P", full:"Judgment of the Court of Justice of 21 July 2011, C-506/08 P, Sweden v Commission and MyTravel", u:EL("62008CJ0506")},
+  CLIENT:{s:"ClientEarth T-424/14", full:"Judgment of the General Court of 13 November 2015, T-424/14 and T-425/14, ClientEarth v Commission", u:EL("62014TJ0424")},
   AIR26:{s:"Draft 2026", full:"Draft Communication from the Commission: Guidelines on State aid to the air transport sector (Commission services draft, 2026; not adopted). Link: the Commission's consultation page", u:"https://ec.europa.eu/info/law/better-regulation/have-your-say/initiatives/13915-State-aid-in-the-aviation-sector-Commission-guidelines-on-airports-and-airlines-revision-/public-consultation_en"},
   AIR14:{s:"2014 Guidelines", full:"Communication from the Commission: Guidelines on State aid to airports and airlines (OJ C 99, 4.4.2014, p. 3)", u:EL("52014XC0404(01)")},
   ESA14:{s:"ESA 216/14/COL", full:"ESA Decision No 216/14/COL of 28 May 2014 adopting new Guidelines on State aid to airports and airlines", u:EL("E2014C0216")},
@@ -2182,6 +2188,429 @@ function termGlossary(){
     h("p", {class:"muted", style:"font-size:.85rem"}, "'P3' is Protocol 3 SCA; article references are to Part II unless 'Part I' is stated. Informal terms (comfort letter, phase 1, dawn raid, ad hoc aid) are everyday usage, explained next to the formal term."));
 }
 
+/* ============================================================
+   ACCESS TO DOCUMENTS COURSE: ESA Rules on public access to documents (College Decision 015/21/COL)
+   Sources: the Rules themselves, Regulation 1049/2001 and the EFTA Court and CJEU case law interpreting them
+   ============================================================ */
+const RC = p => `<a class="chip" target="_blank" rel="noopener" href="${SRC.RAD.u}">Rules ${p}</a>`;
+const PAD_UNITS = [
+{ id:"d-basics", title:"Purpose, scope and definitions", sub:"Who can ask, for what, and why the EU case law matters",
+  primer:`<p class="research-note">This course follows ESA's <b>Rules on public access to documents</b>, adopted by College Decision 015/21/COL on 3 March 2021 and in force since 8 March 2021. In the app, 'Rules Art. 4(2)(a)' means Article 4(2)(a) of those Rules. The EFTA Court judgments in the last unit were given under earlier versions of the Rules (Decisions 407/08/COL and 300/12/COL), whose article numbers differ.</p>
+  <ul>
+   <li><b>Why openness:</b> it lets citizens take part in decision-making and makes the administration more legitimate, effective and accountable ${RC("recital 1")}. ESA must still protect professional secrecy, legal proceedings, confidential complaints and its own internal deliberations ${RC("recital 2")}</li>
+   <li><b>Homogeneity:</b> where a provision is identical or similar to <b>Regulation 1049/2001</b>, ESA applies the interpretation of the Court of Justice and the European Ombudsman insofar as possible ${RC("recital 3")}</li>
+   <li><b>Purpose:</b> define the principles, conditions and limits of the right of access, make it as easy as possible to exercise, and promote good administrative practice ${RC("Art. 1")}</li>
+   <li><b>Beneficiaries:</b> <b>any natural or legal person</b>, whatever their nationality or residence, and without giving reasons ${RC("Art. 2(1), 7(3)")}</li>
+   <li><b>Scope:</b> documents <b>drawn up or received</b> by ESA and <b>in its possession</b>, within its sphere of responsibility ${RC("Art. 2(2)")}</li>
+   <li><b>Document:</b> any content, whatever its medium (paper, electronic, sound, visual or audiovisual), about ESA's policies, activities and decisions, <b>except unfinished documents or drafts</b> ${RC("Art. 3(a)")}</li>
+   <li><b>Third party:</b> anyone other than ESA, including the EEA States, EFTA and EU institutions and third countries ${RC("Art. 3(b)")}</li>
+   <li><b>Not affected:</b> special access-to-file systems for parties, such as access to the file in competition cases and the financial services regimes listed in Appendix I ${RC("Art. 2(5), App. I")}</li>
+  </ul>`,
+  cards:[
+  {id:"da1", type:"mc", q:"Who can request public access to ESA documents?",
+   opts:["Any natural or legal person","Only EEA nationals and companies established in the EEA","Only parties to the case the document belongs to","Only persons who can show a legitimate interest"], a:0,
+   why:"Article 2(1) gives the right to any natural or legal person, with no nationality, residence or interest test. That is why the requester does not have to state reasons (Article 7(3)).",
+   cite:[["RAD","Art. 2(1)"],["RAD","Art. 7(3)"]]},
+  {id:"da2", type:"tf", q:"A requester must explain why they want the documents, but ESA may not ask any follow-up questions.", a:false,
+   why:"It is the other way round. The requester is not obliged to state reasons, but ESA may ask for further information to help process the request (Article 7(3)). A request must also be precise enough to identify the documents (Article 8(1)).",
+   cite:[["RAD","Art. 7(3)"],["RAD","Art. 8(1)"]]},
+  {id:"da3", type:"cloze", text:"The Rules cover documents [drawn up or received] by the Authority and [in its possession], within its sphere of responsibility.",
+   extra:["adopted", "sent"],
+   why:"Article 2(2): it is enough that ESA holds the document, so documents received from the EFTA States, the Commission or companies are covered too. Whether they must be disclosed is then a question for the exceptions in Article 4 and the third-party consultation in Article 4(8).",
+   cite:[["RAD","Art. 2(2)"]]},
+  {id:"da4", type:"mc", q:"Which of these is NOT a 'document' within the meaning of the Rules?",
+   opts:["A draft of a decision that was never finished","A sound recording of a College meeting held last year","An email received from a ministry","A spreadsheet stored on ESA's servers"], a:0,
+   why:"Article 3(a) covers any content whatever its medium (paper, electronic, sound, visual, audiovisual) about matters within ESA's responsibility, but expressly excludes unfinished documents and drafts.",
+   cite:[["RAD","Art. 3(a)"]]},
+  {id:"da5", type:"mc", q:"According to recital 3, how should ESA interpret a provision of its Rules that is identical or similar to one in Regulation 1049/2001?",
+   opts:["As the CJEU and the European Ombudsman do, insofar as possible","Autonomously, because ESA's Rules are not EEA law","As the EFTA States' national access laws do","Only in line with the EFTA Court's own case law, ignoring the EU courts"], a:0,
+   why:"ESA's duties mirror those of the EU institutions in the EU pillar, so recital 3 commits it to follow the CJEU and Ombudsman interpretation of Regulation 1049/2001 insofar as possible. The EFTA Court called a homogeneous interpretation 'indispensable' in DB Schenker.",
+   cite:[["RAD","recital 3"],["SCHENK","121"]]},
+  {id:"da6", type:"match", q:"Match each term with its meaning under the Rules.",
+   pairs:[["Document","Any content, any medium, except drafts"],["Third party","Anyone other than ESA, incl. EEA States and the EU"],["Requester","Any natural or legal person asking for access"],["Public document database","Where released documents are published"]],
+   why:"Article 3 defines 'document' and 'third party'. Article 2(1) gives the right to any natural or legal person, and Articles 2(3) and 11(1) say that access is granted by publication in the public document database on ESA's website.",
+   cite:[["RAD","Art. 2–3"],["RAD","Art. 11(1)"]]},
+  {id:"da7", type:"tf", q:"A party to an ESA competition case who wants to see the case file uses these Rules to get access to it.", a:false,
+   why:"Access to the file for parties is a separate system, based on Protocol 4 SCA and ESA's notice on access to the file. Article 2(5) and Appendix I say the Rules do not affect or undermine those systems. Public access is access for anyone; access to the file is a defence right of the parties.",
+   cite:[["RAD","Art. 2(5)"],["RAD","App. I"]]},
+  {id:"da8", type:"mc", q:"Which of these is one of the three stated purposes of the Rules in Article 1?",
+   opts:["To promote good administrative practice","To protect ESA from litigation","To replace access to the file in competition cases","To set fees for copies"], a:0,
+   why:"Article 1 lists three purposes: define the principles, conditions and limits of the right of access, ensure the easiest possible exercise of that right, and promote good administrative practice on access to documents (see also Article 13).",
+   cite:[["RAD","Art. 1"],["RAD","Art. 13"]]},
+  ]},
+
+{ id:"d-abs", title:"Exceptions without a public interest override", sub:"Article 4(1) and 4(3): refusal is mandatory",
+  primer:`<p>Article 4 has two kinds of exceptions. Some are <b>mandatory without any balancing</b>: if the condition is met, ESA must refuse. Others can be set aside by an <b>overriding public interest in disclosure</b> (next unit). Know which is which.</p>
+  <ul>
+   <li><b>Article 4(1), security:</b> documents covered by a security arrangement with a third party, or classified <b>'Authority Secret'</b>, <b>'Authority Confidential'</b> or <b>'Authority Restricted'</b>, must be refused ${RC("Art. 4(1)")}</li>
+   <li><b>Article 4(3)(a), the public interest:</b> refusal where disclosure would undermine public security, defence and military matters, international relations, or the financial, monetary or economic policy of an EEA State ${RC("Art. 4(3)(a)")}</li>
+   <li><b>Article 4(3)(b), privacy:</b> refusal where disclosure would undermine privacy and the integrity of the individual, in particular under EEA data protection law and ESA's own data protection rules ${RC("Art. 4(3)(b)")}</li>
+   <li><b>Harm test:</b> Article 4(3) still needs disclosure to <b>undermine</b> the interest. ESA must explain how disclosure could <b>specifically and effectively</b> undermine it ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SCHENK.u}">DB Schenker ¶127</a>`}</li>
+   <li><b>In practice:</b> personal data such as staff names in emails are usually redacted, and the rest released (partial access, Article 4(9)) ${RC("Art. 4(9)")}</li>
+  </ul>`,
+  cards:[
+  {id:"db1", type:"mc", q:"Which exception can NOT be set aside by an overriding public interest in disclosure?",
+   opts:["Privacy and the integrity of the individual","Commercial interests of a company","Pending ESA proceedings and open investigations under Protocol 3","Legal advice"], a:0,
+   why:"Privacy is in Article 4(3), which has no override. Commercial interests and legal advice (Article 4(4)) and pending proceedings (Article 4(2)(a)) all apply 'unless there is an overriding public interest in disclosure'.",
+   cite:[["RAD","Art. 4(2)–(4)"]]},
+  {id:"db2", type:"cloze", text:"ESA must refuse access to documents bearing the security classification 'Authority [Secret]', 'Authority [Confidential]' or 'Authority [Restricted]'.",
+   extra:["Internal", "Sensitive"],
+   why:"Article 4(1): security-classified documents, and documents covered by a security arrangement with a third party, must be refused. There is no balancing against a public interest.",
+   cite:[["RAD","Art. 4(1)"]]},
+  {id:"db3", type:"match", q:"Match each protected interest in Article 4(3)(a) with an example.",
+   pairs:[["Public security","Plans to protect critical infrastructure"],["International relations","Talks with a third country"],["Economic policy of an EEA State","A State's unannounced budget measures"],["Defence and military matters","Military procurement details"]],
+   why:"Article 4(3)(a) protects the public interest as regards public security, defence and military matters, international relations and the financial, monetary or economic policy of an EEA State. Disclosure must undermine the interest, but there is no override.",
+   cite:[["RAD","Art. 4(3)(a)"]]},
+  {id:"db4", type:"tf", q:"Because Article 4(3) has no public interest override, ESA can refuse a whole document as soon as it mentions an employee's name.", a:false,
+   why:"Two limits remain. Disclosure of that part must actually undermine privacy, and Article 4(9) requires ESA to release the rest of the document if only parts are covered. Names are typically redacted and the document released.",
+   cite:[["RAD","Art. 4(3)(b)"],["RAD","Art. 4(9)"]]},
+  {id:"db5", type:"mc", q:"Under which exception does the 'financial, monetary or economic policy of an EEA State' fall?",
+   opts:["Article 4(3)(a): mandatory, no override","Article 4(4): unless overriding public interest","Article 4(5): decision-making process","Article 4(2)(d): cooperation with competition authorities"], a:0,
+   why:"It is one of the four public interests in Article 4(3)(a), alongside public security, defence and international relations. Article 4(3) has no overriding public interest clause.",
+   cite:[["RAD","Art. 4(3)(a)"]]},
+  {id:"db6", type:"mc", q:"What must ESA explain when it refuses access under an exception?",
+   opts:["How disclosure could specifically and effectively undermine it","Only which article it relies on","Why the requester's stated reasons for wanting the documents are not convincing","Nothing, because a refusal needs no reasons"], a:0,
+   why:"In DB Schenker (E-14/11) the EFTA Court, following the CJEU, held that ESA must explain how access could specifically and effectively undermine the interest protected and, where relevant, whether an overriding public interest exists. A bare reference to the article is not enough.",
+   cite:[["SCHENK","127"],["MYTRAVEL","76"]]},
+  {id:"db7", type:"order", q:"Put the steps of handling a document that contains a few personal names in order.",
+   items:["Identify the parts covered by Article 4(3)(b)","Check that disclosing them would undermine privacy","Redact only those parts","Release the rest of the document"],
+   why:"Privacy is a mandatory exception, but it only covers what it protects. Article 4(9) then requires partial access: release the remaining parts, with redactions made so that the protected parts stay safe.",
+   cite:[["RAD","Art. 4(3)(b), 4(9)"]]},
+  ]},
+
+{ id:"d-override", title:"Exceptions with an override", sub:"Article 4(2), 4(4)–4(7): refuse unless there is an overriding public interest",
+  primer:`<p>These exceptions apply <b>unless there is an overriding public interest in disclosure</b>. Article 4(2) is tailored to ESA's own work.</p>
+  <ul>
+   <li><b>Article 4(2)(a), pending proceedings:</b> documents relating to pending proceedings or open investigations under Protocols 3 (State aid), 4 (competition) and 8 (financial services) SCA. They stay pending <b>until ESA can no longer be called upon to recommence them</b> ${RC("Art. 4(2)(a)")}</li>
+   <li><b>Article 4(2)(b)–(c), information gathered:</b> information obtained from persons in investigations under Protocols 3 and 4, and through inspections, investigations and requests under Protocol 8 ${RC("Art. 4(2)(b)–(c)")}</li>
+   <li><b>Article 4(2)(d)–(g), cooperation:</b> documents exchanged with the EFTA States' competition authorities (Protocol 4), their financial authorities (Protocol 8), the Commission or the EU agencies in Appendix II, and the UK Independent Monitoring Authority and the Commission under the Separation Agreement ${RC("Art. 4(2)(d)–(g)")}</li>
+   <li><b>Article 4(4):</b> commercial interests (including intellectual property), court proceedings and legal advice, and the purpose of inspections, investigations and audits ${RC("Art. 4(4)")}</li>
+   <li><b>Article 4(5), 'space to think':</b> documents about a matter not yet decided, if disclosure would <b>seriously</b> undermine ESA's decision-making process ${RC("Art. 4(5)")}</li>
+   <li><b>Article 4(6), internal documents:</b> internal memos, opinions, notes and internal communication are refused, unless they set out a <b>final decision unavailable in any other form</b> or there is an overriding public interest ${RC("Art. 4(6)")}</li>
+   <li><b>Article 4(7):</b> internal manuals are refused unless there is an overriding public interest ${RC("Art. 4(7)")}</li>
+   <li><b>Overriding public interest:</b> the requester must point to specific circumstances; general appeals to transparency are not usually enough ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.CLIENT.u}">ClientEarth ¶137</a>`}</li>
+  </ul>`,
+  cards:[
+  {id:"dc1", type:"mc", q:"Until when is an ESA investigation 'open' for the purposes of Article 4(2)(a)?",
+   opts:["Until ESA can no longer be called upon to recommence it","Until ESA adopts its final decision closing the case on the merits","Until the case is published in the EEA Supplement","For 2 years after the complaint"], a:0,
+   why:"Article 4(2)(a) says proceedings are pending and investigations open until such time as the Authority can no longer be called upon to recommence them. So the protection does not necessarily end on the day ESA adopts its decision.",
+   cite:[["RAD","Art. 4(2)(a)"]]},
+  {id:"dc2", type:"match", q:"Match each Protocol to the SCA mentioned in Article 4(2) with its field.",
+   pairs:[["Protocol 3","State aid"],["Protocol 4","Competition (Articles 53, 54, 57 EEA)"],["Protocol 8","Financial services"],["Appendix II","EU agencies ESA cooperates with"]],
+   why:"Article 4(2)(a) covers pending proceedings under Protocols 3, 4 and 8 SCA; points (b)–(e) cover information gathered under them and exchanges with national authorities; point (f) covers exchanges with the Commission and the EU agencies listed in Appendix II.",
+   cite:[["RAD","Art. 4(2)"],["RAD","App. II"]]},
+  {id:"dc3", type:"tf", q:"Correspondence between ESA and the Norwegian Competition Authority on a cooperation case is protected under Article 4(2)(d), unless there is an overriding public interest in disclosure.", a:true,
+   why:"Article 4(2)(d) covers documents sent to or received from the EFTA States' competition authorities within the cooperation laid down in Protocol 4 SCA. Like all of Article 4(2), it gives way to an overriding public interest.",
+   cite:[["RAD","Art. 4(2)(d)"]]},
+  {id:"dc4", type:"mc", q:"What extra condition does Article 4(5) add for refusing documents on a matter ESA has not yet decided?",
+   opts:["Disclosure must seriously undermine the decision-making process","The document must be classified 'Authority Restricted'","The requester must be a party to the case","The decision must be scheduled for adoption within the next 15 working days"], a:0,
+   why:"Article 4(5) protects ESA's 'space to think' only where disclosure would seriously undermine its decision-making process, and even then gives way to an overriding public interest. 'Seriously' sets a higher harm threshold than the other exceptions.",
+   cite:[["RAD","Art. 4(5)"]]},
+  {id:"dc5", type:"cloze", text:"Internal memos, opinions and notes are refused, unless they set out a [final decision] that is [unavailable in any other form], or there is an [overriding public interest] in disclosure.",
+   extra:["draft decision", "seriously undermining"],
+   why:"Article 4(6) is a specific exception for ESA's internal documents. The two ways out are a memo that is itself the only record of a final decision, and an overriding public interest.",
+   cite:[["RAD","Art. 4(6)"]]},
+  {id:"dc6", type:"match", q:"Match each document with the exception ESA would look at first.",
+   pairs:[["A company's cost data in a State aid file","Art. 4(4): commercial interests"],["Legal service advice on a pending court case","Art. 4(4): court proceedings and legal advice"],["ESA's internal case-handling manual","Art. 4(7): internal manuals"],["Letters exchanged with the Commission","Art. 4(2)(f): cooperation with the EU"]],
+   why:"Each of these exceptions gives way to an overriding public interest. Commercial interests and legal advice are in Article 4(4), manuals in Article 4(7), and exchanges with the Commission within EEA/SCA cooperation in Article 4(2)(f).",
+   cite:[["RAD","Art. 4(2)(f), 4(4), 4(7)"]]},
+  {id:"dc7", type:"mc", q:"A requester argues that 'transparency in general' is an overriding public interest. How is that usually assessed?",
+   opts:["It is usually not enough; specific circumstances must be shown","It always overrides Article 4(4)","It overrides only the privacy exception","It is irrelevant, because the requester's reasons are never considered at all"], a:0,
+   why:"The General Court requires the requester to point to specific circumstances showing an overriding public interest (ClientEarth, citing LPN). An overriding interest may still be rooted in the principles of transparency, but general considerations rarely tip the balance. The requester still need not give reasons for the request itself.",
+   cite:[["CLIENT","135, 137"],["RAD","Art. 7(3)"]]},
+  {id:"dc8", type:"tf", q:"Documents exchanged with the UK Independent Monitoring Authority under the Separation Agreement have their own exception in Article 4(2).", a:true,
+   why:"Article 4(2)(g) covers documents sent to or received from the UK Independent Monitoring Authority and the European Commission within the cooperation under the Separation Agreement (Iceland, Liechtenstein, Norway and the UK) and the SCA.",
+   cite:[["RAD","Art. 4(2)(g)"]]},
+  {id:"dc9", type:"mc", q:"Which EU body is NOT on the Appendix II list for Article 4(2)(f)?",
+   opts:["The European Investment Bank","EASA","ESMA","BEREC"], a:0,
+   why:"Appendix II, as updated by College Decision 112/21/COL, lists the Commission and agencies including EASA, EMSA, ERA, ACER, ESMA, EBA, EIOPA, ESRB, EFSA, OLAF, BEREC, the EDPB and the European Environment Agency. The EIB is not on it.",
+   cite:[["RAD","App. II"]]},
+  ]},
+
+{ id:"d-third", title:"Third parties, partial access and time", sub:"Article 4(8)–4(10) and Article 5",
+  primer:`<ul>
+   <li><b>Third-party consultation:</b> for third-party documents, ESA consults the third party to assess whether Article 4(3) or 4(4) applies ${RC("Art. 4(8)(a)")}</li>
+   <li><b>No consultation needed</b> where it is clear the document will <b>not</b> be disclosed, or where it is clear it <b>will</b> be disclosed and it <b>does not come from an EFTA State</b>. ESA keeps the discretion to consult anyway ${RC("Art. 4(8)(b)–(c)")}</li>
+   <li><b>Partial access:</b> if only parts are covered by an exception, the rest is released; redactions must safeguard the covered parts ${RC("Art. 4(9)")}</li>
+   <li><b>Time:</b> the exceptions in paragraphs 1–7 apply only as long as protection is justified, for a maximum of <b>30 years</b>. Privacy, commercial interests and security-classified or sensitive documents can stay protected after that, if necessary ${RC("Art. 4(10)")}</li>
+   <li><b>ESA documents held by others:</b> on request, ESA says whether disclosure of its document held by an EFTA State or EU institution would undermine an Article 4 interest ${RC("Art. 5")}</li>
+  </ul>`,
+  cards:[
+  {id:"dd1", type:"mc", q:"A requester asks for a letter from a Norwegian ministry. ESA thinks it can clearly be released. Must ESA consult?",
+   opts:["Yes: the shortcut only applies to documents not from an EFTA State","No: if release is clear, consultation is never required, whoever wrote the document","No: EFTA States are not third parties","Only if the letter is older than 30 years"], a:0,
+   why:"Article 4(8)(c) drops the consultation where disclosure is clear and the document does not originate from an EFTA State. For EFTA State documents ESA consults even when it expects to release. The EFTA States are third parties under Article 3(b).",
+   cite:[["RAD","Art. 4(8)(c)"],["RAD","Art. 3(b)"]]},
+  {id:"dd2", type:"tf", q:"When consulting a third party under Article 4(8), ESA asks it whether Article 4(3) or 4(4) applies, for example whether disclosure would harm its commercial interests.", a:true,
+   why:"Article 4(8)(a): the consultation is 'with a view to assessing whether an exception in paragraph 3 or 4 is applicable'. The third party's view informs ESA's assessment, but ESA decides.",
+   cite:[["RAD","Art. 4(8)(a)"]]},
+  {id:"dd3", type:"cloze", text:"The exceptions in paragraphs 1 to 7 may apply for a maximum of [30 years], but protection of [privacy] or [commercial interests] can continue after that if necessary.",
+   extra:["10 years", "legal advice"],
+   why:"Article 4(10): protection lasts only as long as justified by the content, up to 30 years. Privacy, commercial interests, and security-classified or otherwise sensitive documents can be protected beyond that.",
+   cite:[["RAD","Art. 4(10)"]]},
+  {id:"dd4", type:"mc", q:"Only two paragraphs of a long report are covered by the commercial interests exception. What must ESA do?",
+   opts:["Release the rest of the report","Refuse the whole report","Ask the requester to pay for redaction","Release it in full, because most of it is harmless"], a:0,
+   why:"Article 4(9): if only parts are covered by an exception, the remaining parts shall be released, with redactions that safeguard the covered parts.",
+   cite:[["RAD","Art. 4(9)"]]},
+  {id:"dd5", type:"mc", q:"What does Article 5 let a national ministry holding an ESA letter do?",
+   opts:["Ask ESA whether disclosing it would undermine an Article 4 interest","Refuse disclosure under national law straight away, without ever telling ESA","Transfer the request to the EFTA Court","Force ESA to publish the letter"], a:0,
+   why:"Article 5: upon request, ESA indicates whether it considers that disclosure of its document held by an EFTA State or EU institution would undermine an interest protected by Article 4. The holder then decides under its own rules.",
+   cite:[["RAD","Art. 5"]]},
+  {id:"dd6", type:"tf", q:"Once a document is 31 years old, ESA must always disclose it.", a:false,
+   why:"The 30-year maximum in Article 4(10) has exceptions: protection of privacy, commercial interests, and security-classified or otherwise sensitive documents may continue to apply after that period, if necessary.",
+   cite:[["RAD","Art. 4(10)"]]},
+  {id:"dd7", type:"mc", q:"ESA is sure a company's document will be refused anyway. Does it need to consult the company?",
+   opts:["No, but it may still choose to","Yes, every third-party document needs consultation","Yes, if the document is commercially sensitive","No, and it is forbidden to consult in that case"], a:0,
+   why:"Article 4(8)(b): no consultation is required if it is clear that the document shall not be disclosed, but ESA retains the discretion to consult.",
+   cite:[["RAD","Art. 4(8)(b)"]]},
+  ]},
+
+{ id:"d-request", title:"Making and clarifying a request", sub:"Articles 6 to 8",
+  primer:`<ul>
+   <li><b>Where:</b> to the <b>Registry</b> (registry@eftasurv.int) or by post. A request sent elsewhere, for example to a case handler, is forwarded to the Registry as soon as practicable ${RC("Art. 6(2)–(3)")}</li>
+   <li><b>When the clock starts:</b> from the moment the Registry <b>records</b> the request. Requests received on non-working days or after office hours are recorded the next working day ${RC("Art. 6(4)–(5)")}</li>
+   <li><b>Form:</b> in writing (email is fine), in one of the languages in Article 129 EEA and Article 20 SCA. No reasons required ${RC("Art. 7")}</li>
+   <li><b>Precision:</b> the request must be precise enough to identify the documents. If not, ESA asks for clarification ${RC("Art. 8(1)–(2)")}</li>
+   <li><b>The list:</b> within <b>15 working days</b> of the clarification, ESA sends a list of possibly relevant documents: number, name, type and status, and preliminary indications of exceptions. The requester then picks documents ${RC("Art. 8(2)–(3)")}</li>
+   <li><b>Variations:</b> the list can be skipped if all the documents are clearly covered by the same exception; for a large number of documents ESA can add <b>15 working days</b>; the periods are <b>suspended</b> while ESA waits for the requester or third parties ${RC("Art. 8(4)–(6)")}</li>
+  </ul>`,
+  cards:[
+  {id:"de1", type:"mc", q:"A request arrives by email to a case handler on a Saturday. When does the time limit start running?",
+   opts:["When the Registry records it, on the next working day","On the Saturday it was sent","When the case handler first opens and reads the email on Monday","15 working days after it was sent"], a:0,
+   why:"Requests sent elsewhere are forwarded to the Registry (Article 6(3)), time limits run from recording by the Registry (Article 6(4)), and requests received on non-working days are recorded the next working day (Article 6(5)).",
+   cite:[["RAD","Art. 6(3)–(5)"]]},
+  {id:"de2", type:"tf", q:"A request made by email in Icelandic is valid.", a:true,
+   why:"Requests must be in writing, including email, and in one of the languages referred to in Article 129 EEA and Article 20 SCA. Those include the official languages of the EEA States, such as Icelandic and Norwegian.",
+   cite:[["RAD","Art. 7(2)"]]},
+  {id:"de3", type:"cloze", text:"If a request is not precise enough, ESA asks for clarification and, within [15 working days] of receiving it, sends a [list of documents] that may fall within the request.",
+   extra:["30 working days", "statement of reasons"],
+   why:"Article 8(2). The list gives each document's number, name (if this reveals nothing protected), type and status, and preliminary indications of possible exceptions. The requester then chooses which documents to request (Article 8(3)).",
+   cite:[["RAD","Art. 8(2)–(3)"]]},
+  {id:"de4", type:"mc", q:"Which of these is NOT included in the list of documents ESA sends under Article 8(2)?",
+   opts:["A summary of each document's content","Each document's number","Each document's type and status","Preliminary indications of possible exceptions"], a:0,
+   why:"Article 8(2)(a)–(d): the list gives the number, the name (insofar as this reveals nothing protected), type and status, and preliminary indications as to possible exceptions. It does not summarise the content; its job is to let the requester choose documents and, if needed, challenge a presumption.",
+   cite:[["RAD","Art. 8(2)"]]},
+  {id:"de5", type:"mc", q:"When can ESA skip sending a list after an imprecise request?",
+   opts:["When all the documents are clearly covered by the same exception","When the requester is a company","When the list of documents would run to more than 100 A4 pages in total","Never: the list is always mandatory"], a:0,
+   why:"Article 8(4): the list procedure may be abrogated if the request relates to a set of documents all clearly covered by the same exception(s) in Article 4.",
+   cite:[["RAD","Art. 8(4)"]]},
+  {id:"de6", type:"tf", q:"While ESA is waiting for the requester to reply about which documents to choose, the 15-working-day period keeps running.", a:false,
+   why:"Article 8(6): the periods in paragraphs 2 and 5 are suspended while ESA awaits responses from the requester or from third parties.",
+   cite:[["RAD","Art. 8(6)"]]},
+  {id:"de7", type:"mc", q:"A clarified request covers hundreds of documents. How long can ESA take to send the list?",
+   opts:["15 working days, extended by up to another 15","15 working days, no extension","30 working days, extended by 30 more","There is no time limit, as long as ESA acts within a reasonable time"], a:0,
+   why:"Article 8(5): for a large number of documents, ESA may extend the 15-working-day period in Article 8(2) by an additional 15 working days.",
+   cite:[["RAD","Art. 8(2), 8(5)"]]},
+  {id:"de8", type:"order", q:"Put the start of an access request in order.",
+   items:["Requester emails the Registry","Registry records the request and acknowledges receipt","Access team asks for clarification","ESA sends a list of documents","Requester chooses documents from the list"],
+   why:"The Registry records the request and sends the acknowledgement (Articles 6(4) and 9(2)). If clarification is needed, the access team emails the requester; ESA then sends the list within 15 working days of the clarification, and the requester picks documents (Article 8(2)–(3)).",
+   cite:[["RAD","Art. 6, 8, 9(2)"]]},
+  ]},
+
+{ id:"d-process", title:"Deadlines and the confirmatory application", sub:"Articles 9, 10 and 14",
+  primer:`<ul>
+   <li><b>Initial reply:</b> handled promptly; as a main rule within <b>15 working days</b> from registration, ESA grants access or gives written reasons for total or partial refusal ${RC("Art. 9(1), 9(3)")}</li>
+   <li><b>Extension:</b> in exceptional cases (long or complex documents, many documents) by <b>30 working days</b>, notified with reasons before the original deadline expires ${RC("Art. 9(5)")}</li>
+   <li><b>Suspension:</b> while third parties are consulted under Article 4(8), for the request as a whole; the requester is told ${RC("Art. 9(6)")}</li>
+   <li><b>No reply in time:</b> the requester may make a confirmatory application ${RC("Art. 9(7)")}</li>
+   <li><b>Confirmatory application:</b> within <b>15 working days</b> of the reply, the requester asks ESA to take a formal position. A reasoned <b>Decision on Public Access</b> is adopted by the <b>College Member responsible</b> for access to documents within <b>30 working days</b> ${RC("Art. 10(1)–(2), 10(4)")}</li>
+   <li><b>Court:</b> a refusal decision tells the requester about an action before the EFTA Court under <b>Article 36 SCA</b>. Silence after 30 working days counts as a <b>negative reply</b>, which can also be challenged ${RC("Art. 10(3)–(4)")}</li>
+   <li><b>Emergencies:</b> in extraordinary and unforeseen circumstances, ESA can adopt a published, reasoned Decision temporarily extending the time limits, but not for requests already received ${RC("Art. 14")}</li>
+  </ul>`,
+  cards:[
+  {id:"df1", type:"cloze", text:"As a main rule, ESA replies within [15 working days]; in exceptional cases that may be extended by [30 working days].",
+   extra:["2 months", "10 working days"],
+   why:"Article 9(3) and (5). The extension is for long or complex documents or many documents, and must be notified, with reasons, before the original time limit expires.",
+   cite:[["RAD","Art. 9(3), 9(5)"]]},
+  {id:"df2", type:"mc", q:"What is a 'confirmatory application'?",
+   opts:["A requester's request for a formal position after refusal or silence","ESA's confirmation that it has received a request","A third party's written confirmation that it agrees to disclosure of its documents","An application to the EFTA Court"], a:0,
+   why:"Article 10(1): after a total or partial refusal (or if ESA misses the deadline, Article 9(7)), the requester may ask ESA to take a formal position. It is the second, internal stage before any court action.",
+   cite:[["RAD","Art. 9(7), 10(1)"]]},
+  {id:"df3", type:"mc", q:"Who adopts the Decision on Public Access after a confirmatory application?",
+   opts:["The College Member responsible for access to documents","The full College by written procedure","The Registrar","The Director of the department that holds the requested document"], a:0,
+   why:"Article 10(2): a reasoned Decision on Public Access is adopted by the College Member responsible for public access to documents.",
+   cite:[["RAD","Art. 10(2)"]]},
+  {id:"df4", type:"tf", q:"If ESA does not adopt a decision within 30 working days of a confirmatory application, the request is treated as granted.", a:false,
+   why:"The opposite. Article 10(4): failure to reply in time is considered a negative reply, which entitles the requester to bring court proceedings under Article 36 SCA.",
+   cite:[["RAD","Art. 10(4)"]]},
+  {id:"df5", type:"match", q:"Match each step with its time limit.",
+   pairs:[["ESA's initial reply","15 working days"],["Extension of the initial reply","30 more working days"],["Requester's confirmatory application","15 working days from the reply"],["Decision on the confirmatory application","30 working days"]],
+   why:"Articles 9(3), 9(5), 10(1) and 10(4). Two numbers to remember: 15 for the first reply and the requester's confirmatory application, and 30 for the extension and the decision on the confirmatory application.",
+   cite:[["RAD","Art. 9(3), 9(5), 10(1), 10(4)"]]},
+  {id:"df6", type:"mc", q:"Before which court, and on which legal basis, can a requester challenge a refusal decision?",
+   opts:["The EFTA Court, under Article 36 SCA","The national courts, under national access laws","The General Court, under Article 263 TFEU","The EFTA Court, under Article 34 SCA"], a:0,
+   why:"Article 10(3) refers to court proceedings against ESA under Article 36 SCA, the action for annulment before the EFTA Court. Article 34 SCA is for advisory opinions requested by national courts.",
+   cite:[["RAD","Art. 10(3)"],["SCHENK","123"]]},
+  {id:"df7", type:"mc", q:"ESA needs to consult a company about its documents. What happens to the reply deadline?",
+   opts:["It can be suspended for the whole request while consultation is pending","It keeps running; ESA must reply within 15 working days anyway","It is automatically extended by 30 working days","The request is deemed withdrawn"], a:0,
+   why:"Article 9(6): where ESA consults third parties under Article 4(8), the time limit can be suspended for the request as a whole and for as long as the consultation is pending. ESA informs the requester and tries to finish within a reasonable time.",
+   cite:[["RAD","Art. 9(6)"]]},
+  {id:"df8", type:"tf", q:"In a pandemic, ESA could adopt a Decision extending the access deadlines, and apply it to requests already pending.", a:false,
+   why:"Article 14 allows a reasoned and published Decision temporarily extending the time limits in extraordinary and unforeseen circumstances, but it does not apply to requests received before the Decision was taken.",
+   cite:[["RAD","Art. 14"]]},
+  {id:"df9", type:"order", q:"Put the path from refusal to court in order.",
+   items:["ESA refuses access in part","Requester makes a confirmatory application","College Member adopts a Decision on Public Access","Requester brings an action under Article 36 SCA"],
+   why:"Article 9(3)(b) refusal with reasons, Article 10(1) confirmatory application within 15 working days, Article 10(2) and (4) decision by the responsible College Member within 30 working days, then Article 10(3) court proceedings.",
+   cite:[["RAD","Art. 9–10"]]},
+  ]},
+
+{ id:"d-grant", title:"How access is given and what ESA publishes", sub:"Articles 11, 12, 15, 16 and the appendices",
+  primer:`<ul>
+   <li><b>How access is granted:</b> always by full or partial <b>publication in the public document database</b> on ESA's website ${RC("Art. 11(1), 2(3)")}</li>
+   <li><b>Already public:</b> if the document is already released and easily accessible, ESA tells the requester how to find it ${RC("Art. 11(2)")}</li>
+   <li><b>Other ways:</b> consulting it at ESA's premises or getting a paper copy. Costs of copying and sending <b>more than 100 A4 pages</b> may be charged ${RC("Art. 11(3)")}</li>
+   <li><b>Accessible formats:</b> Braille, large print or tape; free where the requester shows a need ${RC("Art. 11(4)")}</li>
+   <li><b>Proactive publication:</b> Appendix III lists document types published routinely (for Competition and State Aid: scoreboards, guidelines, notices, GBER information sheets, non-confidential decisions, preliminary assessments). The ordinary <b>minutes of College meetings</b> are published routinely ${RC("Art. 12, App. III")}</li>
+   <li><b>Appendix III is not a test:</b> when someone requests an unpublished document, the list is not taken into account ${RC("Art. 12(3)")}</li>
+   <li><b>Copyright:</b> the Rules do not affect copyright rules limiting reuse ${RC("Art. 15")}</li>
+   <li><b>Dates:</b> adopted 3 March 2021 (015/21/COL), in force <b>8 March 2021</b> for requests made on or after that date ${RC("Art. 16")}</li>
+  </ul>`,
+  cards:[
+  {id:"dg1", type:"mc", q:"How does ESA grant public access after a request?",
+   opts:["By publishing the document, in full or in part, in its public document database","By emailing a copy only to the requester","By letting the requester read it on the premises only","By sending it to the requester's national authority"], a:0,
+   why:"Article 11(1): public access is in all cases granted by full or partial publication in the public document database. Public access is access for everyone, so what one requester gets, everyone gets.",
+   cite:[["RAD","Art. 11(1)"]]},
+  {id:"dg2", type:"cloze", text:"ESA may charge the costs of producing and sending copies of more than [100] A4 pages; accessible formats such as Braille are [free] where the requester shows a need.",
+   extra:["50", "charged at cost"],
+   why:"Article 11(3) and (4). Electronic access through the database is the main route; paper copies and alternative formats are extras ESA will try to accommodate.",
+   cite:[["RAD","Art. 11(3)–(4)"]]},
+  {id:"dg3", type:"tf", q:"Because 'preliminary assessments in the field of State aid' are in Appendix III, ESA must grant access to any such assessment that someone requests.", a:false,
+   why:"Appendix III is a list of types published routinely on ESA's own initiative; publication may be partial or not happen. Under Article 12(3) the list is not taken into account when assessing a request for an unpublished document; the Article 4 exceptions decide.",
+   cite:[["RAD","Art. 12(1), 12(3)"],["RAD","App. III"]]},
+  {id:"dg4", type:"mc", q:"Which of these is routinely published under Appendix III for Competition and State Aid?",
+   opts:["GBER information sheets submitted to ESA","Requests for information sent to EFTA States","Internal notes on draft decisions","Leniency statements"], a:0,
+   why:"Appendix III lists, for Competition and State Aid: State aid scoreboards, State aid guidelines, best practices, notices and guidelines in competition, GBER information sheets, non-confidential versions of Protocol 4 decisions (Arts 7–10, 23, 24 of Chapter II), non-confidential State aid decisions and preliminary assessments.",
+   cite:[["RAD","App. III"]]},
+  {id:"dg5", type:"mc", q:"What does ESA publish routinely about its College meetings?",
+   opts:["The ordinary minutes","Nothing; they are internal","Full verbatim records","Only the agenda"], a:0,
+   why:"Article 12(2): to ensure transparency about its activities, the ordinary minutes of College meetings are published routinely on ESA's website. They are also listed under 'General' in Appendix III.",
+   cite:[["RAD","Art. 12(2)"],["RAD","App. III"]]},
+  {id:"dg6", type:"mc", q:"From when do the 2021 Rules apply?",
+   opts:["To requests made on or after 8 March 2021","To documents created after 3 March 2021","To requests made after 1 January 2021","To all requests still pending on 3 March 2021"], a:0,
+   why:"Article 16(1): the Rules entered into force on 8 March 2021 and apply to all access requests made on or after that date. They were adopted on 3 March 2021 by College Decision 015/21/COL.",
+   cite:[["RAD","Art. 16"]]},
+  {id:"dg7", type:"match", q:"Match each appendix with its content.",
+   pairs:[["Appendix I","Systems giving parties access to the file"],["Appendix II","EU institutions and agencies under Art. 4(2)(f)"],["Appendix III","Document types published routinely"],["Article 15","Copyright on released documents"]],
+   why:"Appendix I lists the access-to-file systems in competition and financial services that the Rules do not affect; Appendix II the Commission and EU agencies for the cooperation exception; Appendix III the types ESA publishes on its own initiative. Article 15 keeps copyright rules intact.",
+   cite:[["RAD","App. I–III"],["RAD","Art. 15"]]},
+  {id:"dg8", type:"tf", q:"If the requested document is already on ESA's website, ESA can simply tell the requester where to find it.", a:true,
+   why:"Article 11(2): if a document has already been released and is easily accessible, ESA informs the requester how to obtain it.",
+   cite:[["RAD","Art. 11(2)"]]},
+  ]},
+
+{ id:"d-case", title:"The case law", sub:"DB Schenker, Risdal Touring and the EU courts",
+  primer:`<p>ESA's Rules mirror Regulation 1049/2001, so the EFTA Court reads them in the light of the EU case law. These judgments concern earlier versions of the Rules, whose article numbers differ, but the principles carry over.</p>
+  <ul>
+   <li><b>Strict interpretation:</b> exceptions derogate from the widest possible access, so they are interpreted and applied strictly ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.MYTRAVEL.u}">Sweden v MyTravel ¶75</a>`}</li>
+   <li><b>DB Schenker (E-14/11):</b> ESA's rules are part of EEA law; a homogeneous interpretation with Regulation 1049/2001 is indispensable; ESA must explain how disclosure would <b>specifically and effectively</b> undermine an interest ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SCHENK.u}">DB Schenker ¶118, 121, 127</a>`}</li>
+   <li><b>General presumptions:</b> for some categories of documents, for example the <b>administrative file in a State aid procedure</b>, ESA can presume that disclosure undermines the purpose of investigations, without examining each document ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.TGI.u}">TGI ¶61</a>`} ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.RISDAL.u}">Risdal Touring ¶118</a>`}</li>
+   <li><b>Rebuttable, with a list:</b> the presumption can be rebutted, and the requester must first get enough information, for example a detailed list of documents ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SCHENK.u}">DB Schenker ¶134</a>`} ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.RISDAL.u}">Risdal Touring ¶119, 131</a>`}</li>
+   <li><b>Closed files:</b> the presumption for investigations does not apply once ESA has closed a competition case with a final decision, at least where the information did not come from a leniency applicant ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SCHENK.u}">DB Schenker ¶133, 224</a>`}</li>
+   <li><b>Damages claims:</b> private enforcement of competition law may be an overriding public interest, and ESA erred by not considering it ${`<a class="chip" target="_blank" rel="noopener" href="${SRC.SCHENK.u}">DB Schenker ¶132, 241, 243</a>`}</li>
+  </ul>`,
+  cards:[
+  {id:"dh1", type:"mc", q:"Which case established that ESA's access rules must be interpreted homogeneously with Regulation 1049/2001?",
+   opts:["DB Schenker (EFTA Court)","Risdal Touring (EFTA Court)","Technische Glaswerke Ilmenau (CJEU)","Sweden v MyTravel (CJEU)"], a:0,
+   why:"In DB Schenker (E-14/11) the EFTA Court held that ESA's rules, although adopted on its own motion, are part of EEA law, and that a homogeneous interpretation with Regulation 1049/2001 is indispensable. Recital 3 of the 2021 Rules now reflects this.",
+   cite:[["SCHENK","118, 121"],["RAD","recital 3"]]},
+  {id:"dh2", type:"mc", q:"Which case is the source of the general presumption that documents in a State aid administrative file are confidential?",
+   opts:["Technische Glaswerke Ilmenau","DB Schenker","Sweden v MyTravel","ClientEarth"], a:0,
+   why:"The Court of Justice recognised the presumption for the administrative file in a State aid review procedure in Commission v Technische Glaswerke Ilmenau (C-139/07 P). The EFTA Court applied it to ESA in Risdal Touring.",
+   cite:[["TGI","61"],["RISDAL","114, 118"]]},
+  {id:"dh3", type:"tf", q:"In Risdal Touring, the EFTA Court held that the State aid general presumption could not apply because the request was made before ESA opened the formal investigation.", a:false,
+   why:"The Court held that ESA was right to rely on the presumption even though the request came before the formal investigation was opened: the questions and replies used to decide whether to open must be considered part of the administrative file.",
+   cite:[["RISDAL","118"]]},
+  {id:"dh4", type:"cloze", text:"If ESA relies on a general presumption, the requester must first get [sufficient and adequate information], for example a [detailed list of documents], to be able to [rebut] it.",
+   extra:["a hearing", "accept"],
+   why:"DB Schenker ¶134, confirmed in Risdal Touring ¶131: otherwise the right to rebut becomes illusory. Article 8(2) of the 2021 Rules (the list of documents with preliminary indications of exceptions) builds on this.",
+   cite:[["SCHENK","134"],["RISDAL","131"]]},
+  {id:"dh5", type:"mc", q:"In DB Schenker, what did the EFTA Court say about follow-on damages actions in competition cases?",
+   opts:["Private enforcement may be an overriding public interest in disclosure","They only serve private interests, so they are irrelevant","They automatically give a right to the whole file","They must be brought before ESA, not national courts"], a:0,
+   why:"The Court rejected the view that damages claims only serve private interests: they also protect competition and consumers. Private enforcement may constitute an overriding public interest, and ESA manifestly erred by not considering it.",
+   cite:[["SCHENK","132, 241, 243"]]},
+  {id:"dh6", type:"mc", q:"When did DB Schenker say the general presumption for investigations no longer applies to a competition file?",
+   opts:["Once ESA has closed the case with a final decision, for non-leniency information","As soon as ESA has sent a statement of objections","Never; competition files stay presumptively confidential","Once 10 years have passed since the inspection"], a:0,
+   why:"The presumption protects active investigations. It cannot apply where ESA has adopted a final decision closing the file, the information was not a voluntary leniency submission, and the decision was not appealed or the appeal was dismissed.",
+   cite:[["SCHENK","133, 224"]]},
+  {id:"dh7", type:"match", q:"Match each case with its key point on access to documents.",
+   pairs:[["DB Schenker","Homogeneity; specific and effective harm; damages as public interest"],["Risdal Touring","State aid file presumption applies to ESA, even before opening"],["Technische Glaswerke Ilmenau","General presumption for the State aid administrative file"],["Sweden v MyTravel","Exceptions are interpreted and applied strictly"]],
+   why:"These are the four anchors: the CJEU created the State aid presumption (TGI) and insists on strict interpretation (MyTravel); the EFTA Court applied both to ESA (DB Schenker, Risdal Touring), adding the list-of-documents requirement and the damages point.",
+   cite:[["SCHENK","121, 127, 241"],["RISDAL","118"],["TGI","61"],["MYTRAVEL","75"]]},
+  {id:"dh8", type:"tf", q:"ESA decisions refusing access to documents can be reviewed by the EFTA Court under Article 36 SCA.", a:true,
+   why:"DB Schenker ¶123: ESA's access decisions are justiciable under Article 36 SCA, in line with effective judicial protection. Article 10(3) of the 2021 Rules says the same.",
+   cite:[["SCHENK","123"],["RAD","Art. 10(3)"]]},
+  ]},
+];
+
+const PAD_LABS = [
+{ id:"d-journalist", title:"The journalist's request", pattern:"Request · pending case · internal documents",
+  intro:"A journalist emails a case handler on a Sunday asking for 'all documents' in a State aid case where ESA opened a formal investigation last month. Sort each fact: does it support giving access, weigh against it, or is it not decisive?",
+  facts:[
+   {t:"The journalist did not say why they want the documents.", b:"neutral", why:"Requesters do not have to state reasons, so the missing reason neither helps nor hurts the request.", cite:[["RAD","Art. 7(3)"]]},
+   {t:"The email went to a case handler, not to the Registry.", b:"neutral", why:"The case handler forwards it to the Registry; the request is still valid, and the clock runs from recording.", cite:[["RAD","Art. 6(3)–(4)"]]},
+   {t:"The formal investigation is still open.", b:"against", why:"Article 4(2)(a) covers pending proceedings under Protocol 3, and a general presumption protects the State aid administrative file.", cite:[["RAD","Art. 4(2)(a)"],["RISDAL","118"]]},
+   {t:"The opening decision is already published.", b:"for", why:"A released, easily accessible document can simply be pointed to; ESA tells the requester where to find it.", cite:[["RAD","Art. 11(2)"]]},
+   {t:"Some documents are the case team's internal notes.", b:"against", why:"Internal memos and notes are refused unless they record a final decision or an overriding public interest applies.", cite:[["RAD","Art. 4(6)"]]},
+   {t:"The journalist says the public has a general interest in transparency.", b:"neutral", why:"General transparency arguments rarely amount to an overriding public interest; specific circumstances are needed.", cite:[["CLIENT","137"]]},
+  ],
+  verdicts:["Point to the published decision; refuse the open file under the presumption","Grant the whole file, because the general interest in transparency overrides the exceptions","Reject the request: no reasons were given and it went to the wrong person"], a:0,
+  vwhy:"The request is valid despite the missing reasons and the wrong recipient. The opening decision is already public, so ESA points to it. The rest of the open State aid file is covered by Article 4(2)(a) and the general presumption, and internal notes by Article 4(6). A general appeal to transparency is not a specific overriding interest, and ESA should give enough information, such as a list of documents, for the journalist to try to rebut the presumption.",
+  vcite:[["RAD","Art. 4(2)(a), 4(6), 11(2)"],["SCHENK","134"]]},
+
+{ id:"d-damages", title:"The damages claimant", pattern:"Closed case · commercial interests · private enforcement",
+  intro:"ESA fined a dominant company under Article 54 EEA three years ago; nobody appealed. A competitor preparing a damages action asks for the documents seized at the inspection. Sort each fact: supports access, weighs against, or not decisive?",
+  facts:[
+   {t:"ESA's decision closed the file and was not appealed.", b:"for", why:"The general presumption protecting investigations does not cover a closed competition file outside leniency material.", cite:[["SCHENK","224"]]},
+   {t:"The competitor wants the documents for a follow-on damages action.", b:"for", why:"Private enforcement may be an overriding public interest that ESA must weigh, as DB Schenker held.", cite:[["SCHENK","241, 243"]]},
+   {t:"Some documents contain the company's business secrets.", b:"against", why:"Commercial interests are protected under Article 4(4) unless overridden; those parts may be redacted.", cite:[["RAD","Art. 4(4), 4(9)"]]},
+   {t:"Several emails contain the names of the company's employees.", b:"against", why:"Privacy is a mandatory exception without override, so names are redacted while the rest can be released.", cite:[["RAD","Art. 4(3)(b), 4(9)"]]},
+   {t:"ESA did not reply within 15 working days and gave no notice of an extension.", b:"neutral", why:"A missed deadline lets the requester make a confirmatory application, but says nothing about whether access is due.", cite:[["RAD","Art. 9(7)"]]},
+  ],
+  verdicts:["Give partial access, redacting secrets and names, after weighing the damages claim","Refuse everything: inspection documents are always covered by a general presumption","Grant full access, because no exception applies once a case is closed"], a:0,
+  vwhy:"Once the file is closed, ESA cannot rely on the general presumption for investigations, so it must examine the documents. Business secrets (Article 4(4)) and personal data (Article 4(3)(b)) can still be protected, by redaction (Article 4(9)). For Article 4(4), ESA must weigh the competitor's damages action as a possible overriding public interest; ignoring it was the error in DB Schenker.",
+  vcite:[["SCHENK","133, 224, 243"],["RAD","Art. 4(3)(b), 4(4), 4(9)"]]},
+];
+
+const PAD_EXPLAINS = [
+{ id:"dx1", title:"A request, start to finish",
+  q:"A new colleague asks what happens procedurally when someone requests access to an ESA document. Walk them through it, from the email to a possible court case, with the time limits.",
+  model:"The request must be in writing (email is fine) in an EEA language, and no reasons are needed. It goes to the Registry; if sent elsewhere it is forwarded, and the clock starts when the Registry records it (the next working day if it arrives on a weekend or after hours). If it is too vague, ESA asks for clarification and within 15 working days (plus 15 for many documents) sends a list with document numbers, names, type and status and preliminary indications of exceptions. ESA then replies within 15 working days, granting access or giving reasons for a refusal; it may extend by 30 working days in exceptional cases, notified before the deadline, and the deadline is suspended while third parties are consulted. Access is granted by publication in the public document database. After a refusal or no reply, the requester has 15 working days for a confirmatory application. The College Member responsible adopts a reasoned Decision on Public Access within 30 working days; silence counts as a refusal. The requester can then bring an action before the EFTA Court under Article 36 SCA.",
+  points:["Written request in an EEA language, no reasons needed","Registry: clock runs from recording; weekends count from the next working day","Clarification and a list within 15 working days (+15 for many documents)","Initial reply within 15 working days; +30 in exceptional cases","Suspension during third-party consultation","Access by publication in the public document database","Confirmatory application within 15 working days; College Member decides within 30","Silence is a refusal; action under Article 36 SCA"]},
+{ id:"dx2", title:"Map the exceptions",
+  q:"Explain the structure of the exceptions in Article 4 of ESA's Rules: which are absolute, which can be overridden, and what limits apply to all of them.",
+  model:"Article 4(1) and 4(3) are mandatory without any balancing: security-classified documents and those under security arrangements, the public interest (public security, defence, international relations, an EEA State's financial, monetary or economic policy) and privacy. Everything else gives way to an overriding public interest in disclosure: Article 4(2) for ESA's own work (pending proceedings under Protocols 3, 4 and 8 until they can no longer be recommenced, information gathered in investigations, and exchanges with national authorities, the Commission and EU agencies, and the UK IMA); Article 4(4) for commercial interests, court proceedings and legal advice, and inspections, investigations and audits; Article 4(5) for undecided matters where disclosure would seriously undermine decision-making; Article 4(6) for internal memos unless they record a final decision; and Article 4(7) for internal manuals. Third parties are consulted under Article 4(8), except where the outcome is clear (and for release, the document is not from an EFTA State). Partial access is the rule (Article 4(9)), and protection lasts only as long as justified, at most 30 years except for privacy, commercial interests and sensitive documents (Article 4(10)). Exceptions are interpreted strictly, and ESA must explain how disclosure would specifically and effectively undermine the interest.",
+  points:["Absolute: Article 4(1) security and 4(3) public interest and privacy","Override: Article 4(2) ESA proceedings and cooperation","Override: Article 4(4) commercial interests, legal advice, investigations","Override: Article 4(5) seriously undermining decision-making","Override: Article 4(6) internal memos and 4(7) manuals","Third-party consultation and its shortcuts (Article 4(8))","Partial access (4(9)) and the 30-year limit (4(10))","Strict interpretation; specific and effective harm"]},
+{ id:"dx3", title:"What the courts added",
+  q:"Summarise what the EFTA Court and the EU courts have added to the text of the access rules. Name the cases.",
+  model:"In DB Schenker (E-14/11) the EFTA Court held that ESA's access rules are part of EEA law and must be interpreted homogeneously with Regulation 1049/2001, which recital 3 now reflects. Exceptions are interpreted and applied strictly (Sweden v MyTravel), and a refusal must explain how disclosure would specifically and effectively undermine the protected interest. ESA can rely on general presumptions for categories of documents, such as the State aid administrative file (Technische Glaswerke Ilmenau), and in Risdal Touring the EFTA Court applied this to ESA even for a request made before the formal investigation opened. But presumptions are rebuttable, and the requester must first get enough information, such as a detailed list of documents. The presumption for investigations does not apply to a closed competition file outside leniency material. And private enforcement through follow-on damages actions may be an overriding public interest, which ESA must consider.",
+  points:["DB Schenker: rules are EEA law; homogeneity with Regulation 1049/2001","Strict interpretation (Sweden v MyTravel)","Specific and effective harm must be explained","General presumptions: State aid file (TGI)","Risdal Touring: presumption applies to ESA, even before opening","Rebuttable; requester needs a detailed list","No presumption for closed competition files (non-leniency)","Damages actions can be an overriding public interest"]},
+];
+
+function padTable(){
+  const rows = [
+    ["Who may ask", "Any natural or legal person; no reasons needed", [["RAD","Art. 2(1), 7(3)"]]],
+    ["Where", "The Registry; the clock runs from recording", [["RAD","Art. 6"]]],
+    ["List after clarification", "15 working days (+15 for many documents)", [["RAD","Art. 8(2), 8(5)"]]],
+    ["Initial reply", "15 working days (+30 in exceptional cases)", [["RAD","Art. 9(3), 9(5)"]]],
+    ["Confirmatory application", "Within 15 working days of the reply, or after no reply", [["RAD","Art. 9(7), 10(1)"]]],
+    ["Decision on Public Access", "College Member responsible, 30 working days; silence = refusal", [["RAD","Art. 10(2), 10(4)"]]],
+    ["Court", "EFTA Court, Article 36 SCA", [["RAD","Art. 10(3)"]]],
+    ["No override", "Art. 4(1) security; Art. 4(3) public interest and privacy", [["RAD","Art. 4(1), 4(3)"]]],
+    ["Override possible", "Art. 4(2) ESA proceedings and cooperation; 4(4) commercial, legal advice, investigations; 4(5) decision-making ('seriously'); 4(6) internal memos; 4(7) manuals", [["RAD","Art. 4(2), 4(4)–(7)"]]],
+    ["Third parties", "Consult on 4(3)/4(4), unless the outcome is clear (release shortcut not for EFTA State documents)", [["RAD","Art. 4(8)"]]],
+    ["Partial access", "Release what is not covered", [["RAD","Art. 4(9)"]]],
+    ["Time limit on exceptions", "Max 30 years; privacy, commercial and sensitive can go beyond", [["RAD","Art. 4(10)"]]],
+    ["How access is given", "Publication in the public document database; >100 A4 pages may be charged", [["RAD","Art. 11"]]],
+    ["In force", "8 March 2021 (Decision 015/21/COL of 3 March 2021)", [["RAD","Art. 16"]]],
+  ];
+  return h("section", {class:"card", id:"n-deck"},
+    h("div", {class:"eyebrow"}, "At a glance"),
+    h("h3", null, "Deadlines and exceptions on one page"),
+    h("div", {class:"tablewrap"}, h("table", null,
+      h("thead", null, h("tr", null, h("th", null, "Topic"), h("th", null, "Rule"), h("th", null, "Source"))),
+      h("tbody", null, rows.map(([t, r, ci]) => h("tr", null, h("td", null, h("b", null, t)), h("td", null, r), h("td", null, chips(ci))))))),
+    h("p", {class:"muted", style:"font-size:.85rem"}, "All time limits are in working days. The EFTA Court cases were decided under earlier versions of the Rules (407/08/COL and 300/12/COL), whose article numbers differ."));
+}
+
 const COURSES = {
   imp:{title:"Imputability Trainer", sub:"Article 61(1) EEA: is the measure the State's?", mark:"¶", short:"Imputability",
     labHead:"Apply the indicators to facts",
@@ -2203,6 +2632,11 @@ const COURSES = {
     labIntro:"Fictional case files. Sort each event: is it correct procedure, a procedural problem, or not decisive on its own? Then name what the file adds up to.",
     gradeTopic:"the procedural terminology used at the EFTA Surveillance Authority in State aid (Protocol 3 SCA, ESA's procedural guidelines) and competition cases (Articles 53-57 EEA, Protocol 4 SCA)",
     gradeTraps:"for example confusing unlawful with incompatible aid, phase 1 with the formal investigation, existing with new aid, or a comfort letter with a formal decision"},
+  pad:{title:"Access to Documents Trainer", sub:"ESA's Rules on public access to documents (015/21/COL)", mark:"§", short:"Access to docs",
+    labHead:"Handle the request",
+    labIntro:"Fictional access requests. Sort each fact: does it support giving access, weigh against it, or is it not decisive on its own? Then decide how ESA should answer.",
+    gradeTopic:"ESA's Rules on public access to documents (College Decision 015/21/COL), read together with Regulation 1049/2001 and the EFTA Court case law (DB Schenker E-14/11, Risdal Touring E-4/12)",
+    gradeTraps:"for example confusing public access with access to the file, mixing up the exceptions with and without an overriding public interest, or getting the 15/30 working-day deadlines wrong"},
 };
 let UNITS = IMP_UNITS, LABS = IMP_LABS, EXPLAINS = IMP_EXPLAINS;
 
@@ -2997,7 +3431,7 @@ const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days per box
 const LS_KEY = "imputability-trainer-v1";
 const DEFAULT = {v:1, cards:{}, xp:0, streak:0, lastDay:null, todayXp:0, todayDay:null, goal:50, labs:{}, explains:{}, confErrors:0, lessons:0, ladder:{done:[], tries:{}}, course:"imp", updatedAt:0};
-const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...AIR_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"air"}))), ...TERM_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"terms"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
+const ALL_CARDS = [...IMP_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"imp"}))), ...GBER_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"gber"}))), ...AIR_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"air"}))), ...TERM_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"terms"}))), ...PAD_UNITS.flatMap(u => u.cards.map(c => Object.assign(c, {unit:u.id, course:"pad"}))), ...LADDER.flatMap(c => [...c.cards, ...c.mixCards].map(x => Object.assign(x, {course:"imp"})))];
 const CARD = Object.fromEntries([...ALL_CARDS, ...LADDER.map(c => c.brief)].map(c => [c.id, c]));
 
 /* Fuller explanations: every answer says why it is right, in context. */
@@ -3068,7 +3502,7 @@ const LAB_WHY_FIX = {
  "chp:1": "Who pays decides whether State resources are used, not whether the State adopted the measure. For imputability this fact is neutral."
 };
 LABS.forEach(l => l.facts.forEach((f, i) => { const w = LAB_WHY_FIX[l.id + ":" + i]; if(w) f.why = w; }));
-const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS, ...AIR_UNITS, ...TERM_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
+const UNIT_TITLE = Object.fromEntries([...[...IMP_UNITS, ...GBER_UNITS, ...AIR_UNITS, ...TERM_UNITS, ...PAD_UNITS].map(u => [u.id, u.title]), ["ladder", "Case Ladder"]]);
 
 function fresh(){ return JSON.parse(JSON.stringify(DEFAULT)); }
 function loadLocal(){ try{ const s = localStorage.getItem(LS_KEY); return s ? Object.assign(fresh(), JSON.parse(s)) : null; }catch(e){ return null; } }
@@ -3155,7 +3589,7 @@ function curCourse(){ return COURSES[S.course] ? S.course : "imp"; }
 function courseCards(){ return ALL_CARDS.filter(c => c.course === curCourse()); }
 function applyCourse(){
   const c = curCourse();
-  UNITS = {imp:IMP_UNITS, gber:GBER_UNITS, air:AIR_UNITS, terms:TERM_UNITS}[c]; LABS = {imp:IMP_LABS, gber:GBER_LABS, air:AIR_LABS, terms:TERM_LABS}[c]; EXPLAINS = {imp:IMP_EXPLAINS, gber:GBER_EXPLAINS, air:AIR_EXPLAINS, terms:TERM_EXPLAINS}[c];
+  UNITS = {imp:IMP_UNITS, gber:GBER_UNITS, air:AIR_UNITS, terms:TERM_UNITS, pad:PAD_UNITS}[c]; LABS = {imp:IMP_LABS, gber:GBER_LABS, air:AIR_LABS, terms:TERM_LABS, pad:PAD_LABS}[c]; EXPLAINS = {imp:IMP_EXPLAINS, gber:GBER_EXPLAINS, air:AIR_EXPLAINS, terms:TERM_EXPLAINS, pad:PAD_EXPLAINS}[c];
 }
 function setCourse(c){
   if(curCourse() === c) return;
@@ -3215,7 +3649,7 @@ function h(tag, props, ...kids){
   for(const k of kids.flat(Infinity)){ if(k == null || k === false) continue; el.append(k instanceof Node ? k : document.createTextNode(String(k))); }
   return el;
 }
-function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? (/^(Art|recital|pt|fn)/.test(p) ? " " + p : " ¶" + p) : "")))); }
+function chips(cite){ return h("div", {class:"chips"}, (cite || []).map(([k, p]) => h("a", {class:"chip", href:SRC[k].u, target:"_blank", rel:"noopener", title:SRC[k].full || SRC[k].s}, SRC[k].s + (p ? (/^(Art|recital|pt|fn|App)/.test(p) ? " " + p : " ¶" + p) : "")))); }
 const ICON = {
   flame:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3.2C17.6 10.7 19 13 19 15.5 19 19.1 15.9 22 12 22s-7-2.9-7-6.5C5 10.5 9.5 8 12 2z"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
@@ -3243,7 +3677,7 @@ function topBar(){
   const s = liveStreak();
   return h("header", {class:"top"},
     h("div", {class:"brand"}, h("div", {class:"mark", "aria-hidden":"true"}, COURSES[curCourse()].mark), h("div", null, h("h1", null, COURSES[curCourse()].title), h("small", null, COURSES[curCourse()].sub))),
-    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber", "air", "terms"].map(k =>
+    h("div", {class:"switch", role:"group", "aria-label":"Choose trainer"}, ["imp", "gber", "air", "terms", "pad"].map(k =>
       h("button", {"aria-pressed": curCourse() === k ? "true" : "false", onclick:() => setCourse(k)}, COURSES[k].short))),
     h("div", {class:"stat flame", title:"Day streak", html:ICON.flame + `<span>${s}</span><span class="lbl">day${s === 1 ? "" : "s"}</span>`}),
     h("div", {class:"stat", title:"XP today", style:"color:var(--accent)", html:ICON.bolt + `<span>${todayXp()}</span><span class="lbl">/ ${S.goal} XP</span>`})
@@ -3843,14 +4277,14 @@ function notesView(){
   const sel = noteUnit;
   return h("main", {class:"stack notes"},
     h("nav", {class:"chips", "aria-label":"Units"}, UNITS.map(u => h("button", {class:"chip", style: sel === u.id ? "background:var(--accent);color:var(--accent-ink)" : null, onclick:() => { noteUnit = u.id; render(); document.getElementById("n-" + u.id)?.scrollIntoView({behavior:"smooth"}); }}, u.title)),
-      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, {gber:"Key numbers", air:"2014 vs 2026", terms:"Glossary"}[curCourse()] || "Case deck")),
+      h("button", {class:"chip", onclick:() => document.getElementById("n-deck")?.scrollIntoView({behavior:"smooth"})}, {gber:"Key numbers", air:"2014 vs 2026", terms:"Glossary", pad:"At a glance"}[curCourse()] || "Case deck")),
     h("p", {class:"muted", style:"margin:0"}, "Tip: try a unit's questions before reading its notes. Guessing first, then reading, beats reading first (the pretesting effect)."),
     UNITS.map((u, i) => h("section", {class:"card", id:"n-" + u.id},
       h("div", {class:"eyebrow"}, "Unit " + String((curCourse() !== "imp" || i === 0) ? i + 1 : i + 2).padStart(2, "0") + (u.adv ? " · Advanced" : "") + (u.research ? " · From your research" : "")),
       h("h3", null, u.title),
       h("div", {html:u.primer}),
       h("button", {class:"btn small", onclick:() => startLesson(pickUnit(u), u.title)}, "Practise this unit"))),
-    curCourse() === "gber" ? gberKeyNumbers() : curCourse() === "air" ? airCompare() : curCourse() === "terms" ? termGlossary() : h("section", {class:"card", id:"n-deck"},
+    curCourse() === "gber" ? gberKeyNumbers() : curCourse() === "air" ? airCompare() : curCourse() === "terms" ? termGlossary() : curCourse() === "pad" ? padTable() : h("section", {class:"card", id:"n-deck"},
       h("div", {class:"eyebrow"}, "Case deck"),
       h("h3", null, "The cases, one line each"),
       h("p", {class:"muted", style:"margin:0 0 8px"}, "To learn the cases properly, names included, climb the ", h("button", {class:"chip", onclick:() => go("ladder")}, "Case Ladder"), " one level at a time."),
