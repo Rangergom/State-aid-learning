@@ -3806,11 +3806,17 @@ function ladderView(){
 let CM = null;
 const CM_STOP = new Set(["van", "der", "di", "de", "la", "le", "and", "the", "of"]);
 const CM_ALIAS = {milano:["Milan"]};
+// national and local clues: countries, nationalities, places, local bodies and currencies give the case away by elimination
+const CM_GEO = ["France", "French", "Germany", "German", "Prussian", "Italy", "Italian", "Netherlands", "Dutch", "Denmark", "Danish", "Sweden", "Swedish",
+  "Iceland", "Icelandic", "Norway", "Norway's", "Norwegian", "Poland", "Polish", "Romania", "Romanian", "Rotterdam", "Linate", "Malpensa", "Reykjavík", "Reykjavík's", "Reykjavíkur",
+  "Brussels", "Berlin", "Chișcani", "Crédit Lyonnais", "Havenbedrijf", "Gasunie", "Hoofdbedrijfschap Ambachten", "NUVO", "Orkuveita", "Síminn", "ISFI", "Arion Bank",
+  "Caisse des dépôts et consignations", "CE Oltenia", "Electrocentrale", "Banca", "FITD", "SEA", "AB", "ISK", "NOK", "DKK", "federal"];
 function cmRedact(c, text){
   const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   let out = text.split(c.num).join("▬▬");
   for(const t of [...c.name.split(/[\s&]+/).filter(t => t.length > 2 && !CM_STOP.has(t.toLowerCase())), ...(CM_ALIAS[c.id] || [])])
     out = out.replace(new RegExp("(^|[^\\p{L}])" + esc(t) + "(?=[^\\p{L}]|$)", "giu"), "$1▬▬");
+  for(const t of CM_GEO) out = out.replace(new RegExp("(^|[^\\p{L}])" + esc(t) + "(?=[^\\p{L}]|$)", "gu"), "$1▬▬");
   return out;
 }
 function startCaseMatch(){
@@ -3897,7 +3903,7 @@ function caseMatchView(){
     h("h2", null, complete ? "Round complete" : "Which case is each card?"),
     h("p", {class:"muted", style:"margin:0"}, complete
       ? (CM.roundMissed.size ? "Cases marked ↺ were mixed up. They come back in a fix round until you match them first time." : "All matched first time.")
-      : "These are the case cards from the ladder, with the case name and number blacked out (▬▬). Tap a card, then the case it belongs to. There are more names than cards, so you can't win by elimination. Stuck? Show the memory hook as a hint."));
+      : "These are the case cards from the ladder, with the case name, number and any country, city or local name blacked out (▬▬). Tap a card, then the case it belongs to. There are more names than cards, so you can't win by elimination. Stuck? Show the memory hook as a hint."));
   const cards = CM.cur.map(cardEl);
   const bar = complete
     ? h("div", {class:"namebar"}, h("button", {class:"btn", onclick:cmNext}, (!CM.fix && CM.r < nRounds - 1) || CM.toFix.size ? "Next round" : "Finish"))
