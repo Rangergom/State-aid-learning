@@ -50,7 +50,7 @@ h1,h2,h3{font-family:var(--f-display); line-height:1.15; text-wrap:balance; marg
 .switch{display:flex; gap:2px; padding:3px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
 .switch button{border:0; background:transparent; padding:6px 12px; border-radius:999px; font-weight:700; font-size:.85rem; color:var(--muted)}
 .switch button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
-@media (max-width:480px){.switch{flex-wrap:wrap; border-radius:16px}.switch button{padding:6px 9px; font-size:.8rem}}
+@media (max-width:480px){.namebar{padding:8px; gap:6px}.namebar .word{padding:4px 9px; font-size:.82rem; border-bottom-width:3px}.namebar .lbl{font-size:.75rem}.switch{flex-wrap:wrap; border-radius:16px}.switch button{padding:6px 9px; font-size:.8rem}}
 .stat{display:flex; align-items:center; gap:6px; font-weight:700; font-variant-numeric:tabular-nums; padding:6px 10px; border-radius:999px; background:var(--surface); box-shadow:var(--shadow)}
 .stat svg{width:18px; height:18px}
 .stat.flame{color:var(--gold)}
@@ -181,6 +181,21 @@ details.why li{margin-bottom:6px}
 .research-note{font-size:.9rem; padding:8px 12px; border-radius:8px; background:var(--accent-soft)}
 .casegrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
 .casegrid .opt{padding:10px 12px; font-weight:600}
+.mcard{cursor:pointer; border:2px solid transparent; transition:border-color .15s, background .15s}
+.mcard:hover{border-color:var(--line)}
+.mcard:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.mcard.sel{border-color:var(--accent); background:var(--accent-soft)}
+.mcard.placed{border-color:var(--ok); cursor:default}
+.mcard.placed.fixed{border-color:var(--gold)}
+.mcard.miss{border-color:var(--bad); background:var(--bad-soft)}
+.mcard .mname{font-size:1.25rem; font-weight:800; color:var(--ok)}
+.mcard.fixed .mname{color:var(--gold)}
+.mcard p{font-size:.95rem}
+.namebar{position:sticky; bottom:0; z-index:5; display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+.namebar .lbl{font-size:.8rem; color:var(--muted); width:100%}
+.namebar .word.sel{border-color:var(--accent); background:var(--accent-soft)}
+.namebar .word.done{border-color:var(--ok); background:var(--ok-soft); opacity:.55}
+.namebar .word.miss{border-color:var(--bad); background:var(--bad-soft)}
 .hook{padding:10px 12px; border-radius:10px; background:var(--gold-soft); font-size:.95rem}
 
 /* lab */
@@ -3687,10 +3702,10 @@ function tabs(){
   const due = dueCards().length;
   const T = [["home","Learn"],["review","Review"],["lab","Case Lab"],["explain","Explain it"],["notes","Notes"],["progress","Progress"]];
   return h("nav", {class:"tabs", "aria-label":"Sections"}, T.map(([k, l]) =>
-    h("button", {class:"tab", "aria-current": (view === k || (k === "home" && view === "ladder")) ? "page" : null, onclick:() => go(k)}, l, k === "review" && due ? h("span", {class:"count"}, due) : null)));
+    h("button", {class:"tab", "aria-current": (view === k || (k === "home" && (view === "ladder" || view === "cmatch"))) ? "page" : null, onclick:() => go(k)}, l, k === "review" && due ? h("span", {class:"count"}, due) : null)));
 }
 function viewBody(){
-  return ({home:homeView, ladder:ladderView, review:reviewView, lab:labView, explain:explainView, notes:notesView, progress:progressView}[view] || homeView)();
+  return ({home:homeView, ladder:ladderView, cmatch:caseMatchView, review:reviewView, lab:labView, explain:explainView, notes:notesView, progress:progressView}[view] || homeView)();
 }
 
 /* ---------- home ---------- */
@@ -3762,11 +3777,12 @@ function ladderView(){
   const head = h("section", {class:"card stack"},
     h("div", {class:"eyebrow"}, "Unit 02 · Foundations"),
     h("h2", null, "Case Ladder"),
-    h("p", {class:"muted", style:"margin:0"}, "Cases are ordered from most to least important for imputability work. Each level adds one case. You read a short brief, then answer five questions on that case alone: which case fits the facts, what it held, a key passage to complete, a key detail, and a quote or role. Miss at most one to pass. The case then joins the mix, and the next level unlocks. The mix is mostly key passages: fill the gaps and name the case they come from."),
+    h("p", {class:"muted", style:"margin:0"}, "Cases are ordered from most to least important for imputability work. Each level adds one case. You read a short brief, then answer five questions on that case alone: which case fits the facts, what it held, a key passage to complete, a key detail, and a quote or role. Miss at most one to pass. The case then joins the mix, and the next level unlocks. The mix is mostly key passages: fill the gaps and name the case they come from. Or play Match the cases: match each case card, with the name blacked out, to the right case."),
     h("div", {class:"bar gold"}, h("i", {style:`width:${Math.round(100 * p / LADDER.length)}%`})),
     h("div", {class:"row"},
       done ? null : h("button", {class:"btn", onclick:() => startLevel(cur)}, `Start level ${cur + 1}`),
-      p >= 2 ? h("button", {class:done ? "btn" : "btn ghost", onclick:() => startLesson(ladderMix(12), `Case mix (${p} cases)`)}, `Practise the mix (${p} cases)`)
+      p >= 2 ? [h("button", {class:done ? "btn" : "btn ghost", onclick:() => startLesson(ladderMix(12), `Case mix (${p} cases)`)}, `Practise the mix (${p} cases)`),
+                      h("button", {class:"btn ghost", onclick:startCaseMatch}, "Match the cases")]
              : h("span", {class:"muted", style:"font-size:.88rem"}, "The mix opens once you have passed two levels.")));
   const nodes = LADDER.map((c, i) => {
     const state = d.has(c.id) ? "passed" : i === cur ? "current" : "locked";
@@ -3784,6 +3800,110 @@ function ladderView(){
   return h("main", {class:"stack"},
     h("button", {class:"btn ghost small", style:"align-self:flex-start", onclick:() => go("home")}, "← Learn"),
     head, h("section", {class:"units", "aria-label":"Levels"}, nodes));
+}
+
+/* ---------- case match: match each case card (as shown on Replay) to its case ---------- */
+let CM = null;
+const CM_STOP = new Set(["van", "der", "di", "de", "la", "le", "and", "the", "of"]);
+const CM_ALIAS = {milano:["Milan"]};
+function cmRedact(c, text){
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let out = text.split(c.num).join("▬▬");
+  for(const t of [...c.name.split(/[\s&]+/).filter(t => t.length > 2 && !CM_STOP.has(t.toLowerCase())), ...(CM_ALIAS[c.id] || [])])
+    out = out.replace(new RegExp("(^|[^\\p{L}])" + esc(t) + "(?=[^\\p{L}]|$)", "giu"), "$1▬▬");
+  return out;
+}
+function startCaseMatch(){
+  const d = ladderDone(), pool = LADDER.filter(c => d.has(c.id));
+  if(pool.length < 2){ toast("Pass two levels first."); return; }
+  const pick = shuffle(pool).slice(0, 12), rounds = [];
+  for(let i = 0; i < pick.length; i += 4) rounds.push(pick.slice(i, i + 4));
+  if(rounds.length > 1 && rounds[rounds.length - 1].length === 1) rounds[rounds.length - 1].unshift(rounds[rounds.length - 2].pop());
+  CM = {pool, rounds, r:0, fix:false, toFix:new Set(), firstTry:0, total:pick.length, done:false, fixedEver:new Set()};
+  cmSetup(rounds[0]);
+  view = "cmatch"; render(); window.scrollTo(0, 0);
+}
+function cmSetup(cases){
+  const decoys = shuffle(CM.pool.filter(c => !cases.includes(c))).slice(0, 2);
+  Object.assign(CM, {cur:shuffle(cases), names:shuffle([...cases, ...decoys]), placed:new Set(), roundMissed:new Set(), sel:null, selName:null});
+}
+function cmNext(){
+  if(!CM.fix && CM.r < CM.rounds.length - 1){ CM.r++; cmSetup(CM.rounds[CM.r]); }
+  else if(CM.toFix.size){ CM.fix = true; cmSetup(LADDER.filter(c => CM.toFix.has(c.id)).slice(0, 4)); }
+  else { CM.done = true; addXp(5 + 2 * CM.firstTry); touch(); }
+  render(); window.scrollTo(0, 0);
+}
+function caseMatchView(){
+  const back = h("button", {class:"btn ghost small", style:"align-self:flex-start", onclick:() => { CM = null; go("ladder"); }}, "← Case Ladder");
+  if(!CM) return ladderView();
+  if(CM.done){
+    const fixed = LADDER.filter(c => CM.fixedEver.has(c.id));
+    return h("main", {class:"stack"}, back, h("section", {class:"card stack"},
+      h("div", {class:"eyebrow"}, "Case match · done"),
+      h("h2", null, `${CM.firstTry} of ${CM.total} matched first time`),
+      h("p", {class:"muted", style:"margin:0"}, fixed.length ? "You mixed these up and fixed them. Replay their levels if they keep slipping:" : "Every case matched first time. Clean sweep."),
+      fixed.length ? h("div", {class:"row"}, fixed.map(c => h("button", {class:"btn small ghost", onclick:() => startLevel(c.lvl)}, "Replay " + c.name))) : null,
+      h("div", {class:"row"}, h("button", {class:"btn", onclick:startCaseMatch}, "Play again"), h("button", {class:"btn ghost", onclick:() => { CM = null; go("ladder"); }}, "Back to the ladder"))));
+  }
+  const complete = CM.placed.size === CM.cur.length;
+  const nRounds = CM.rounds.length;
+  const cardEls = {}, nameEls = {};
+  const flash = els => { els.forEach(e => e.classList.add("miss")); setTimeout(() => els.forEach(e => e.classList.remove("miss")), 650); };
+  function check(){
+    if(!CM.sel || !CM.selName) return;
+    const cEl = cardEls[CM.sel], nEl = nameEls[CM.selName];
+    if(CM.sel === CM.selName){
+      CM.placed.add(CM.sel);
+      if(!CM.roundMissed.has(CM.sel)){ if(!CM.fix) CM.firstTry++; else CM.toFix.delete(CM.sel); }
+      CM.sel = CM.selName = null;
+      if(CM.placed.size === CM.cur.length){ render(); return; }
+      cEl.replaceWith(cardEl(LADDER.find(c => c.id === cEl.dataset.id)));
+      nEl.classList.remove("sel"); nEl.classList.add("done"); nEl.disabled = true;
+    } else {
+      const wrong = LADDER.find(c => c.id === CM.selName);
+      CM.roundMissed.add(CM.sel); CM.toFix.add(CM.sel); CM.fixedEver.add(CM.sel);
+      cEl.classList.remove("sel"); nEl.classList.remove("sel"); flash([cEl, nEl]);
+      toast(`Not ${wrong.name}.`);
+      CM.sel = CM.selName = null;
+    }
+  }
+  function pickCard(id){
+    if(CM.placed.has(id)) return;
+    Object.values(cardEls).forEach(e => e.classList.remove("sel"));
+    if(CM.sel === id){ CM.sel = null; return; }
+    CM.sel = id; cardEls[id].classList.add("sel"); check();
+  }
+  function pickName(id){
+    Object.values(nameEls).forEach(e => e.classList.remove("sel"));
+    if(CM.selName === id){ CM.selName = null; return; }
+    CM.selName = id; nameEls[id].classList.add("sel"); check();
+  }
+  function cardEl(c){
+    const i = CM.cur.indexOf(c), placed = CM.placed.has(c.id), wasMissed = CM.roundMissed.has(c.id);
+    const row = (label, text) => h("div", {class:"stack", style:"gap:4px"}, h("div", {class:"eyebrow"}, label), h("p", {style:"margin:0"}, placed ? text : cmRedact(c, text)));
+    const el = h("div", {class:"card stack brief mcard" + (placed ? " placed" + (wasMissed ? " fixed" : "") : ""), "data-id":c.id,
+        role:placed ? null : "button", tabindex:placed ? null : "0", "aria-label":placed ? null : `Case card ${String.fromCharCode(65 + i)}`,
+        onclick:() => pickCard(c.id), onkeydown:e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); pickCard(c.id); } }},
+      h("div", {class:"row", style:"justify-content:space-between;align-items:center"},
+        placed ? h("div", {class:"mname"}, (wasMissed ? "↺ " : "✓ ") + c.name) : h("div", {class:"eyebrow"}, `Card ${String.fromCharCode(65 + i)}`),
+        h("div", {class:"caseid"}, placed ? h("span", null, c.num) : null, h("span", null, c.court), h("span", null, c.date.slice(-4)))),
+      row("Facts", c.facts), row("Holding", c.holding),
+      placed ? h("div", {class:"hook"}, h("b", null, "Memory hook: "), c.hook)
+        : h("button", {class:"btn small ghost", style:"align-self:flex-start", onclick:e => { e.stopPropagation(); e.currentTarget.replaceWith(h("div", {class:"hook"}, h("b", null, "Memory hook: "), cmRedact(c, c.hook))); }}, "Hint: show the memory hook"));
+    cardEls[c.id] = el; return el;
+  }
+  const head = h("section", {class:"card stack"},
+    h("div", {class:"eyebrow"}, CM.fix ? "Fix round · the cases you mixed up" : `Case match · round ${CM.r + 1} of ${nRounds}`),
+    h("h2", null, complete ? "Round complete" : "Which case is each card?"),
+    h("p", {class:"muted", style:"margin:0"}, complete
+      ? (CM.roundMissed.size ? "Cases marked ↺ were mixed up. They come back in a fix round until you match them first time." : "All matched first time.")
+      : "These are the case cards from the ladder, with the case name and number blacked out (▬▬). Tap a card, then the case it belongs to. There are more names than cards, so you can't win by elimination. Stuck? Show the memory hook as a hint."));
+  const cards = CM.cur.map(cardEl);
+  const bar = complete
+    ? h("div", {class:"namebar"}, h("button", {class:"btn", onclick:cmNext}, (!CM.fix && CM.r < nRounds - 1) || CM.toFix.size ? "Next round" : "Finish"))
+    : h("div", {class:"namebar", role:"group", "aria-label":"Case names"}, h("span", {class:"lbl"}, CM.sel ? "Now tap the case name:" : "Tap a card first, or a name first:"),
+        CM.names.map(c => { const done = CM.placed.has(c.id); const b = h("button", {class:"word" + (done ? " done" : ""), disabled:done || null, onclick:() => pickName(c.id)}, c.name); nameEls[c.id] = b; return b; }));
+  return h("main", {class:"stack"}, back, head, cards, bar);
 }
 
 /* ---------- review ---------- */
